@@ -1,0 +1,16 @@
+<svg viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="maSky" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#2a0f36"/><stop offset=".55" stop-color="#7a1f6f"/><stop offset="1" stop-color="#c74595"/></linearGradient>
+<pattern id="maChecks" width="36" height="18" patternUnits="userSpaceOnUse"><rect width="36" height="18" fill="#f0e9ef"/><rect width="18" height="9" fill="#2a0f36"/><rect x="18" y="9" width="18" height="9" fill="#2a0f36"/></pattern></defs>
+<rect width="800" height="300" fill="url(#maSky)"/>
+<circle cx="640" cy="96" r="40" fill="#ffe08a" opacity=".9"/><circle cx="640" cy="96" r="64" fill="#ffe08a" opacity=".14"/>
+<g fill="#f7ecff" opacity=".7"><path d="M180 70 l4 10 10 1 -7 7 2 10 -9 -5 -9 5 2 -10 -7 -7 10 -1z"/><circle cx="300" cy="60" r="2.4"/><circle cx="420" cy="52" r="1.8"/><circle cx="520" cy="70" r="2"/></g>
+<path d="M-20 250 C160 214 320 270 500 240 C640 216 720 236 820 226 L820 300 L-20 300 z" fill="#4a1550"/>
+<path d="M-20 244 C160 208 320 264 500 234 C640 210 720 230 820 220" fill="none" stroke="#6a2170" stroke-width="46" stroke-linecap="round"/>
+<path d="M-20 244 C160 208 320 264 500 234 C640 210 720 230 820 220" fill="none" stroke="#f7ecff" stroke-width="3" stroke-dasharray="18 18" opacity=".55"/>
+<rect x="150" y="150" width="14" height="96" fill="url(#maChecks)" opacity=".9"/>
+<g transform="translate(250 196)"><ellipse cx="0" cy="30" rx="26" ry="30" fill="#f3d34b"/><ellipse cx="0" cy="30" rx="26" ry="30" fill="none" stroke="#c99a12" stroke-width="3"/><circle cx="-8" cy="22" r="4" fill="#2a0f36"/><circle cx="8" cy="22" r="4" fill="#2a0f36"/><path d="M-9 40 q9 8 18 0" stroke="#2a0f36" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+<g transform="translate(360 190)"><path d="M0 -8 l6 16 17 1 -13 11 4 17 -14 -9 -14 9 4 -17 -13 -11 17 -1z" fill="#57d1e0"/><circle cx="-3" cy="4" r="3" fill="#123"/><circle cx="6" cy="4" r="3" fill="#123"/></g>
+<g transform="translate(470 200)"><path d="M-16 26 q-6 -30 16 -34 q22 4 16 34 z" fill="#8be27a"/><rect x="-4" y="-14" width="8" height="12" rx="3" fill="#5aa84c"/><circle cx="-6" cy="4" r="3.4" fill="#123"/><circle cx="6" cy="4" r="3.4" fill="#123"/></g>
+<g transform="translate(600 214)"><rect x="-16" y="-4" width="32" height="30" rx="8" fill="#ff7fb0"/><circle cx="-6" cy="8" r="3.6" fill="#2a0f36"/><circle cx="6" cy="8" r="3.6" fill="#2a0f36"/><path d="M-10 -4 q10 -14 20 0" fill="#e0508f"/></g>
+</svg>

@@ -1,0 +1,36 @@
+<svg viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="wwSky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#2b2440"/><stop offset=".5" stop-color="#8b5a3c"/><stop offset="1" stop-color="#e0a253"/>
+          </linearGradient>
+        </defs>
+        <rect width="800" height="300" fill="url(#wwSky)"/>
+        <circle cx="400" cy="212" r="86" fill="#f6d489" opacity=".95"/>
+        <circle cx="400" cy="212" r="126" fill="#f6d489" opacity=".13"/>
+        <g fill="#3d2a2a">
+          <!-- pyramid -->
+          <path d="M60 236 l86 -128 86 128 z"/>
+          <path d="M146 108 l86 128 -86 0 z" opacity=".55"/>
+          <!-- obelisk -->
+          <path d="M268 236 l0 -132 12 -22 12 22 0 132 z"/>
+          <!-- colosseum -->
+          <path d="M470 236 v-68 a56 40 0 0 1 112 0 v68 z"/>
+          <g fill="#e0a253" opacity=".45">
+            <rect x="486" y="184" width="14" height="26" rx="7"/>
+            <rect x="510" y="180" width="14" height="30" rx="7"/>
+            <rect x="534" y="180" width="14" height="30" rx="7"/>
+            <rect x="558" y="184" width="14" height="26" rx="7"/>
+          </g>
+          <!-- temple -->
+          <path d="M624 236 v-58 h132 v58 z"/>
+          <path d="M614 178 l76 -44 76 44 z"/>
+          <g fill="#e0a253" opacity=".35">
+            <rect x="640" y="186" width="12" height="50"/><rect x="666" y="186" width="12" height="50"/>
+            <rect x="692" y="186" width="12" height="50"/><rect x="718" y="186" width="12" height="50"/>
+          </g>
+          <!-- ziggurat -->
+          <path d="M330 236 v-20 h96 v20 z M342 216 v-20 h72 v20 z M356 196 v-20 h44 v20 z"/>
+        </g>
+        <rect y="236" width="800" height="64" fill="#2a1c20"/>
+        <path d="M0 258 C160 250 240 268 400 262 C560 256 660 272 800 264 L800 300 L0 300 Z" fill="#1c1216"/>
+      </svg>

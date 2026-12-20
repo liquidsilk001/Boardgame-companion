@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agricola: Special Edition — Setup, Teach &amp; FAQ · Table Aids</title>
+<meta name="description" content="Unofficial table aid for Agricola: Special Edition (Revised Edition rules): setup by player count, a harvest-first teach script, a searchable rules FAQ, a round and harvest tracker and an end-game scoring calculator.">
+<meta name="theme-color" content="#16140f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Table Aids">
+<link rel="stylesheet" href="assets/app.css">
+<style>:root{--hue:70;--accent-d:#6aa4e0;--accent-l:#2b64a3}</style>
+<script>try{var t=(localStorage.getItem('tableaids-theme')||'').replace(/"/g,'');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}</script>
+</head>
+<body data-game="agricola">
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ============ top bar (identical on every game page except the title) ============ -->
+<header class="topbar">
+  <div class="topbar__in">
+    <a class="iconbtn" href="index.html" aria-label="All games"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg><span class="lbl">All games</span></a>
+    <p class="topbar__title">Agricola</p>
+    <span class="topbar__spacer"></span>
+    <button class="iconbtn" id="wakeBtn" type="button" aria-pressed="false" aria-label="Keep the screen on" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/><path d="M6 2v2M10 2v2M14 2v2"/></svg><span class="lbl">Awake</span></button>
+    <button class="iconbtn" id="themeBtn" type="button" aria-label="Switch theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span class="lbl">Light</span></button>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap" style="padding-bottom:0">
+  <section class="hero">
+    <img class="hero__art" src="assets/art/agricola.svg" alt="Dawn over a small farmstead: a thatched wooden hut, ploughed strips, a wheat field and sheep behind a wooden fence" width="800" height="300">
+    <div class="hero__body">
+      <p class="eyebrow">Table reference · Unofficial</p>
+      <h1>Agricola: Special Edition</h1>
+      <p class="lede">Fourteen rounds to turn a two-room shack into a working farm — while six harvests demand food you never quite have. Every action you take is one somebody else can't.</p>
+      <ul class="meta">
+        <li><b>1–4</b> players</li>
+        <li><b>30–120</b> min</li>
+        <li>Teach <b>~20 min</b></li>
+        <li>Revised Edition (2016) rules</li>
+        <li>Lookout Games · Awaken Realms</li>
+        <li>Designer <b>Uwe Rosenberg</b></li>
+      </ul>
+    </div>
+  </section>
+</div>
+
+<!-- ============ tabs (identical on every game page) ============ -->
+<nav class="tabs" aria-label="Sections">
+  <div class="tabs__in">
+    <div class="tabs__track" role="tablist">
+      <button class="tab" role="tab" id="tab-setup" aria-controls="panel-setup" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg><span>Setup</span></button>
+      <button class="tab" role="tab" id="tab-play" aria-controls="panel-play" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span class="tab__long">How to play</span><span class="tab__short">Teach</span></button>
+      <button class="tab" role="tab" id="tab-faq" aria-controls="panel-faq" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M9.2 9.2a3 3 0 0 1 5.6 1.3c0 2-2.8 2.5-2.8 4"/><circle cx="12" cy="17.6" r=".6" fill="currentColor"/></svg><span>FAQ</span></button>
+      <button class="tab" role="tab" id="tab-ref" aria-controls="panel-ref" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><span class="tab__long">Quick ref</span><span class="tab__short">Ref</span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<!-- ================================================================ SETUP -->
+<section class="panel" id="panel-setup" role="tabpanel" aria-labelledby="tab-setup">
+
+  <h2>Setup <span class="h-note">· about 10 minutes</span></h2>
+  <p>Rules on this page follow the <strong>2016 Revised Edition</strong>, which the Special Edition is built on. Base game only, 1–4 players.</p>
+
+  <ul class="checklist" data-checklist="ag-board">
+    <li><button type="button"><span class="box">✓</span><span class="txt"><strong>Main board in the middle</strong>, with the board extension for your player count attached (see the table below).</span></button></li>
+    <li><button type="button"><span class="box">✓</span><span class="txt"><strong>Round cards by stage.</strong> Sort the 14 action space cards by the stage number on their backs and shuffle each stage separately. Stack them stage 6 at the bottom, stage 1 on top.</span></button></li>
+    <li><button type="button"><span class="box">✓</span><span class="txt"><strong>The 10 major improvements</strong> go face up on the supply board. Two Fireplaces (2 and 3 clay), two Cooking Hearths (4 and 5 clay).</span></button></li>
+    <li><button type="button"><span class="box">✓</span><span class="txt"><strong>Tiles:</strong> clay/stone room stack beside the board. Split the wood stack in two: half wood-room side up, half field side up.</span></button></li>
+    <li><button type="button"><span class="box">✓</span><span class="txt"><strong>General supply:</strong> animals, building resources, grain, vegetables and food within reach. Begging cards to one side — you hope not to need them.</span></button></li>
+  </ul>
+
+  <div class="lanes">
+    <div class="lane">
+      <div class="lane__head"><span class="lane__n">Each</span><span class="lane__title">Your farm</span></div>
+      <p class="lane__who">Every player</p>
+      <p>Take a <strong>farmyard board</strong> and your colour's <strong>5 people, 4 stables and 15 fences</strong>. Put <strong>one person in each wood room</strong>; the other three people, the fences and the stables wait in your supply.</p>
+    </div>
+    <div class="lane">
+      <div class="lane__head"><span class="lane__n">Each</span><span class="lane__title">Your hand</span></div>
+      <p class="lane__who">Every player</p>
+      <p>Deal <strong>7 minor improvements</strong> and <strong>7 occupations</strong>. First remove occupations marked for more players than you have: <strong>1+</strong> is always in, <strong>3+</strong> needs 3–4 players, <strong>4</strong> needs 4.</p>
+    </div>
+    <div class="lane">
+      <div class="lane__head"><span class="lane__n">Start</span><span class="lane__title">Starting player</span></div>
+      <p class="lane__who">Chosen at random</p>
+      <p>The starting player gets <strong>2 food</strong>; everyone else gets <strong>3 food</strong>. The token only moves when someone takes <strong>Meeting Place</strong>.</p>
+    </div>
+    <div class="lane">
+      <div class="lane__head"><span class="lane__n">Option</span><span class="lane__title">Draft instead of deal</span></div>
+      <p class="lane__who">Variant from the appendix</p>
+      <p>Deal 7 + 7, keep one of each type and pass the rest left; repeat until hands are full. Faster: keep 3 + 3, pass, then keep 2 + 2 from what arrives.</p>
+    </div>
+  </div>
+
+  <h3>Player count</h3>
+  <p>Only the extension board changes. It adds action spaces — including a second, pricier Lessons space for occupations.</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Players</th><th>Extra action spaces</th><th>Also</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>None</td><td>Start with <strong>0 food</strong>. Adults eat <strong>3</strong> at feeding (newborns 1). Forest gets 2 wood a round, not 3.</td></tr>
+        <tr><td>2</td><td>None</td><td>—</td></tr>
+        <tr><td>3</td><td>Grove (+2 wood), Hollow (+1 clay), Resource Market (1 reed or stone + 1 food), Lessons</td><td>Extra Lessons: <strong>2 food</strong> per occupation</td></tr>
+        <tr class="hl"><td>4</td><td>Copse (+1 wood), Grove (+2 wood), Hollow (+2 clay), Resource Market (1 reed + 1 stone + 1 food), Lessons, Traveling Players (+1 food)</td><td>Extra Lessons: first two occupations <strong>1 food</strong>, then <strong>2 food</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>What the round cards bring <span class="h-note">· order within a stage is random</span></h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Stage</th><th>Rounds</th><th>Cards</th><th>Harvest</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>1–4</td><td>Sheep Market, Fencing, Grain Utilization, Major Improvement</td><td>after 4</td></tr>
+        <tr><td>2</td><td>5–7</td><td>Basic Wish for Children, House Redevelopment, Western Quarry</td><td>after 7</td></tr>
+        <tr><td>3</td><td>8–9</td><td>Vegetable Seeds, Pig Market</td><td>after 9</td></tr>
+        <tr><td>4</td><td>10–11</td><td>Cattle Market, Eastern Quarry</td><td>after 11</td></tr>
+        <tr><td>5</td><td>12–13</td><td>Urgent Wish for Children, Cultivation</td><td>after 13</td></tr>
+        <tr class="hl"><td>6</td><td>14</td><td>Farm Redevelopment</td><td>after 14</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout callout--flag">
+    <span class="callout__label">Unverified</span>
+    <p><strong>Special Edition box contents.</strong> The Special Edition gathers earlier Agricola decks and expansions into one card pool and adds the new <strong>Irrigations</strong> expansion. Which decks you shuffle for a game, the exact card counts, and any Special Edition rule tweaks weren't confirmed for this page — follow your rulebook. 5–6 players use a separate expansion and aren't covered here.</p>
+  </div>
+
+</section>
+
+<!-- ================================================================ TEACH -->
+<section class="panel" id="panel-play" role="tabpanel" aria-labelledby="tab-play" hidden>
+
+  <h2>How to play</h2>
+  <p class="teachmeta"><span>⏱ About 20 minutes</span><span>✋ Teach with your own farmyard board in front of you, and point</span></p>
+
+  <ul class="overview" aria-label="The game in 60 seconds">
+    <li><span class="overview__k">Goal</span>Build the <strong>best all-round farm</strong>. Almost everything scores, and every category you skip costs points.</li>
+    <li><span class="overview__k">A round</span>Reveal one new action. Then take turns placing <strong>one person at a time</strong> on an empty action space and doing it.</li>
+    <li><span class="overview__k">Game ends</span>After the <strong>harvest of round 14</strong>. Score the farm; the most points wins.</li>
+  </ul>
+
+  <p>Bold speech bubbles are written to be read aloud. Italic lines are notes for you, the teacher.</p>
+
+  <h3 class="beat"><span class="beat__n">0</span>The pitch <span class="h-note">30 sec</span></h3>
+  <p class="say">"It's 1670 and you're a farming couple in a two-room wooden hut. Over fourteen rounds you'll plough, sow, fence, raise animals, build rooms and have children. The catch is food: six times a game, your family has to eat."</p>
+  <p class="why">Land the tension early: building versus feeding. Everything else hangs off it.</p>
+
+  <h3 class="beat"><span class="beat__n">1</span>Your turn</h3>
+  <p class="say">"Each person you own is one action per round. Starting with the first player, we take turns placing one person on an empty action space and doing that action right away. A taken space is blocked for everyone else until next round."</p>
+  <p class="say">"Spaces with an arrow pile up goods every round. If nobody takes the wood, there's more wood next round."</p>
+  <p class="why">Point at Forest, Clay Pit and Reed Bank. Show one round card going on the board — one new action arrives every round.</p>
+
+  <h3 class="beat"><span class="beat__n">2</span>The harvest <span class="h-note">teach this properly</span></h3>
+  <p class="say">"After rounds 4, 7, 9, 11, 13 and 14 there's a harvest, in three steps. First, fields: take one crop off every planted field. Second, feeding: every person eats two food — a baby born this round eats one. Third, breeding: any type of animal you have two or more of gets one baby, if you have room for it."</p>
+  <p class="why">Point at the harvest symbols on the board. The gaps shrink — four rounds, then three, then two, then one each.</p>
+
+  <h3 class="beat"><span class="beat__n">3</span>Feeding pressure and begging <span class="h-note">where new players get hurt</span></h3>
+  <p class="say">"If you can't pay all the food, you take a begging card for every food you're short. Each one is minus three points at the end, and you can never get rid of it."</p>
+  <p class="say">"Raw grain and vegetables are one food each. Animals are worth nothing as food until you own a Fireplace or Cooking Hearth to cook them."</p>
+  <p class="why">Say it plainly: the first harvest is at the end of round 4, and you start with 2–3 food. Two people need 4. Someone should take Day Laborer or Fishing, or buy a Fireplace, before then.</p>
+
+  <h3 class="beat"><span class="beat__n">4</span>Growing the family</h3>
+  <p class="say">"More people means more actions — and more mouths. To have a child you need more rooms than people, so build a room first: five wood and two reed. 'Wish for Children' arrives between rounds 5 and 7. Late in the game, 'Urgent Wish for Children' lets you grow without a spare room."</p>
+  <p class="why">A child placed this round doesn't act until next round, but it eats at the next harvest.</p>
+
+  <h3 class="beat"><span class="beat__n">5</span>Fields and crops</h3>
+  <p class="say">"Plough a field, then sow it. One grain sown becomes three on the field; one vegetable becomes two. Each harvest takes one off. New fields must touch your existing ones."</p>
+
+  <h3 class="beat"><span class="beat__n">6</span>Animals</h3>
+  <p class="say">"Animals need homes. Fences cost one wood each and must fully enclose a pasture. A pasture holds two animals per space, all one type. A stable doubles a pasture, or holds one animal on its own. And you can keep one pet in your house."</p>
+  <p class="why">Animals you can't house must be cooked or given back. Rearranging them is free at any time.</p>
+
+  <h3 class="beat"><span class="beat__n">7</span>Cards and improvements</h3>
+  <p class="say">"You hold seven occupations and seven minor improvements that only you can play. Occupations go down on Lessons — your first one's free. Minor improvements go down when an action says so. The ten major improvements on the side board are for anyone, and they're how you cook and bake."</p>
+  <p class="why">Have everyone read their hands during the teach. Don't explain individual cards yet.</p>
+
+  <h3 class="beat"><span class="beat__n">8</span>Scoring</h3>
+  <p class="say">"At the end you score fields, pastures, grain, vegetables, each animal type, stables in pastures, clay or stone rooms, three per person, and card points. You lose a point for every category you have none of, a point for every unused farm space, and three per begging card."</p>
+  <p class="why">Show the scoring table on the board extension. "A bit of everything" beats "a lot of one thing".</p>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>First-game tips</h3>
+      <ul>
+        <li><strong>Plan food for round 4 from round 1.</strong> Count mouths × 2 before every harvest.</li>
+        <li><strong>Get a cooking improvement early.</strong> A Fireplace turns animals and vegetables into food at any time.</li>
+        <li><strong>Grow your family when you can.</strong> More people means more actions — and an early child acts for many rounds.</li>
+        <li><strong>Touch every category.</strong> A single animal of a type turns −1 into +1 — a 2-point swing.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Don't teach yet</h3>
+      <ul class="pills">
+        <li>Individual card text</li>
+        <li>Clay Oven / Stone Oven</li>
+        <li>Joinery, Pottery &amp; Basketmaker bonuses</li>
+        <li>Scoring thresholds</li>
+        <li>Renovation to stone</li>
+        <li>Drafting</li>
+      </ul>
+      <p class="why" style="margin-bottom:0">All of it can wait until it's on the table.</p>
+    </div>
+  </div>
+
+</section>
+
+<!-- ================================================================ FAQ -->
+<section class="panel" id="panel-faq" role="tabpanel" aria-labelledby="tab-faq" hidden>
+  <h2>FAQ</h2>
+  <p>The rules groups actually argue about. Type a few words — they can be in any order.</p>
+  <div class="faqbar">
+    <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span class="sr-only">Search the FAQ</span><input id="faqSearch" type="search" placeholder="e.g. pet, renovate, begging…" autocomplete="off" enterkeyhint="search"></label>
+    <div class="faqmeta">
+      <span class="faqcount" id="faqCount"></span>
+      <span class="faqmeta__btns"><button class="chip" id="expandAll" type="button">Expand all</button><button class="chip" id="collapseAll" type="button">Collapse all</button></span>
+    </div>
+    <div class="chips" id="faqChips"></div>
+  </div>
+  <div id="faqResults"></div>
+  <div class="empty" id="faqEmpty">Nothing matches. Try one word, or tap <strong>All</strong> above.</div>
+</section>
+
+<!-- ================================================================ QUICK REF -->
+<section class="panel" id="panel-ref" role="tabpanel" aria-labelledby="tab-ref" hidden>
+
+  <h2>Quick reference</h2>
+
+  <div class="tool" id="roundTool">
+    <h3>Round &amp; harvest tracker</h3>
+    <p class="tool__hint" style="margin-top:0">Tap + as each new round card is revealed. Fourteen rounds, six harvests.</p>
+    <div class="stepper">
+      <button type="button" data-dec aria-label="Previous round">−</button>
+      <output data-out aria-live="polite"></output>
+      <button type="button" data-inc class="primary" aria-label="Next round">+</button>
+    </div>
+    <div class="btn-row"><span class="dots" aria-hidden="true" data-dots><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></div>
+    <div class="ticker__step">
+      <p class="ticker__n" data-stage></p>
+      <p class="ticker__t" data-next></p>
+      <p class="ticker__d" data-todo></p>
+    </div>
+    <div class="btn-row"><button class="btn btn--ghost" type="button" data-reset>New game</button></div>
+  </div>
+
+  <div class="tool" id="scoreTool">
+    <h3>Scoring calculator</h3>
+    <p class="tool__hint" style="margin-top:0">One farm at a time. Count grain and vegetables in your supply <strong>and</strong> on your fields. <strong>Card points</strong> = printed improvement points plus bonus points. Remembered on this device until you reset.</p>
+    <div class="calc__out" id="scoreTotal" aria-live="polite">Total: 0 points</div>
+    <div class="grid2" id="scoreRows"></div>
+    <div id="scoreBig"></div>
+    <div class="btn-row"><button class="btn btn--ghost" type="button" id="scoreReset">Reset for the next farm</button></div>
+  </div>
+
+  <h3>Scoring chart <span class="h-note">· Revised Edition</span></h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Category</th><th>−1</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead>
+      <tbody>
+        <tr><td>Field tiles</td><td>0&#8288;–&#8288;1</td><td>2</td><td>3</td><td>4</td><td>5+</td></tr>
+        <tr><td>Pastures</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4+</td></tr>
+        <tr><td>Grain</td><td>0</td><td>1&#8288;–&#8288;3</td><td>4&#8288;–&#8288;5</td><td>6&#8288;–&#8288;7</td><td>8+</td></tr>
+        <tr><td>Vegetables</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4+</td></tr>
+        <tr><td>Sheep</td><td>0</td><td>1&#8288;–&#8288;3</td><td>4&#8288;–&#8288;5</td><td>6&#8288;–&#8288;7</td><td>8+</td></tr>
+        <tr><td>Wild boar</td><td>0</td><td>1&#8288;–&#8288;2</td><td>3&#8288;–&#8288;4</td><td>5&#8288;–&#8288;6</td><td>7+</td></tr>
+        <tr><td>Cattle</td><td>0</td><td>1</td><td>2&#8288;–&#8288;3</td><td>4&#8288;–&#8288;5</td><td>6+</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card">
+    <ul>
+      <li><strong>Unused farmyard spaces:</strong> −1 each.</li>
+      <li><strong>Fenced stables:</strong> 1 each (max 4). Unfenced stables score nothing.</li>
+      <li><strong>Rooms:</strong> clay 1 each, stone 2 each, wood 0.</li>
+      <li><strong>People:</strong> 3 each (max 15).</li>
+      <li><strong>Cards:</strong> printed points on improvements, plus bonus points from card text.</li>
+      <li><strong>Begging cards:</strong> −3 each.</li>
+      <li><strong>Tie:</strong> most building resources left wins; still tied, share the place.</li>
+    </ul>
+  </div>
+
+  <h3>A round in five lines</h3>
+  <ol class="steps">
+    <li><strong>Reveal</strong> the top round card onto this round's space. Collect any goods that cards put on it.</li>
+    <li><strong>Refill</strong> every accumulation (arrow) space, even ones that still have goods.</li>
+    <li>From the starting player, <strong>place one person at a time</strong> on an empty space and take its action.</li>
+    <li>All placed? <strong>Everyone goes home</strong>. Newborns move into their rooms.</li>
+    <li>After rounds 4, 7, 9, 11, 13, 14: <strong>harvest</strong> — fields, then feeding, then breeding.</li>
+  </ol>
+
+  <h3>The rules that break games</h3>
+  <div class="card">
+    <ol>
+      <li><strong>2 food per person each harvest</strong> (1 for a baby born that round). Short? <strong>−3 per begging card</strong>, forever.</li>
+      <li><strong>Animals aren't food</strong> without a Fireplace, Cooking Hearth or a cooking card.</li>
+      <li><strong>Wish for Children needs more rooms than people</strong> — people out on action spaces still count.</li>
+      <li><strong>Pastures hold 2 per space, one type</strong>; each stable inside doubles it. One pet in the house.</li>
+      <li><strong>Renovate the whole house at once</strong>, wood → clay → stone, and only add rooms of your current material.</li>
+      <li><strong>Every category you have none of is −1</strong>, and so is every unused farm space.</li>
+      <li><strong>No new cards:</strong> your opening 7 + 7 are all you get.</li>
+    </ol>
+  </div>
+
+</section>
+
+<footer class="sitefoot">
+  <p><strong>Unofficial, player-made table aid for Agricola: Special Edition</strong> (Lookout Games with Awaken Realms, designer Uwe Rosenberg). Base game, 1–4 players; rules as the 2016 Revised Edition.</p>
+  <p>Sources: Lookout Games English Revised Edition rulebook and appendix (2016); Awaken Realms campaign announcements for the Special Edition.</p>
+  <p>The official rulebook wins any disagreement. <a href="index.html">← All games</a></p>
+</footer>
+
+</div>
+</main>
+
+<button class="iconbtn totop" id="toTop" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
+<script src="assets/app.js"></script>
+<script src="data/agricola.js"></script>
+<script>
+/* Agricola: round & harvest tracker */
+(function () {
+  var HARVESTS = [4, 7, 9, 11, 13, 14];
+  var STAGES = [
+    { s: 1, from: 1, to: 4, cards: 'Sheep Market, Fencing, Grain Utilization, Major Improvement' },
+    { s: 2, from: 5, to: 7, cards: 'Basic Wish for Children, House Redevelopment, Western Quarry' },
+    { s: 3, from: 8, to: 9, cards: 'Vegetable Seeds, Pig Market' },
+    { s: 4, from: 10, to: 11, cards: 'Cattle Market, Eastern Quarry' },
+    { s: 5, from: 12, to: 13, cards: 'Urgent Wish for Children, Cultivation' },
+    { s: 6, from: 14, to: 14, cards: 'Farm Redevelopment' }
+  ];
+  TableAids.stepper('roundTool', {
+    min: 1, max: 14, value: 1, key: 'agricola-round',
+    render: function (n) {
+      var h = HARVESTS.indexOf(n) > -1;
+      return 'Round ' + n + '<small>' + (n === 14 ? 'final round + harvest' : h ? 'harvest this round' : 'no harvest') + '</small>';
+    },
+    change: function (n, el) {
+      var next = HARVESTS.filter(function (r) { return r >= n; })[0];
+      var st = STAGES.filter(function (x) { return n >= x.from && n <= x.to; })[0];
+      el.querySelectorAll('[data-dots] .dot').forEach(function (d, i) { d.classList.toggle('lit', HARVESTS[i] < n); });
+      el.querySelector('[data-stage]').textContent = 'Stage ' + st.s + ' · rounds ' + st.from + (st.to > st.from ? '–' + st.to : '') + ' · ' + st.cards;
+      var left = next - n;
+      el.querySelector('[data-next]').textContent = left === 0
+        ? (n === 14 ? 'Final harvest at the end of this round — then score' : 'Harvest at the end of this round')
+        : 'Next harvest: end of round ' + next + ' (' + left + ' round' + (left > 1 ? 's' : '') + ' after this)';
+      el.querySelector('[data-todo]').innerHTML = left === 0
+        ? '<strong>1 Fields:</strong> take 1 crop from every planted field. <strong>2 Feeding:</strong> 2 food per person, 1 per baby born this round — short = 1 begging card (−3) per food. <strong>3 Breeding:</strong> 2+ of a type = 1 newborn, if housed.'
+        : 'Count your food now: <strong>2 per person</strong>, 1 per baby born in the harvest round. Raw grain and vegetables are 1 food each; animals need a cooking improvement.';
+    }
+  });
+})();
+
+/* Agricola: end-game scoring calculator (Revised Edition scoring chart) */
+(function () {
+  function tier(n, steps) { /* steps = minimum counts for 1,2,3,4 points; 0 of the thing = -1 */
+    if (n === 0) return -1;
+    var p = 0; steps.forEach(function (s) { if (n >= s) p++; }); return p;
+  }
+  var CATS = [
+    { k: 'fields',   label: 'Field tiles',     max: 15, pts: function (n) { return n <= 1 ? -1 : Math.min(n - 1, 4); } },
+    { k: 'pastures', label: 'Pastures',        max: 15, pts: function (n) { return n === 0 ? -1 : Math.min(n, 4); } },
+    { k: 'grain',    label: 'Grain',           max: 60, pts: function (n) { return tier(n, [1, 4, 6, 8]); } },
+    { k: 'veg',      label: 'Vegetables',      max: 40, pts: function (n) { return n === 0 ? -1 : Math.min(n, 4); } },
+    { k: 'sheep',    label: 'Sheep',           max: 60, pts: function (n) { return tier(n, [1, 4, 6, 8]); } },
+    { k: 'boar',     label: 'Wild boar',       max: 60, pts: function (n) { return tier(n, [1, 3, 5, 7]); } },
+    { k: 'cattle',   label: 'Cattle',          max: 60, pts: function (n) { return tier(n, [1, 2, 4, 6]); } },
+    { k: 'unused',   label: 'Unused spaces',   max: 13, pts: function (n) { return -n; } },
+    { k: 'stables',  label: 'Fenced stables',  max: 4,  pts: function (n) { return n; } },
+    { k: 'clay',     label: 'Clay rooms',      max: 15, pts: function (n) { return n; } },
+    { k: 'stone',    label: 'Stone rooms',     max: 15, pts: function (n) { return n * 2; } },
+    { k: 'people',   label: 'Family members',  min: 2, value: 2, max: 5, pts: function (n) { return n * 3; } },
+    { k: 'begging',  label: 'Begging cards',   max: 40, pts: function (n) { return n * -3; } },
+    { k: 'penalty',  label: 'Card penalties',  max: 40, pts: function (n) { return -n; } },
+    { k: 'cards',    label: 'Card points', max: 99, big: true, pts: function (n) { return n; } }
+  ];
+  var rows = document.getElementById('scoreRows');
+  var big = document.getElementById('scoreBig');
+  var totalEl = document.getElementById('scoreTotal');
+  var vals = {}, ctrls = [];
+
+  function fmt(p) { return (p > 0 ? '+' : p < 0 ? '−' : '') + Math.abs(p); }
+  function total() {
+    var t = 0; CATS.forEach(function (c) { t += c.pts(vals[c.k]); });
+    totalEl.innerHTML = 'Total: ' + (t < 0 ? '−' + Math.abs(t) : t) + ' point' + (Math.abs(t) === 1 ? '' : 's');
+  }
+
+  CATS.forEach(function (c) {
+    var box = document.createElement('div');
+    box.innerHTML =
+      '<div class="stepper">' +
+      '<button type="button" data-dec aria-label="' + c.label + ': one fewer">−</button>' +
+      '<output data-out aria-live="polite"></output>' +
+      '<button type="button" data-inc class="primary" aria-label="' + c.label + ': one more">+</button>' +
+      '</div>' +
+      (c.big ? '<div class="btn-row" style="margin-top:8px"><button class="btn btn--ghost" type="button" data-dec="5">−5</button><button class="btn btn--ghost" type="button" data-inc="5">+5</button></div>' : '');
+    (c.big ? big : rows).appendChild(box);
+    ctrls.push({ c: c, s: TableAids.stepper(box, {
+      min: c.min || 0, max: c.max, value: c.value, key: 'agricola-score-' + c.k,
+      render: function (n) { return n + '<small>' + c.label + ' · ' + fmt(c.pts(n)) + '</small>'; },
+      change: function (n) { vals[c.k] = n; total(); }
+    }) });
+  });
+
+  document.getElementById('scoreReset').addEventListener('click', function () {
+    ctrls.forEach(function (x) { x.s.set(x.c.value || x.c.min || 0); });
+    TableAids.toast('Scores cleared');
+  });
+})();
+</script>
+</body>
+</html>

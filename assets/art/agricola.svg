@@ -1,0 +1,34 @@
+<svg viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <linearGradient id="agSky" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#22385a"/><stop offset=".55" stop-color="#7b8db0"/><stop offset="1" stop-color="#f2b97a"/>
+  </linearGradient>
+  <g id="agSheep"><ellipse cx="0" cy="0" rx="19" ry="12" fill="#f1ece0"/><ellipse cx="-19" cy="-5" rx="6.5" ry="5" fill="#2b2420"/><path d="M-10 10v9M-3 11v8M6 11v8M13 10v9" stroke="#2b2420" stroke-width="3" stroke-linecap="round"/></g>
+</defs>
+<rect width="800" height="300" fill="url(#agSky)"/>
+<circle cx="590" cy="178" r="72" fill="#ffd98a" opacity=".16"/>
+<circle cx="590" cy="178" r="40" fill="#ffe2a4" opacity=".95"/>
+<g fill="#f7e6cf" opacity=".5"><rect x="92" y="62" width="122" height="10" rx="5"/><rect x="124" y="50" width="70" height="12" rx="6"/><rect x="640" y="80" width="104" height="9" rx="4.5"/><rect x="664" y="70" width="52" height="10" rx="5"/></g>
+<path d="M0 196 C110 170 210 186 320 180 C430 174 520 192 640 184 C720 179 770 186 800 182 L800 300 L0 300 Z" fill="#5c6f5b"/>
+<path d="M0 214 C120 200 260 204 400 214 L400 300 L0 300 Z" fill="#7b5a39"/>
+<g fill="none" stroke="#5f4329" stroke-width="5"><path d="M0 226 C120 212 260 216 400 226"/><path d="M0 240 C120 226 260 230 400 240"/><path d="M0 254 C120 240 260 244 400 254"/></g>
+<path d="M380 216 C500 204 660 206 800 200 L800 300 L380 300 Z" fill="#d5a346"/>
+<g fill="none" stroke="#b07f2c" stroke-width="9" stroke-dasharray="2 7"><path d="M392 226 C520 214 660 216 800 210"/><path d="M392 240 C520 228 660 230 800 224"/></g>
+<rect x="142" y="164" width="11" height="22" fill="#55351d"/>
+<g fill="#f2e3cf" opacity=".55"><circle cx="150" cy="150" r="6"/><circle cx="158" cy="136" r="8"/><circle cx="170" cy="120" r="10"/></g>
+<rect x="70" y="196" width="98" height="44" fill="#6b4426"/>
+<path d="M70 207h98M70 218h98M70 229h98" stroke="#55351d" stroke-width="2"/>
+<path d="M56 201 L119 156 L182 201 Z" fill="#c99d50"/>
+<path d="M56 201 L182 201 L176 207 L62 207 Z" fill="#a57b38"/>
+<rect x="104" y="213" width="19" height="27" fill="#2e1c10"/>
+<rect x="138" y="211" width="15" height="11" fill="#ffd98a"/>
+<circle cx="222" cy="210" r="22" fill="#31482c"/><rect x="219" y="214" width="6" height="26" fill="#31482c"/>
+<path d="M0 252 C160 240 320 254 480 248 C620 243 720 254 800 250 L800 300 L0 300 Z" fill="#3f5e35"/>
+<use href="#agSheep" transform="translate(420 262)"/>
+<use href="#agSheep" transform="translate(500 270) scale(1.1)"/>
+<use href="#agSheep" transform="translate(600 260) scale(.9)"/>
+<use href="#agSheep" transform="translate(690 272)"/>
+<path d="M0 284 C200 276 420 290 800 282 L800 300 L0 300 Z" fill="#27402a"/>
+<g fill="#3a2716"><rect x="330" y="256" width="7" height="38"/><rect x="430" y="258" width="7" height="38"/><rect x="530" y="257" width="7" height="38"/><rect x="630" y="256" width="7" height="38"/><rect x="730" y="255" width="7" height="38"/></g>
+<path d="M326 268 L800 264 M326 282 L800 278" stroke="#3a2716" stroke-width="5"/>
+</svg>

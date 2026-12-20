@@ -1,0 +1,33 @@
+<svg viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="htSky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#20242c"/><stop offset="1" stop-color="#4a3a34"/>
+          </linearGradient>
+          <pattern id="checks" width="40" height="20" patternUnits="userSpaceOnUse">
+            <rect width="40" height="20" fill="#e8e4da"/>
+            <rect width="20" height="10" fill="#1a1a1a"/><rect x="20" y="10" width="20" height="10" fill="#1a1a1a"/>
+          </pattern>
+        </defs>
+        <rect width="800" height="300" fill="url(#htSky)"/>
+        <rect y="196" width="800" height="104" fill="#3a3f3c"/>
+        <path d="M-20 236 C160 196 300 268 500 232 C640 208 720 226 820 214" stroke="#5b615d" stroke-width="56" fill="none" stroke-linecap="round"/>
+        <path d="M-20 236 C160 196 300 268 500 232 C640 208 720 226 820 214" stroke="#e8e4da" stroke-width="3" fill="none" stroke-dasharray="22 20" opacity=".55"/>
+        <rect x="0" y="180" width="800" height="16" fill="url(#checks)" opacity=".85"/>
+        <g opacity=".5" stroke="#ff9b6a" stroke-width="5" stroke-linecap="round">
+          <path d="M70 118 h110"/><path d="M40 142 h80"/><path d="M110 96 h70"/>
+        </g>
+        <!-- car -->
+        <g transform="translate(300 168)">
+          <path d="M22 60 c8 -22 40 -30 78 -30 l10 -18 c4 -8 12 -12 22 -12 h26 c10 0 16 6 14 14 l-4 16 c34 2 58 12 62 30 z" fill="#ff6a45"/>
+          <path d="M138 14 h20 c8 0 12 5 10 12 l-3 12 h-34 z" fill="#2a2f33"/>
+          <path d="M22 60 h214 c6 0 8 8 0 8 H22 c-6 0 -6 -8 0 -8z" fill="#c4462a"/>
+          <circle cx="70" cy="66" r="26" fill="#171a17"/><circle cx="70" cy="66" r="11" fill="#8c9490"/>
+          <circle cx="200" cy="66" r="26" fill="#171a17"/><circle cx="200" cy="66" r="11" fill="#8c9490"/>
+          <rect x="236" y="14" width="10" height="34" rx="4" fill="#2a2f33"/>
+          <rect x="226" y="10" width="34" height="8" rx="4" fill="#2a2f33"/>
+          <circle cx="126" cy="22" r="12" fill="#f2e6c8"/>
+        </g>
+        <g opacity=".55" stroke="#ffb08a" stroke-width="4" stroke-linecap="round">
+          <path d="M250 214 h-70"/><path d="M262 234 h-104"/><path d="M240 254 h-58"/>
+        </g>
+      </svg>
