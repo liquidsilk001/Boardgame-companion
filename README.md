@@ -22,7 +22,8 @@ Unofficial and player-made throughout. Each game's official rulebook wins any di
   (Heat), an Event Phase caller (Nemesis: Lockdown), a bid-ceiling counter (Skull), a race
   tracker (Magical Athlete), a round counter (Faraway), a keys/artifact tracker (Sub Terra II),
   a finish-line counter (Long Shot), a three-roll counter (King of Tokyo), and an end-game
-  scoring calculator plus harvest tracker (Agricola).
+  scoring calculator plus harvest tracker (Agricola), and a resource tracker plus skill-check
+  calculator (Unfathomable).
 - **Keep screen awake:** the cup icon in the top bar stops the screen sleeping mid-game
   (on browsers that support the Screen Wake Lock API).
 - Dark and light themes; on phones, a bottom tab bar; keyboard shortcut `/` to search.
@@ -41,7 +42,8 @@ Unofficial and player-made throughout. Each game's official rulebook wins any di
 | Sub Terra II: Inferno's Edge | Inside the Box | 1–6 |
 | Long Shot: The Dice Game | Perplext | 1–8 |
 | King of Tokyo: Monster Box | IELLO | 2–6 |
-| Agricola: Special Edition | Lookout Games | 1–4 |
+| Agricola: Special Edition | Lookout Games · Awaken Realms | 1–4 (base) |
+| Unfathomable | Fantasy Flight Games | 3–6 |
 
 ## Files
 
@@ -49,7 +51,7 @@ No build step. Upload the whole folder as-is.
 
 ```
 ├── index.html              landing page
-├── <game>.html             one page per game (11)
+├── <game>.html             one page per game (12)
 ├── data/<game>.js          each game's FAQ
 ├── assets/
 │   ├── app.css             the shared design system (all pages)
@@ -118,23 +120,17 @@ remember their value on the device until reset.
 
 ## Sources
 
-Rulings are drawn from the publishers' own material:
+The pages are based on each game's official English rulebook (and official FAQ where one exists):
+Lookout (Forest Shuffle, Agricola), Arcane Wonders (World Wonders), Days of Wonder (Heat),
+Awaken Realms (Nemesis: Lockdown), Lui-même / Space Cowboys (Skull), CMYK (Magical Athlete),
+Catch Up Games (Faraway), Inside the Box (Sub Terra II + Typhaon Wakes), Perplext (Long Shot),
+IELLO (King of Tokyo Monster Box, Power Up!, Halloween) and Fantasy Flight Games (Unfathomable).
 
-- **Forest Shuffle** — Lookout Games English rulebook (rev. 260209) and the publisher FAQ.
-- **World Wonders** — Arcane Wonders English rulebook (rev. 1).
-- **Heat: Pedal to the Metal** — Days of Wonder Rules booklet, plus the Advanced Play and
-  Championship booklet (Advanced Rules v1.1).
-- **Nemesis: Lockdown** — Awaken Realms English rulebook and official Lockdown FAQ (25 March 2022).
-- **Skull** — Lui-même / Space Cowboys English rules (Skull & Roses).
-- **Magical Athlete** — CMYK Games English rulebook (2025 edition, updated by Richard Garfield).
-- **Faraway** — Catch Up Games English rulebook.
-- **Sub Terra II: Inferno's Edge** — Inside the Box rulebook and scenario sheets, plus the Typhaon
-  Wakes expansion. Scenario-specific values are left to the rulebook rather than fixed on the page.
-- **Long Shot: The Dice Game** — Perplext English rulebook. Horse powers and payout odds depend on
-  which horse sets are in play, so they're described in general.
-- **King of Tokyo: Monster Box** — IELLO rulebooks for the base game (2nd edition), Power Up!
-  (Evolutions) and the Halloween pack (Costumes). Card wording beats the page summaries.
+**Be aware:** the 2026 rules audit did not check every game against the publisher's own PDF.
+For some games it used third-party transcriptions of the rulebook, or no external source at all.
+`CHANGELOG.md` says exactly which source was used for each game, lists every ruling that changed,
+and has a **Please verify** list per game. Check those against your own copy before relying on them.
 
-Anything that couldn't be confirmed from an official source is flagged on the page with a dashed
-**Unverified** box rather than stated as fact. See `CHANGELOG.md` for every ruling that changed
-in the 2026 revision.
+Some details are deliberately left to the rulebook rather than fixed on the page: Sub Terra II
+scenario values, Long Shot horse powers and payouts, and the Agricola Special Edition card pools.
+Anything that couldn't be confirmed is shown on the page in a dashed **Unverified** box.

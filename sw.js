@@ -5,7 +5,7 @@ var VERSION = 'v2-2026-12-21';
 var CACHE = 'tableaids-' + VERSION;
 
 var GAMES = ['forest-shuffle', 'world-wonders', 'heat', 'nemesis-lockdown', 'skull',
-  'magical-athlete', 'faraway', 'sub-terra-2', 'long-shot', 'king-of-tokyo', 'agricola'];
+  'magical-athlete', 'faraway', 'sub-terra-2', 'long-shot', 'king-of-tokyo', 'agricola', 'unfathomable'];
 
 var FILES = ['./', 'index.html', 'manifest.webmanifest',
   'assets/app.css', 'assets/app.js', 'assets/icon.svg', 'assets/icon-192.png', 'assets/apple-touch-icon.png']

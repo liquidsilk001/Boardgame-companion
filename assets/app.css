@@ -554,3 +554,8 @@ footer.sitefoot p{margin:0 0 8px}
   .hero__art{max-height:120px}
   a{color:inherit}
 }
+
+/* ---------- jump links: <nav class="chips jump"><a class="chip" href="#ref-noise">Noise</a>… ---------- */
+a.chip{text-decoration:none}
+.chips.jump{margin-bottom:6px}
+.ticker__ctrl button:disabled,.btn:disabled,.stepper button:disabled,.tracker__btn:disabled{opacity:.4;cursor:default;transform:none}

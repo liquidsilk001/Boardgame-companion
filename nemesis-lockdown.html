@@ -326,9 +326,10 @@
 <section class="panel" id="panel-ref" role="tabpanel" aria-labelledby="tab-ref" hidden>
 
   <h2>Quick reference</h2>
+  <nav class="chips jump" aria-label="Jump to"><a class="chip" href="#ref-event">Event Phase</a><a class="chip" href="#ref-actions">Actions</a><a class="chip" href="#ref-noise">Noise</a><a class="chip" href="#ref-encounter">Encounters</a><a class="chip" href="#ref-attacks">Attacks</a><a class="chip" href="#ref-combat">Combat</a><a class="chip" href="#ref-wounds">Wounds</a><a class="chip" href="#ref-bag">Intruder bag</a><a class="chip" href="#ref-exits">Exits</a><a class="chip" href="#ref-end">Game end</a></nav>
 
   <div class="ticker" id="eventTool">
-    <h3>Event Phase caller</h3>
+    <h3 id="ref-event">Event Phase caller</h3>
     <p class="tool__hint" style="margin-top:0">The most-forgotten sequence in the game. Hand this to your clock watcher and tap through it once everyone has passed.</p>
     <div class="ticker__step" aria-live="polite">
       <p class="ticker__n" id="tkN">Step 1 of 7</p>
@@ -343,7 +344,7 @@
   </div>
 
   <div class="tool" id="roundTool">
-    <h3>Round counter</h3>
+    <h3 id="ref-round">Round counter</h3>
     <p class="tool__hint" style="margin-top:0">Goes up when you finish the caller. Handy for "did we already move the Time token?"</p>
     <div class="stepper">
       <button type="button" data-dec aria-label="Previous round">−</button>
@@ -353,7 +354,7 @@
     <div class="btn-row"><button class="btn btn--ghost" type="button" data-reset>New game</button></div>
   </div>
 
-  <h3>Player Phase</h3>
+  <h3 id="ref-phase">Player Phase</h3>
   <ol class="steps">
     <li><strong>Draw up to 5</strong> (6 in the Isolation Room). Empty deck? Shuffle your discard pile first.</li>
     <li><strong>Pass the First Player token</strong> one seat left — every round except the first.</li>
@@ -361,7 +362,7 @@
     <li><strong>End your turn in Fire?</strong> 1 Light Wound — even on the turn you pass, but not again that round.</li>
   </ol>
 
-  <h3>The six that break games</h3>
+  <h3 id="ref-rules">The six that break games</h3>
   <div class="card">
     <ol>
       <li><strong>No Noise roll when you enter a room with a Character or an Intruder in it.</strong> Only empty rooms.</li>
@@ -373,7 +374,7 @@
     </ol>
   </div>
 
-  <h3>Basic actions</h3>
+  <h3 id="ref-actions">Basic actions</h3>
   <div class="tablewrap">
     <table>
       <thead><tr><th>Action</th><th>Cost</th><th>What it does</th></tr></thead>
@@ -396,7 +397,7 @@
     <p>The cost numbers are printed as icons, not text. Move and Shoot (1 each) are confirmed by the rulebook's examples; the others follow the original Nemesis. Check them against the action symbols on your Help card.</p>
   </div>
 
-  <h3>Entering a room &amp; Noise</h3>
+  <h3 id="ref-noise">Entering a room &amp; Noise</h3>
   <ol class="steps">
     <li><strong>Face-down room?</strong> Flip it, reveal its exploration token, turn the tile so the token's number faces the item counter, then resolve the token.</li>
     <li><strong>Room empty</strong> (no Character, no Intruder)? Roll the Noise die — unless the token was Silence or Danger.</li>
@@ -412,7 +413,7 @@
     </table>
   </div>
 
-  <h3>Encounter &amp; Surprise Attack</h3>
+  <h3 id="ref-encounter">Encounter &amp; Surprise Attack</h3>
   <ol class="steps">
     <li><strong>Clear all Noise</strong> from every corridor connected to the room (Technical Corridors too).</li>
     <li><strong>Draw an Intruder token.</strong> First Intruder of the game? Everyone discards one Objective now.</li>
@@ -420,7 +421,7 @@
     <li><strong>Compare</strong> the token's number — <strong>blue if powered, red if dark</strong> — to the cards in your hand, Contamination included. <strong>Fewer cards = Surprise Attack.</strong></li>
   </ol>
 
-  <h3>Intruder attacks</h3>
+  <h3 id="ref-attacks">Intruder attacks</h3>
   <div class="card">
     <ul>
       <li><strong>When:</strong> a Surprise Attack, the Event Phase attack step, or someone Escaping.</li>
@@ -430,7 +431,7 @@
     </ul>
   </div>
 
-  <h3>Fighting back</h3>
+  <h3 id="ref-combat">Fighting back</h3>
   <div class="tablewrap">
     <table>
       <thead><tr><th>Die face</th><th>Shoot</th><th>Melee</th></tr></thead>
@@ -454,7 +455,7 @@
     </ul>
   </div>
 
-  <h3>Wounds &amp; contamination</h3>
+  <h3 id="ref-wounds">Wounds &amp; contamination</h3>
   <div class="card">
     <ul>
       <li>1st Light Wound → marker on the upper space. 2nd → move it to the lower space. 3rd → discard it and draw a <strong>Serious Wound</strong> card.</li>
@@ -465,7 +466,7 @@
     </ul>
   </div>
 
-  <h3>Intruder bag development <span class="h-note">Event Phase, step 7</span></h3>
+  <h3 id="ref-bag">Intruder bag development <span class="h-note">Event Phase, step 7</span></h3>
   <div class="tablewrap">
     <table>
       <thead><tr><th>Token drawn</th><th>What happens</th></tr></thead>
@@ -479,7 +480,7 @@
     </table>
   </div>
 
-  <h3>The three exits</h3>
+  <h3 id="ref-exits">The three exits</h3>
   <div class="tablewrap">
     <table>
       <thead><tr><th>Exit</th><th>What it needs</th></tr></thead>
@@ -491,13 +492,13 @@
     </table>
   </div>
 
-  <h3>How it ends</h3>
+  <h3 id="ref-end">How it ends</h3>
   <ol class="steps dim">
     <li><strong>Time runs out</strong> (final red slot) — everyone outside the Isolation Room dies; Intruders survive.</li>
     <li><strong>The facility explodes</strong> — red Autodestruction reached, or a 13th Fire or 11th Malfunction marker needed. Everyone inside dies, Isolation included, and the Queen too.</li>
     <li><strong>Nobody left inside</strong> — the last active Character escapes, isolates or dies. Jump the Time token to Autodestruction / Alert (if active) or the end, and resolve it.</li>
   </ol>
-  <h3>Victory Check</h3>
+  <h3 id="ref-victory">Victory Check</h3>
   <ol class="steps">
     <li><strong>Contingency:</strong> reveal the Active token and apply it to every survivor.</li>
     <li><strong>Contamination:</strong> scan every Contamination card you own. Any INFECTED (or a Larva on your board) → shuffle all your cards, draw 4; any Contamination card among them and you die.</li>

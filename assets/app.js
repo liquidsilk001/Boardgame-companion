@@ -130,19 +130,34 @@
         var n = tabs[(i + d + tabs.length) % tabs.length]; n.focus(); n.click(); e.preventDefault();
       });
     });
+    // the tab that contains an element, e.g. #ref-noise lives in the "ref" panel
+    function tabFor(el) {
+      var p = el && el.closest && el.closest('.panel');
+      return p ? p.id.replace('panel-', '') : null;
+    }
+    function jumpTo(el, animate) {
+      var t = tabFor(el); if (!t) return false;
+      set(t, { animate: animate });
+      requestAnimationFrame(function () { el.scrollIntoView({ behavior: animate ? 'smooth' : 'auto', block: 'start' }); });
+      return true;
+    }
     function fromHash() {
-      var h = (location.hash || '').replace('#', '');
-      if (h && $('#tab-' + h)) { set(h); return true; }
-      return false;
+      var h = decodeURIComponent((location.hash || '').replace('#', ''));
+      if (!h) return false;
+      if ($('#tab-' + h)) { set(h); return true; }
+      return jumpTo(doc.getElementById(h), false);
     }
     if (!fromHash()) set(tabs[0].id.replace('tab-', ''));
     window.addEventListener('hashchange', fromHash);
-    // links like <a href="#faq"> inside the page switch tabs too
+    // links like <a href="#faq"> or <a href="#ref-noise"> inside the page switch tabs too
     doc.addEventListener('click', function (e) {
       var a = e.target.closest && e.target.closest('a[href^="#"]');
       if (!a) return;
       var id = a.getAttribute('href').slice(1);
-      if ($('#tab-' + id)) { e.preventDefault(); history.replaceState && history.replaceState(null, '', '#' + id); set(id, { animate: true, scroll: true }); }
+      if (!id) return;
+      if ($('#tab-' + id)) { e.preventDefault(); history.replaceState && history.replaceState(null, '', '#' + id); set(id, { animate: true, scroll: true }); return; }
+      var el = doc.getElementById(id);
+      if (el && tabFor(el)) { e.preventDefault(); history.replaceState && history.replaceState(null, '', '#' + id); jumpTo(el, true); }
     });
   })();
 
@@ -281,7 +296,8 @@
     if (!el) return null;
     o = o || {};
     var min = o.min == null ? 0 : o.min, max = o.max == null ? Infinity : o.max;
-    var n = o.key ? store.get('n-' + o.key, o.value || min) : (o.value || min);
+    var start = o.value != null ? o.value : min;
+    var n = o.key ? store.get('n-' + o.key, start) : start;
     var out = $('[data-out]', el);
     function draw() {
       if (out) out.innerHTML = o.render ? o.render(n) : String(n);
@@ -293,7 +309,7 @@
     function set(v) { n = Math.max(min, Math.min(max, v)); if (o.key) store.set('n-' + o.key, n); draw(); }
     $$('[data-dec]', el).forEach(function (b) { b.addEventListener('click', function () { tap(); set(n - (+b.getAttribute('data-dec') || 1)); }); });
     $$('[data-inc]', el).forEach(function (b) { b.addEventListener('click', function () { tap(); set(n + (+b.getAttribute('data-inc') || 1)); }); });
-    $$('[data-reset]', el).forEach(function (b) { b.addEventListener('click', function () { set(o.value || min); }); });
+    $$('[data-reset]', el).forEach(function (b) { b.addEventListener('click', function () { set(start); }); });
     draw();
     return { get: function () { return n; }, set: set };
   };
