@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dune: Imperium – Uprising — Setup, Teach &amp; FAQ · Table Aids</title>
+<meta name="description" content="Unofficial table aid for Dune: Imperium – Uprising, made for the 6-player team game: step-by-step setup pictures, a simple teach script, a searchable rules FAQ, a team score tracker and a combat strength calculator.">
+<meta name="theme-color" content="#130f0b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Table Aids">
+<link rel="stylesheet" href="assets/app.css">
+<style>:root{--hue:60;--accent-d:#f0a04b;--accent-l:#a3560f}</style>
+<script>try{var t=(localStorage.getItem('tableaids-theme')||'').replace(/"/g,'');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}</script>
+</head>
+<body data-game="dune-uprising">
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ============ top bar (identical on every game page except the title) ============ -->
+<header class="topbar">
+  <div class="topbar__in">
+    <a class="iconbtn" href="index.html" aria-label="All games"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg><span class="lbl">All games</span></a>
+    <p class="topbar__title">Dune: Uprising</p>
+    <span class="topbar__spacer"></span>
+    <a class="iconbtn" data-lang-link href="dune-uprising-th.html" lang="th" hreflang="th" aria-label="อ่านภาษาไทย">ไทย</a>
+    <button class="iconbtn" id="wakeBtn" type="button" aria-pressed="false" aria-label="Keep the screen on" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/><path d="M6 2v2M10 2v2M14 2v2"/></svg><span class="lbl">Awake</span></button>
+    <button class="iconbtn" id="themeBtn" type="button" aria-label="Switch theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span class="lbl">Light</span></button>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap" style="padding-bottom:0">
+  <section class="hero">
+    <img class="hero__art" src="assets/art/dune-uprising.svg" alt="Desert dunes at dusk under two moons, with a giant sandworm arching out of the sand" width="800" height="300">
+    <div class="hero__body">
+      <p class="eyebrow">Table reference · Unofficial</p>
+      <h1>Dune: Imperium – Uprising</h1>
+      <p class="lede">Send your Agents, buy better cards and fight for the desert planet. This guide is made for <strong>6 players: two teams of three</strong>.</p>
+      <ul class="meta">
+        <li><b>1–4 or 6</b> players</li>
+        <li><b>60–120</b> min</li>
+        <li>Teach <b>~15 min</b></li>
+        <li>Dire Wolf Digital</li>
+        <li>Designer <b>Paul Dennen</b></li>
+      </ul>
+    </div>
+  </section>
+</div>
+
+<!-- ============ tabs (identical on every game page) ============ -->
+<nav class="tabs" aria-label="Sections">
+  <div class="tabs__in">
+    <div class="tabs__track" role="tablist">
+      <button class="tab" role="tab" id="tab-setup" aria-controls="panel-setup" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg><span>Setup</span></button>
+      <button class="tab" role="tab" id="tab-play" aria-controls="panel-play" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span class="tab__long">How to play</span><span class="tab__short">Teach</span></button>
+      <button class="tab" role="tab" id="tab-faq" aria-controls="panel-faq" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M9.2 9.2a3 3 0 0 1 5.6 1.3c0 2-2.8 2.5-2.8 4"/><circle cx="12" cy="17.6" r=".6" fill="currentColor"/></svg><span>FAQ</span></button>
+      <button class="tab" role="tab" id="tab-ref" aria-controls="panel-ref" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><span class="tab__long">Quick ref</span><span class="tab__short">Ref</span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<!-- ================================================================ SETUP -->
+<section class="panel" id="panel-setup" role="tabpanel" aria-labelledby="tab-setup">
+
+  <h2>Setup for 6 players <span class="h-note">· 15–20 minutes the first time</span></h2>
+  <p>This is a <strong>team game: 3 against 3</strong>. Each team has <strong>1 Commander</strong> (the leader) and <strong>2 Allies</strong> (the fighters). In the pictures, <strong>blue</strong> is Team Muad’Dib and <strong>gold</strong> is Team Shaddam. Your real pieces have other colours.</p>
+
+  <h3>The finished table</h3>
+  <p>Your table should look like this. Tap the picture to make it bigger.</p>
+  <figure class="bigpic">
+    <a href="assets/art/dune-uprising-setup-6p.svg"><img src="assets/art/dune-uprising-setup-6p.svg" width="700" height="1016" alt="The whole table from above, ready to play. The board is in the middle. Shaddam’s area is at the top and Muad’Dib’s area is at the bottom. Two Allies sit on the left and two on the right. Card decks are above the board. The bank is below the board. Numbers 1 to 20 match the list below the picture."></a>
+    <figcaption>Decks and bank can go beside any free side of the board. Seats must be as shown.</figcaption>
+  </figure>
+  <p><a class="btn" href="https://d19y2ttatozxjp.cloudfront.net/pdfs/DUNE_IMPERIUM_UPRISING_Rules_Supplements_23-10-12.pdf#page=8" target="_blank" rel="noopener">See the real photos, 6 players: official rules supplement, page 8 (PDF)</a></p>
+  <p><a class="btn" href="https://d19y2ttatozxjp.cloudfront.net/pdfs/DUNE_IMPERIUM_UPRISING_Main_Rulebook_23-10-12.pdf#page=4" target="_blank" rel="noopener">See the real photos, main setup: official rulebook, pages 4–5 (PDF)</a></p>
+  <div class="grid2">
+    <div class="card">
+      <ol>
+        <li><strong>Board.</strong> Use the 6-player side.</li>
+        <li><strong>Shield Wall.</strong> Put it below Spice Refinery.</li>
+        <li><strong>Alliance tokens.</strong> One at the top of each track.</li>
+        <li><strong>Conflict deck</strong> (battle prizes). 9 cards, face down.</li>
+        <li><strong>Imperium deck</strong> (cards to buy). Shuffle, face down.</li>
+        <li><strong>Imperium Row.</strong> 5 cards face up.</li>
+        <li><strong>Reserve.</strong> 2 stacks, face up.</li>
+        <li><strong>Intrigue deck</strong> (secret cards). Shuffle, face down.</li>
+        <li><strong>Contracts</strong> (small tasks). 2 face up on the board.</li>
+        <li><strong>Bank.</strong> Money, spice, water, sandworms, Maker Hooks.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <ol start="11">
+        <li><strong>Swordmasters</strong> (extra Agents) and 6 bonus tokens.</li>
+        <li><strong>Ally’s area.</strong> There are 4 of these.</li>
+        <li><strong>Track cubes.</strong> Each Ally puts 1 on every track.</li>
+        <li><strong>Garrison</strong> (army home). 3 troops for each Ally.</li>
+        <li><strong>Score discs.</strong> Allies on 1. Commanders on 4.</li>
+        <li><strong>Combat markers.</strong> All 4 on the start space.</li>
+        <li><strong>Commander’s area.</strong> There are 2 of these.</li>
+        <li><strong>Commander’s own board.</strong></li>
+        <li><strong>Objective card.</strong> One for each Ally.</li>
+        <li><strong>Throne Row.</strong> One card near Shaddam.</li>
+      </ol>
+    </div>
+  </div>
+
+  <h3>Step by step</h3>
+  <p><strong>Bright pieces</strong> are what you place now. Grey pieces are already there. To save time, share the work: one person does steps 2–3, one does 4–5, Allies do 6–7, Commanders do 8.</p>
+  <ol class="picsteps">
+    <li><img src="assets/art/dune-uprising-setup-1.svg" width="600" height="560" alt="Six seats around the board. Commanders with crowns sit at the top and bottom. The colours change from seat to seat: gold, blue, gold, blue, gold, blue. Arrows go clockwise."><div><strong>Make teams and sit down</strong>
+      <ul>
+        <li>Crown = Commander. Shaddam sits at the top of the board, near the green area. Muad’Dib sits at the bottom.</li>
+        <li>The player beside you is always an <strong>enemy</strong>.</li>
+        <li>Arrows show the turn order: clockwise.</li>
+        <li>Easy leaders for a first game: Gurney Halleck and Lady Amber with Muad’Dib. Feyd-Rautha and Lady Margot with Shaddam.</li>
+      </ul></div></li>
+    <li><img src="assets/art/dune-uprising-setup-2.svg" width="550" height="526" alt="The board. Arrows point to four round tokens at the top of the four tracks on the left, and to the Shield Wall piece in the desert."><div><strong>Board</strong>
+      <ul>
+        <li>Use the side with “Great Houses” and “Fringe Worlds”.</li>
+        <li>Put 1 round <strong>Alliance token</strong> on each of the 4 tracks.</li>
+        <li>Put the <strong>Shield Wall</strong> below Spice Refinery.</li>
+      </ul></div></li>
+    <li><img src="assets/art/dune-uprising-setup-3.svg" width="400" height="240" alt="Five Conflict two cards go on top of four Conflict three cards. An arrow points to the Conflict deck space on the board."><div><strong>Conflict deck</strong>
+      <ul>
+        <li>Shuffle all <strong>4</strong> cards marked <strong>III</strong>. Put them face down.</li>
+        <li>Shuffle the cards marked <strong>II</strong>. Put <strong>5</strong> on top, face down.</li>
+        <li>Do <strong>not</strong> use cards marked I. Put the unused cards in the box.</li>
+      </ul></div></li>
+    <li><img src="assets/art/dune-uprising-setup-4.svg" width="510" height="290" alt="A line of cards above the board. From left to right: Intrigue deck, Imperium deck, five cards face up, and two Reserve stacks."><div><strong>Cards</strong> (left to right)
+      <ul>
+        <li>First add the cards with the red ring (<strong>CHOAM</strong>). You must use them with 6 players.</li>
+        <li><strong>Intrigue deck:</strong> shuffle, face down.</li>
+        <li><strong>Imperium deck:</strong> shuffle, face down. Turn <strong>5</strong> cards face up beside it.</li>
+        <li><strong>Reserve:</strong> 1 stack of Prepare the Way, 1 stack of The Spice Must Flow.</li>
+      </ul></div></li>
+    <li><img src="assets/art/dune-uprising-setup-5.svg" width="480" height="526" alt="Arrows point to two contracts face up on the board, a pile of contracts below the board, the bank with money, spice, water, sandworms and hooks, and six bonus tokens."><div><strong>Contracts and bank</strong>
+      <ul>
+        <li>Give the <strong>2 Sardaukar contracts</strong> to Shaddam.</li>
+        <li>Shuffle the other contracts. Put <strong>2 face up</strong> on the board. Keep the others face down in the bank.</li>
+        <li>Make the bank: <strong>Solari</strong> (money), <strong>spice</strong> (orange), <strong>water</strong>, sandworms, 4 <strong>Maker Hooks</strong>.</li>
+        <li>Put the 6 <strong>Swordmaster Bonus</strong> tokens beside the board.</li>
+      </ul></div></li>
+    <li><img src="assets/art/dune-uprising-setup-6.svg" width="700" height="656" alt="Arrows point to the four Ally areas, two on the left and two on the right. One more arrow points to four extra Agents below the board."><div><strong>4 Allies: your own area</strong>
+      <ul>
+        <li>Take a leader, a 10-card starting deck and all pieces of one colour.</li>
+        <li>Put <strong>2 Agents</strong> (workers) on your leader.</li>
+        <li>Put your <strong>3rd Agent</strong> (the Swordmaster) beside the board.</li>
+        <li>Take <strong>1 water</strong>. See “Ally’s area” below.</li>
+        <li>Feyd-Rautha only: put the Feyd token on the first space of the track on his card.</li>
+      </ul></div></li>
+    <li><img src="assets/art/dune-uprising-setup-7.svg" width="530" height="516" alt="Arrows point to one cube of each Ally at the bottom of all four tracks, three cubes in each of the four round garrisons, four discs on score space 1, and four Combat markers on the start space."><div><strong>4 Allies: pieces on the board</strong>
+      <ul>
+        <li><strong>1 cube</strong> at the bottom of each track (4 cubes).</li>
+        <li><strong>3 cubes</strong> in the round garrison nearest to you. These are your troops.</li>
+        <li>Score disc on <strong>1</strong> (marked “A”).</li>
+        <li>Combat marker on the start space, at the bottom.</li>
+      </ul></div></li>
+    <li><img src="assets/art/dune-uprising-setup-8.svg" width="700" height="1016" alt="Arrows point to Shaddam’s area at the top, Muad’Dib’s area at the bottom, two Commander discs on score space 4, and two Swordmaster tokens below the board."><div><strong>2 Commanders</strong>
+      <ul>
+        <li>Take <strong>your own</strong> 10-card deck. It is not the normal starting deck.</li>
+        <li>Put your own board beside your leader: <strong>Fremen</strong> for Muad’Dib, <strong>Emperor</strong> for Shaddam. See “Commander’s area” below.</li>
+        <li>Put the 2 Agent tokens with <strong>1 arrow</strong> on your leader.</li>
+        <li>Put the token with <strong>2 arrows</strong> beside the board.</li>
+        <li>Score disc on <strong>4</strong> (marked “C”). Take 1 water.</li>
+      </ul></div></li>
+    <li><img src="assets/art/dune-uprising-setup-9.svg" width="700" height="640" alt="Arrows point to one Objective card in each Ally area. A curved arrow shows one card moving from the Imperium Row to the Throne Row near Shaddam."><div><strong>Last cards</strong>
+      <ul>
+        <li>Remove the Objective cards marked “1–3P”. Each <strong>Ally</strong> takes 1, face up.</li>
+        <li>Each team needs <strong>1 mouse and 1 knife</strong>. Two mice in one team? The Ally with the mouse marked “4/6P” swaps with the enemy Ally beside them.</li>
+        <li>The Ally whose card shows the <strong>First Player</strong> marker takes that marker.</li>
+        <li>Shaddam moves 1 <strong>non-Fremen</strong> card from the Imperium Row to the new <strong>Throne Row</strong>. Refill the Imperium Row to 5.</li>
+      </ul></div></li>
+  </ol>
+
+  <h3>Ally’s area <span class="h-note">4 players</span></h3>
+  <figure class="bigpic"><img src="assets/art/dune-uprising-setup-ally.svg" width="696" height="366" alt="An Ally’s area seen from their seat. In the middle is the leader with two Agents. The deck is on the left. The discard space is on the right. Other pieces are above. Numbers 1 to 10 match the list."></figure>
+  <ol>
+    <li><strong>Leader card.</strong></li>
+    <li><strong>2 Agents</strong> on the leader.</li>
+    <li><strong>Your deck:</strong> 10 cards, shuffled, face down, on the left.</li>
+    <li><strong>Discard pile:</strong> empty now, on the right.</li>
+    <li><strong>Objective card,</strong> face up.</li>
+    <li><strong>9 cubes:</strong> more troops for later. This is your <strong>supply</strong>.</li>
+    <li><strong>3 Spies.</strong></li>
+    <li><strong>1 disc</strong> for the High Council.</li>
+    <li><strong>3 Control flags.</strong></li>
+    <li><strong>1 water.</strong></li>
+  </ol>
+
+  <h3>Commander’s area <span class="h-note">2 players</span></h3>
+  <figure class="bigpic"><img src="assets/art/dune-uprising-setup-commander.svg" width="696" height="234" alt="A Commander’s area seen from their seat. The leader with two arrow tokens is on the left, with the deck beside it. The Commander’s own board is on the right. Numbers 1 to 11 match the list."></figure>
+  <ol>
+    <li><strong>Leader card.</strong></li>
+    <li><strong>2 Agent tokens:</strong> 1 with a left arrow, 1 with a right arrow.</li>
+    <li><strong>Your own deck:</strong> 10 cards, shuffled, face down.</li>
+    <li><strong>Discard pile:</strong> empty now.</li>
+    <li><strong>3 Spies.</strong></li>
+    <li><strong>1 disc</strong> for the High Council.</li>
+    <li><strong>1 water.</strong></li>
+    <li><strong>2 Sardaukar contracts:</strong> only Shaddam. He can take them later. They are not his yet.</li>
+    <li><strong>Your own board</strong> with 2 spaces.</li>
+    <li><strong>Alliance token</strong> at the top of your track.</li>
+    <li><strong>1 cube</strong> at the bottom of your track.</li>
+  </ol>
+  <p>Commanders have <strong>no troops, no Combat marker, no flags and no Objective card</strong>.</p>
+
+  <h3>Ready? Quick check</h3>
+  <ul class="checklist" data-checklist="du-check">
+    <li><button type="button"><span class="box">✓</span><span class="txt">Enemies sit beside each other all around the table.</span></button></li>
+    <li><button type="button"><span class="box">✓</span><span class="txt">The Conflict deck has <strong>9 cards</strong>: 5 marked II on top of 4 marked III.</span></button></li>
+    <li><button type="button"><span class="box">✓</span><span class="txt">Scores: Allies on <strong>1</strong>, Commanders on <strong>4</strong>.</span></button></li>
+    <li><button type="button"><span class="box">✓</span><span class="txt">Each Ally has <strong>3 troops</strong> in a garrison. Everyone has <strong>1 water</strong>.</span></button></li>
+    <li><button type="button"><span class="box">✓</span><span class="txt">There are 2 contracts on the board, 5 cards in the Imperium Row and 1 card in the Throne Row.</span></button></li>
+  </ul>
+
+  <h3>With 1–4 players</h3>
+  <p>There are no teams and no Commanders. Use the other side of the board. The official rules have <strong>no 5-player game</strong>.</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Players</th><th>Start</th><th>What is different</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>0</td><td>Add 2 Rivals. These are opponents played by cards. See the Rivals rules in the box.</td></tr>
+        <tr><td>2</td><td>0</td><td>Add 1 Rival.</td></tr>
+        <tr><td>3</td><td>0</td><td>Normal game. Usually no prize for 3rd place in a battle.</td></tr>
+        <tr><td>4</td><td>1</td><td>Normal game. Use the “4/6P” Objectives.</td></tr>
+        <tr class="hl"><td>6</td><td>1 or 4</td><td>Teams. 9-card Conflict deck. CHOAM always used.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>Start</strong> means your start score. <strong>With 1–4 players the Conflict deck has 10 cards:</strong> 1 card marked I on top, then 5 marked II, then 4 marked III. With 1–4 players, CHOAM is optional. The rulebook says to play your first game without it.</p>
+
+  <div class="callout">
+    <span class="callout__label">Pack away like this</span>
+    <p>Bag each Ally colour alone. Bag each Commander’s deck, tokens and board together. Next time, setup is much faster.</p>
+  </div>
+
+</section>
+
+<!-- ================================================================ TEACH -->
+<section class="panel" id="panel-play" role="tabpanel" aria-labelledby="tab-play" hidden>
+
+  <h2>How to play</h2>
+  <p class="teachmeta"><span>⏱ About 15 minutes before round 1</span><span>✋ Point at the real pieces while you read</span></p>
+
+  <ul class="overview" aria-label="The game in 60 seconds">
+    <li><span class="overview__k">Goal</span>Your team has 3 scores. <strong>Add them together.</strong> The team with more points wins.</li>
+    <li><span class="overview__k">A round</span><strong>Send Agents</strong> to the board. Then <strong>show your last cards</strong> to buy and fight. Then <strong>one battle</strong>.</li>
+    <li><span class="overview__k">Game ends</span>At the end of a round, if <strong>any one player has 10 points</strong>. Or after <strong>round 9</strong>.</li>
+  </ul>
+
+  <p>Speech bubbles are for reading aloud. Lines in italics are notes for you, the teacher.</p>
+
+  <div class="callout">
+    <span class="callout__label">Part 1 · Before round 1</span>
+    <p>Only what people need for their first turn.</p>
+  </div>
+
+  <h3 class="beat"><span class="beat__n">1</span>The story <span class="h-note">20 sec</span></h3>
+  <p class="say">“This is the desert planet Dune. Everyone wants the spice. Muad’Dib leads the rebels. Shaddam is the Emperor. We are two teams of three.”</p>
+
+  <h3 class="beat"><span class="beat__n">2</span>How to get points</h3>
+  <p class="say">“You each move your own score. At the end, we add the three scores in each team.”</p>
+  <ul>
+    <li><strong>Make friends.</strong> The 4 groups on the left are Factions. Go up a Faction’s track to 2: get 1 point.</li>
+    <li><strong>Be the best friend.</strong> Be first to 4 on a track: get the Alliance token, worth 1 point.</li>
+    <li><strong>Win battles.</strong> Some prizes are points. Two matching pictures also make 1 point.</li>
+    <li><strong>Buy it.</strong> The card The Spice Must Flow gives 1 point when you buy it.</li>
+  </ul>
+  <figure class="bigpic"><img src="assets/art/dune-uprising-influence.svg" width="600" height="208" alt="A Faction track with spaces 0 to 5. Space 2 gives 1 point. Space 4 gives a bonus, and the first player there also gets 1 point."><figcaption><strong>Space 2:</strong> 1 point. <strong>Space 4:</strong> take the bonus printed there (?). The first player to reach 4 also takes the Alliance token: 1 more point.</figcaption></figure>
+  <p class="why">Your place on a track is called Influence. If you fall below 2, you lose that point.</p>
+
+  <h3 class="beat"><span class="beat__n">3</span>Your turn <span class="h-note">the most important part</span></h3>
+  <p class="say">“Each round you draw 5 cards. On your turn, play one card and send one Agent. An Agent is your worker. We go around again until all Agents are used. Then you take one last turn: show the cards still in your hand.”</p>
+  <figure class="bigpic"><img src="assets/art/dune-uprising-turn.svg" width="708" height="390" alt="Seven small pictures. Orange pictures 1 to 4 show an Agent turn. Blue pictures 5 to 7 show a Reveal turn. The list below explains each one."></figure>
+  <div class="grid2">
+    <div class="card">
+      <h3>Agent turn (orange)</h3>
+      <ol>
+        <li><strong>Play 1 card</strong> from your hand.</li>
+        <li><strong>Send 1 Agent</strong> to an empty space. The space and your card must have the same icon. Pay the cost.</li>
+        <li><strong>Take what the space gives,</strong> and use the top effect on your card.</li>
+        <li><strong>Crossed swords?</strong> You may send troops to the battle: all new ones, plus up to 2 from your garrison.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>Reveal turn (blue)</h3>
+      <ol start="5">
+        <li><strong>Show all cards</strong> still in your hand.</li>
+        <li><strong>Use the bottom part.</strong> Buy cards with the blue number. Add up your strength.</li>
+        <li><strong>Discard all your cards.</strong> You are done for this round.</li>
+      </ol>
+    </div>
+  </div>
+  <p class="say">“Each card has two parts. The top part works when you send an Agent. The bottom part works when you show it at the end. You never use both in the same round.”</p>
+  <p class="why">Hold up one card. Point at its icons, then the Agent box, then the blue Reveal box.</p>
+
+  <h3 class="beat"><span class="beat__n">4</span>Things you collect</h3>
+  <ul>
+    <li><strong>Solari</strong> is money. <strong>Spice</strong> buys strong things. <strong>Water</strong> takes you into the desert.</li>
+    <li><strong>Intrigue cards</strong> are secret cards. Each one says when you can play it.</li>
+    <li><strong>Persuasion</strong> is the blue number at the bottom of a card. It buys new cards. You cannot save it.</li>
+  </ul>
+  <p class="say">“New cards go to your discard pile. You draw them later, when you shuffle your deck again.”</p>
+
+  <h3 class="beat"><span class="beat__n">5</span>Troops and battles</h3>
+  <p class="say">“Cubes are troops. New troops go to your garrison, your army’s home. They do nothing there. To fight, they must go to the Conflict, the battle in the middle.”</p>
+  <p class="say">“You move troops into the Conflict only when an Agent goes to a Combat space. Look for the crossed swords. Send all the troops you got this turn, plus up to 2 from your garrison.”</p>
+
+  <h3 class="beat"><span class="beat__n">6</span>Commanders and Allies <span class="h-note">6 players only</span></h3>
+  <p class="say">“Commanders have no army. When a Commander sends an Agent, look at its arrow. It points to one Ally on the same team. We say that Ally is <em>activated</em>. Troops and track moves go to that Ally.”</p>
+  <figure class="bigpic"><img src="assets/art/dune-uprising-arrows.svg" width="600" height="262" alt="Five seats in a row. The Commander is in the middle. The left arrow goes over the enemy on the left and reaches an Ally. The right arrow does the same on the right."><figcaption>The arrow goes over the enemy beside the Commander and points to the next player: their own Ally.</figcaption></figure>
+  <p class="say">“The Commander keeps everything else: money, spice, water and cards. On the Reveal turn, the Commander chooses which Ally gets the swords.”</p>
+  <p class="say">“Allies on one team fight separately. You do not add your armies together.”</p>
+  <p class="why">Do one example with a real arrow token. This is the rule new groups miss most.</p>
+
+  <h3>Your job <span class="h-note">each player reads their own card</span></h3>
+  <div class="grid2">
+    <div class="card">
+      <h3>Muad’Dib · Commander</h3>
+      <ul>
+        <li>Help your Allies fight. Choose the arrow with care.</li>
+        <li>Use your <strong>Fremen board</strong>. Only you can go there.</li>
+        <li>Your first step on it gives your whole team 1 spice.</li>
+        <li>Help one Ally get <strong>Maker Hooks</strong>. Then both Allies get them.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Shaddam · Commander</h3>
+      <ul>
+        <li>Give your Allies troops and money.</li>
+        <li>Use your <strong>Emperor board</strong>. Only you can go there.</li>
+        <li>Your first step on it gives your whole team 1 Solari.</li>
+        <li>Move good cards to the <strong>Throne Row</strong>. Only your team can buy them.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Muad’Dib’s Allies</h3>
+      <ul>
+        <li>Fight in the Conflict. Only Allies win prizes.</li>
+        <li>Go up the 4 tracks. Try to reach 2 on each.</li>
+        <li>Get to <strong>2 with the Fringe Worlds</strong>. This opens Sietch Tabr, where you get Maker Hooks.</li>
+        <li>With Maker Hooks, you can call <strong>sandworms</strong>.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Shaddam’s Allies</h3>
+      <ul>
+        <li>Fight in the Conflict. Only Allies win prizes.</li>
+        <li>Go up the 4 tracks. Try to reach 2 on each.</li>
+        <li>Your team <strong>cannot get Maker Hooks</strong>. Win with many troops.</li>
+        <li>Look at the Throne Row when you buy cards.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>One example round <span class="h-note">round 1, 6 players</span></h3>
+  <p>Seats, clockwise: <strong>Muad’Dib → Feyd → Gurney → Shaddam → Amber → Margot</strong>. Gurney and Amber are on Muad’Dib’s team. Gurney has the First Player marker.</p>
+  <ol class="steps">
+    <li><strong>Start.</strong> Turn over 1 Conflict card. This is today’s prize. Everyone draws 5 cards.</li>
+    <li><strong>Gurney</strong> (Ally) sends an Agent to <strong>Imperial Basin</strong>. He gets 1 spice. It is a Combat space, so he moves 2 troops from his garrison to the Conflict.</li>
+    <li><strong>Shaddam</strong> (Commander) uses his left-arrow Agent. It activates <strong>Margot</strong>. He goes to <strong>Arrakeen</strong>. Shaddam draws 1 card. Margot gets 1 new troop. She sends it to the Conflict with 2 more from her garrison.</li>
+    <li><strong>Amber</strong> (Ally) goes to <strong>Secrets</strong>. She goes up 1 on the Bene Gesserit track and draws 1 Intrigue card. It is not a Combat space, so she cannot send troops.</li>
+    <li><strong>Margot</strong> (Ally) goes to <strong>Gather Support</strong>. She pays nothing and gets 2 troops. They stay in her garrison.</li>
+    <li><strong>Muad’Dib</strong> (Commander) uses his right-arrow Agent. It activates <strong>Amber</strong>. He pays 1 water for <strong>Hardy Warriors</strong> on his own board. He goes up to 1, so everyone on his team gets 1 spice. Amber gets 2 troops and sends both to the Conflict.</li>
+    <li><strong>Feyd</strong> (Ally) goes to <strong>Deliver Supplies</strong>. He goes up 1 with the Spacing Guild and gets 1 water.</li>
+    <li><strong>Go around again.</strong> Everyone sends their second Agent. In this example, nobody adds more troops.</li>
+    <li><strong>Reveal turns.</strong> Each player shows their last cards, buys cards and counts strength. A troop is 2. A sword is 1. Gurney: 2 troops + 1 sword = <strong>5</strong>. Margot: 3 troops + 1 sword = <strong>7</strong>. Amber: 2 troops = <strong>4</strong>.</li>
+    <li><strong>Battle.</strong> Margot is 1st, Gurney is 2nd, Amber is 3rd. Each takes their own prize. Margot also keeps the Conflict card. All these troops go back to their owners’ supply, <strong>not</strong> to the garrison.</li>
+    <li><strong>Spice grows.</strong> Look at the 4 Maker spaces (spice fields). An empty one gets 1 extra spice. Gurney’s Agent is on Imperial Basin, so that one gets nothing.</li>
+    <li><strong>End.</strong> Does anyone have 10 points? No. All Agents go home. The First Player marker moves left, to Shaddam. Start round 2.</li>
+  </ol>
+
+  <div class="callout">
+    <span class="callout__label">Part 2 · Teach when it first happens</span>
+    <p>Stop, read the line, play on.</p>
+  </div>
+
+  <h3 class="beat"><span class="beat__n">A</span>First battle</h3>
+  <p class="say">“Before we give prizes, you can play Combat Intrigue cards. We go around until everyone passes. Then the strongest player takes prize 1, the next takes prize 2, the next takes prize 3.”</p>
+  <p class="why">Tie for 1st: both get prize 2 and nobody wins the card. But if the two are Allies on one team, one may let the other win.</p>
+
+  <h3 class="beat"><span class="beat__n">B</span>First matching pictures</h3>
+  <p class="say">“The Conflict card you won has a picture. Do you have another face-up card with the same picture? Turn both face down and take 1 point.”</p>
+  <p class="why">Your Objective card from setup has a picture too, so your first win can already make a pair.</p>
+
+  <h3 class="beat"><span class="beat__n">C</span>First Spy</h3>
+  <p class="say">“Put a Spy on an empty eye circle on the board. Lines connect it to spaces. Later, take the Spy back to enter a connected space that is full. Or take it back to draw 1 card when you go there.”</p>
+
+  <h3 class="beat"><span class="beat__n">D</span>First sandworm</h3>
+  <p class="say">“A sandworm goes straight into the Conflict. It is worth 3 strength. If you win a prize with a sandworm there, you take the prize twice.”</p>
+  <p class="why">You need Maker Hooks. You cannot call a worm while the Shield Wall protects this Conflict: Arrakeen, Spice Refinery or Imperial Basin.</p>
+
+  <h3 class="beat"><span class="beat__n">E</span>First contract</h3>
+  <p class="say">“A contract is a small task. Take 1 of the 2 on the board. Do what it says on a later turn, and you get the reward.”</p>
+
+  <h3 class="beat"><span class="beat__n">F</span>First Alliance</h3>
+  <p class="say">“You are first to 4 here. Take the bonus and the Alliance token. It is 1 point. If an enemy goes higher than you, they take the token and the point.”</p>
+
+  <h3 class="beat"><span class="beat__n">G</span>First Swordmaster</h3>
+  <p class="say">“You get a third Agent. With 6 players you can use it only once. You also get a bonus token: 2 extra swords on every Reveal turn, until the game ends.”</p>
+
+  <h3 class="beat"><span class="beat__n">H</span>Someone reaches 10 points</h3>
+  <p class="say">“Finish this round. Then the game ends. Play your Endgame Intrigue cards. Add the three scores in each team. The higher team wins.”</p>
+  <p class="why">The player with 10 points can still lose. Only the team total matters.</p>
+
+  <div class="grid2" style="margin-top:28px">
+    <div class="card">
+      <h3>First-game tips</h3>
+      <ul>
+        <li><strong>Talk to your team.</strong> Decide who fights this round.</li>
+        <li><strong>Save troops.</strong> All troops you send are gone after the battle.</li>
+        <li><strong>Get water early.</strong> The desert spaces need it.</li>
+        <li><strong>2nd and 3rd prize are good</strong> if they are cheap.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Don’t teach yet</h3>
+      <ul class="pills">
+        <li>Tie rules</li>
+        <li>Shield Wall</li>
+        <li>Control flags</li>
+        <li>Trade</li>
+        <li>Trashing cards</li>
+        <li>Losing Influence</li>
+        <li>Every board space</li>
+      </ul>
+      <p class="why" style="margin-bottom:0">Explain each one when it happens. The FAQ tab has the answers.</p>
+    </div>
+  </div>
+
+</section>
+
+<!-- ================================================================ FAQ -->
+<section class="panel" id="panel-faq" role="tabpanel" aria-labelledby="tab-faq" hidden>
+  <h2>FAQ</h2>
+  <p>Short answers to common questions. Type one or two words, in any order.</p>
+  <div class="faqbar">
+    <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span class="sr-only">Search the FAQ</span><input id="faqSearch" type="search" placeholder="e.g. commander, sandworm, tie…" autocomplete="off" enterkeyhint="search"></label>
+    <div class="faqmeta">
+      <span class="faqcount" id="faqCount"></span>
+      <span class="faqmeta__btns"><button class="chip" id="expandAll" type="button">Expand all</button><button class="chip" id="collapseAll" type="button">Collapse all</button></span>
+    </div>
+    <div class="chips" id="faqChips"></div>
+  </div>
+  <div id="faqResults"></div>
+  <div class="empty" id="faqEmpty">Nothing matches. Try one word, or tap <strong>All</strong> above.</div>
+</section>
+
+<!-- ================================================================ QUICK REF -->
+<section class="panel" id="panel-ref" role="tabpanel" aria-labelledby="tab-ref" hidden>
+
+  <h2>Quick reference</h2>
+  <nav class="chips jump" aria-label="Jump to"><a class="chip" href="#ref-score">Team score</a><a class="chip" href="#ref-strength">Strength</a><a class="chip" href="#ref-turn">Your turn</a><a class="chip" href="#ref-round">Round</a><a class="chip" href="#ref-rules">Don’t forget</a><a class="chip" href="#ref-team">Teams</a><a class="chip" href="#ref-tracks">Tracks</a><a class="chip" href="#ref-combat">Battle</a><a class="chip" href="#ref-spies">Spies</a><a class="chip" href="#ref-worms">Sandworms</a><a class="chip" href="#ref-spaces">Board spaces</a><a class="chip" href="#ref-words">Words</a><a class="chip" href="#ref-end">Game end</a></nav>
+
+  <div class="tool" id="scoreTool">
+    <h3 id="ref-score">Team score <span class="h-note">6 players</span></h3>
+    <p class="tool__hint" style="margin-top:0">Commanders start at 4. Allies start at 1. Tap + or − when a score changes. Left and right are from the Commander’s seat.</p>
+    <div class="grid2">
+      <div>
+        <h4>Team Muad’Dib</h4>
+        <div id="scoreM"></div>
+        <div class="calc__out" id="totalM" aria-live="polite"></div>
+      </div>
+      <div>
+        <h4>Team Shaddam</h4>
+        <div id="scoreS"></div>
+        <div class="calc__out" id="totalS" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="gameover gameover--accent" id="scoreEnd" role="status"></div>
+    <div class="btn-row"><button class="btn btn--ghost" type="button" id="scoreReset">New game</button></div>
+  </div>
+
+  <div class="tool" id="strengthTool">
+    <h3 id="ref-strength">Combat strength</h3>
+    <p class="tool__hint" style="margin-top:0">For one Ally. Count only units in the Conflict, not in the garrison.</p>
+    <div class="grid2">
+      <div id="stTroops"></div>
+      <div id="stWorms"></div>
+      <div id="stSwords"></div>
+      <div id="stMaster"></div>
+    </div>
+    <div class="calc__out" id="stOut" aria-live="polite"></div>
+    <p class="tool__hint">Swords: add your own, plus any your Commander gives you. Swordmaster Bonus: 1 token if you have one, and 1 more if your Commander has one and activates you on their Reveal turn.</p>
+    <div class="btn-row"><button class="btn btn--ghost" type="button" id="stReset">Clear</button></div>
+  </div>
+
+  <h3 id="ref-turn">Your turn</h3>
+  <figure class="bigpic"><img src="assets/art/dune-uprising-turn.svg" width="708" height="390" alt="Seven small pictures. Orange pictures 1 to 4 show an Agent turn. Blue pictures 5 to 7 show a Reveal turn. The list below explains each one."></figure>
+  <div class="grid2">
+    <div class="card">
+      <h4 style="margin-top:0">Agent turn (orange)</h4>
+      <ol>
+        <li><strong>Play 1 card</strong> from your hand.</li>
+        <li><strong>Send 1 Agent</strong> to an empty space. The space and your card must have the same icon. Pay the cost.</li>
+        <li><strong>Take what the space gives,</strong> and use the top effect on your card.</li>
+        <li><strong>Crossed swords?</strong> You may send troops to the battle: all new ones, plus up to 2 from your garrison.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h4 style="margin-top:0">Reveal turn (blue)</h4>
+      <ol start="5">
+        <li><strong>Show all cards</strong> still in your hand.</li>
+        <li><strong>Use the bottom part.</strong> Buy cards with the blue number. Add up your strength.</li>
+        <li><strong>Discard all your cards.</strong> You are done for this round.</li>
+      </ol>
+    </div>
+  </div>
+
+  <h3 id="ref-round">A round in 5 steps</h3>
+  <ol class="steps">
+    <li><strong>Start.</strong> Turn over 1 Conflict card. Everyone draws 5 cards.</li>
+    <li><strong>Turns.</strong> Clockwise, one turn each. Agent turns first, then one Reveal turn. Stop when everyone has revealed.</li>
+    <li><strong>Battle.</strong> Play Combat Intrigue cards. Give prizes. Troops go to supply. Sandworms go to the bank.</li>
+    <li><strong>Spice grows.</strong> +1 spice on each empty Maker space: Deep Desert, Hagga Basin, Imperial Basin, Habbanya Erg.</li>
+    <li><strong>End.</strong> Any player with 10 points, or no Conflict cards left? Game over. If not, take Agents back and pass the First Player marker left. Return used Swordmasters to the box.</li>
+  </ol>
+
+  <h3 id="ref-rules">Don’t forget</h3>
+  <div class="card">
+    <ol>
+      <li><strong>Add all 3 scores.</strong> The first player to 10 only ends the game.</li>
+      <li><strong>No units in the Conflict = 0 strength.</strong> Swords alone do nothing.</li>
+      <li><strong>At most 2 troops from your garrison</strong> each time, plus the new ones.</li>
+      <li><strong>Troops go to your supply after a battle,</strong> not to your garrison.</li>
+      <li><strong>Allies fight separately,</strong> even on the same team.</li>
+      <li><strong>A teammate’s Agent blocks you too.</strong></li>
+      <li><strong>You cannot give things to teammates</strong> without the Trade icon or a card that says so.</li>
+    </ol>
+  </div>
+
+  <h3 id="ref-team">Commander or Ally? <span class="h-note">who gets what on a Commander’s turn</span></h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>You get…</th><th>Who takes it</th></tr></thead>
+      <tbody>
+        <tr><td>Solari, spice, water</td><td>Commander</td></tr>
+        <tr><td>Cards, Intrigue cards, contracts, Spies</td><td>Commander</td></tr>
+        <tr><td>Troops, sandworms</td><td>Activated Ally</td></tr>
+        <tr><td>Influence on the main board</td><td>Activated Ally</td></tr>
+        <tr><td>Influence on the personal board</td><td>Commander</td></tr>
+        <tr><td>Swords</td><td>Activated Ally</td></tr>
+        <tr><td>Choice to send troops to the Conflict</td><td>Activated Ally</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h4>Ways to help your team</h4>
+  <ul>
+    <li><strong>Trade</strong> (Economic Support): choose 1 teammate. Each of you may give the other any amount of <strong>one</strong> thing: Intrigue cards, spice, water or Solari.</li>
+    <li><strong>Reinforce</strong> (Military Support): get 3 troops. Share them between the 2 Allies as you like. They may go to the Conflict now.</li>
+    <li><strong>Team reward:</strong> Commander steps 1 and 3 on the personal track (see below).</li>
+  </ul>
+  <h4>Which icon goes where</h4>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Icon</th><th>Most players</th><th>Special</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Emperor</strong></td><td>Great Houses</td><td>Shaddam chooses: Great Houses or his Emperor board</td></tr>
+        <tr><td><strong>Fremen</strong></td><td>Fringe Worlds</td><td>Muad’Dib chooses: Fringe Worlds or his Fremen board</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="ref-tracks">Influence tracks</h3>
+  <figure class="bigpic"><img src="assets/art/dune-uprising-influence.svg" width="600" height="208" alt="A Faction track with spaces 0 to 5. Space 2 gives 1 point. Space 4 gives a bonus, and the first player there also gets 1 point."><figcaption><strong>Space 2:</strong> 1 point. <strong>Space 4:</strong> take the bonus printed there (?). The first player to reach 4 also takes the Alliance token: 1 more point.</figcaption></figure>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Main board track</th><th>Bonus at 4</th></tr></thead>
+      <tbody>
+        <tr><td>Great Houses</td><td>2 troops</td></tr>
+        <tr><td>Spacing Guild</td><td>3 Solari</td></tr>
+        <tr><td>Bene Gesserit</td><td>1 Intrigue card</td></tr>
+        <tr><td>Fringe Worlds</td><td>Place 1 Spy</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Step</th><th>Muad’Dib</th><th>Shaddam</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Team: 1 spice each</td><td>Team: 1 Solari each</td></tr>
+        <tr><td>2</td><td>1 point</td><td>1 point</td></tr>
+        <tr><td>3</td><td>Team: 1 water each</td><td>Team: place 1 Spy each</td></tr>
+        <tr><td>4</td><td>Alliance: 1 point</td><td>Alliance: 1 point</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout callout--flag">
+    <span class="callout__label">Unverified</span>
+    <p>We read the “Bonus at 4” list and the Commander steps from photos, not from the rules text. If your board says something else, follow the board.</p>
+  </div>
+
+  <h3 id="ref-combat">Battle</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>In the Conflict</th><th>Strength</th></tr></thead>
+      <tbody>
+        <tr><td>Troop (cube)</td><td>2</td></tr>
+        <tr><td>Sandworm</td><td>3</td></tr>
+        <tr><td>Sword (on a card)</td><td>1</td></tr>
+        <tr><td>Swordmaster Bonus token</td><td>2 on each Reveal turn</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card">
+    <h3>Ties with 6 players</h3>
+    <ul>
+      <li><strong>2 tie for 1st:</strong> both take prize 2. Nobody wins the card. The others fight for prize 3.</li>
+      <li><strong>3 or 4 tie for 1st:</strong> all take prize 2. No other prizes.</li>
+      <li><strong>Tie for 2nd:</strong> all tied players take prize 3.</li>
+      <li><strong>Tie for 3rd:</strong> nothing.</li>
+      <li><strong>Tie between 2 Allies of one team:</strong> one may step back. The other takes the better prize.</li>
+    </ul>
+  </div>
+
+  <h3 id="ref-spies">Spies <span class="h-note">you have 3</span></h3>
+  <div class="card">
+    <ul>
+      <li><strong>Place:</strong> put a Spy on an <strong>empty</strong> eye circle. None left? Take one back first.</li>
+      <li><strong>Enter a full space</strong> (Infiltrate): take back a connected Spy. Ignore the other player’s Agent.</li>
+      <li><strong>Draw 1 card</strong> (Gather Intelligence): take back a connected Spy, right after you send an Agent there.</li>
+      <li><strong>Spy icon on a card:</strong> go to any space connected to your Spy. The Spy stays.</li>
+      <li>One Spy cannot do two of these jobs at once.</li>
+    </ul>
+  </div>
+
+  <h3 id="ref-worms">Sandworms</h3>
+  <ol class="steps">
+    <li><strong>Reach 2 Influence</strong> with the Fringe Worlds. (Muad’Dib can also use 2 on his Fremen track.)</li>
+    <li><strong>Go to Sietch Tabr.</strong> Take Maker Hooks. Muad’Dib’s 2 Allies both get them. Shaddam’s team cannot.</li>
+    <li><strong>Check the Conflict card.</strong> Is it Arrakeen, Spice Refinery or Imperial Basin? Then the Shield Wall must be gone first. Sietch Tabr has an option to remove it.</li>
+    <li><strong>Go to the desert.</strong> Hagga Basin: 1 sandworm. Deep Desert: 2 sandworms. You take worms <em>or</em> the basic spice, not both. You always take the extra spice.</li>
+  </ol>
+
+  <h3 id="ref-spaces">Board spaces <span class="h-note">6-player side</span></h3>
+  <p>⚔ = Combat space. “+1” = go up 1 on that Faction’s track.</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Space</th><th>Cost</th><th>You get</th></tr></thead>
+      <tbody>
+        <tr class="hl"><td colspan="3">Emperor icon · Great Houses</td></tr>
+        <tr><td>Military Support</td><td>2 spice</td><td>+1. Reinforce: 3 troops for your team’s Allies</td></tr>
+        <tr><td>Economic Support</td><td>–</td><td>+1. 1 spice. Trade with a teammate</td></tr>
+        <tr class="hl"><td colspan="3">Emperor icon · Shaddam only</td></tr>
+        <tr><td>Sardaukar</td><td>3 spice</td><td>+1. 1 Intrigue, 4 troops</td></tr>
+        <tr><td>Vast Wealth</td><td>–</td><td>+1. 3 Solari</td></tr>
+        <tr class="hl"><td colspan="3">Spacing Guild icon</td></tr>
+        <tr><td>Heighliner ⚔</td><td>5 spice</td><td>+1. 5 troops</td></tr>
+        <tr><td>Deliver Supplies</td><td>–</td><td>+1. 1 water</td></tr>
+        <tr class="hl"><td colspan="3">Bene Gesserit icon</td></tr>
+        <tr><td>Espionage</td><td>1 spice</td><td>+1. Draw 1 card, place 1 Spy</td></tr>
+        <tr><td>Secrets</td><td>–</td><td>+1. 1 Intrigue. Each opponent with 4 or more Intrigue cards gives you 1 at random</td></tr>
+        <tr class="hl"><td colspan="3">Fremen icon · Fringe Worlds</td></tr>
+        <tr><td>Controversial Technology</td><td>2 spice</td><td>+1. 1 Intrigue, draw 1 card, trash 1 card</td></tr>
+        <tr><td>Expedition</td><td>–</td><td>+1. Take 1 contract</td></tr>
+        <tr class="hl"><td colspan="3">Fremen icon · Muad’Dib only</td></tr>
+        <tr><td>Hardy Warriors ⚔</td><td>1 water</td><td>+1. 2 troops</td></tr>
+        <tr><td>Desert Mastery ⚔</td><td>–</td><td>+1. Draw 1 card, 1 spice</td></tr>
+        <tr class="hl"><td colspan="3">Landsraad icon (green)</td></tr>
+        <tr><td>High Council</td><td>5 Solari</td><td>First visit: a seat, 2 Persuasion every Reveal turn. Later visits: 2 spice, 1 Intrigue, 3 troops</td></tr>
+        <tr><td>Imperial Privilege</td><td>3 Solari</td><td>Needs 2 Influence (Emperor icon). Take back 1 other Agent, draw 1 card. You may swap 1 Intrigue card for a new one</td></tr>
+        <tr><td>Swordmaster</td><td>8 Solari, or 6 if any player already has one</td><td>Once per game. 1 extra Agent for one use, and the Swordmaster Bonus token</td></tr>
+        <tr><td>Assembly Hall</td><td>–</td><td>1 Intrigue. 1 Persuasion on your Reveal turn this round</td></tr>
+        <tr><td>Gather Support</td><td>0 or 2 Solari</td><td>2 troops. If you paid 2: also 1 water</td></tr>
+        <tr class="hl"><td colspan="3">City icon (blue circle)</td></tr>
+        <tr><td>Arrakeen ⚔</td><td>–</td><td>1 troop, draw 1 card</td></tr>
+        <tr><td>Carthag ⚔</td><td>–</td><td>1 troop, 1 Intrigue</td></tr>
+        <tr><td>Research Station ⚔</td><td>2 water</td><td>2 troops, draw 2 cards</td></tr>
+        <tr><td>Sietch Tabr ⚔</td><td>–</td><td>Needs 2 Influence (Fremen icon). Choose: Maker Hooks, 1 troop and 1 water. Or: 1 water, and you may remove the Shield Wall</td></tr>
+        <tr><td>Spice Refinery ⚔</td><td>0 or 1 spice</td><td>2 Solari. If you paid 1 spice: 4 Solari</td></tr>
+        <tr class="hl"><td colspan="3">Spice Trade icon (yellow triangle)</td></tr>
+        <tr><td>Imperial Basin ⚔</td><td>–</td><td>1 spice + extra spice</td></tr>
+        <tr><td>Hagga Basin ⚔</td><td>1 water</td><td>Extra spice, and: 2 spice or 1 sandworm</td></tr>
+        <tr><td>Deep Desert ⚔</td><td>3 water</td><td>Extra spice, and: 4 spice or 2 sandworms</td></tr>
+        <tr><td>Habbanya Erg ⚔</td><td>1 water</td><td>2 spice + extra spice, draw 1 card</td></tr>
+        <tr><td>Accept Contract</td><td>–</td><td>Take 1 contract, draw 1 card</td></tr>
+        <tr><td>Shipping</td><td>3 spice</td><td>Needs 2 Influence with the Spacing Guild. 5 Solari, +1 with any Faction</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout callout--flag">
+    <span class="callout__label">Unverified</span>
+    <p>We read this 6-player space list from photos of the board. If your board says something else, follow the board.</p>
+  </div>
+
+  <h3 id="ref-words">Words in the game</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Word</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Activate</strong></td><td>A Commander chooses an Ally for this turn. That Ally gets the troops, Influence and swords.</td></tr>
+        <tr><td><strong>Agent</strong></td><td>Your worker. You start with 2.</td></tr>
+        <tr><td><strong>Alliance</strong></td><td>Token for the first player to reach 4 on a track. Worth 1 point.</td></tr>
+        <tr><td><strong>Conflict</strong></td><td>This round’s battle, and its prize card.</td></tr>
+        <tr><td><strong>Contract</strong></td><td>A small task with a reward.</td></tr>
+        <tr><td><strong>Control</strong></td><td>Your flag on a place you won. You get 1 Solari or 1 spice when anyone sends an Agent there.</td></tr>
+        <tr><td><strong>Deploy</strong></td><td>Move units into the Conflict.</td></tr>
+        <tr><td><strong>Faction</strong></td><td>A group with its own track, such as the Spacing Guild.</td></tr>
+        <tr><td><strong>Garrison</strong></td><td>Your army’s home on the board. Troops wait here.</td></tr>
+        <tr><td><strong>Influence</strong></td><td>How high you are on a Faction’s track.</td></tr>
+        <tr><td><strong>Intrigue card</strong></td><td>A secret card. Plot: play on your turn. Combat: play in the battle. Endgame: play at the end.</td></tr>
+        <tr><td><strong>Maker space</strong></td><td>A desert space where extra spice can grow.</td></tr>
+        <tr><td><strong>Persuasion</strong></td><td>Buying power for new cards. It is lost at the end of your Reveal turn.</td></tr>
+        <tr><td><strong>Recruit</strong></td><td>Take a troop from your supply.</td></tr>
+        <tr><td><strong>Retreat</strong></td><td>Move a troop from the Conflict back to your garrison.</td></tr>
+        <tr><td><strong>Supply</strong></td><td>Your own unused pieces, beside you.</td></tr>
+        <tr><td><strong>Throne Row</strong></td><td>Cards only Shaddam’s team can buy.</td></tr>
+        <tr><td><strong>Trash</strong></td><td>Remove a card from your deck for the whole game.</td></tr>
+        <tr><td><strong>Unit</strong></td><td>A troop or a sandworm.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="ref-end">Game end</h3>
+  <ol class="steps">
+    <li><strong>Check at the end of each round.</strong> Any player with 10 or more points? Or no cards left in the Conflict deck?</li>
+    <li><strong>Play Endgame Intrigue cards.</strong></li>
+    <li><strong>Add the 3 scores</strong> in each team. The higher total wins.</li>
+    <li><strong>Tie?</strong> Add up what the whole team has. More spice wins. Still tied: Solari, then water, then troops in garrisons.</li>
+  </ol>
+
+</section>
+
+<footer class="sitefoot">
+  <p><strong>Unofficial, player-made table aid for Dune: Imperium – Uprising</strong> (Dire Wolf Digital, designer Paul Dennen).</p>
+  <p>Sourced from the official main rulebook and the Six-Player Games rules supplement (12 October 2023), and the official FAQ (13 January 2025). The pictures are our own simple drawings. The official rulebook wins any disagreement. <a href="index.html">← All games</a></p>
+</footer>
+
+</div>
+</main>
+
+<button class="iconbtn totop" id="toTop" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
+<script src="assets/app.js"></script>
+<script src="data/dune-uprising.js"></script>
+<script>
+/* Dune: Imperium – Uprising — 6-player team score + combat strength */
+(function () {
+  var TEAMS = [
+    { id: 'M', name: 'Team Muad’Dib', cmd: 'Muad’Dib' },
+    { id: 'S', name: 'Team Shaddam', cmd: 'Shaddam' }
+  ];
+  var scores = {}, all = [], ready = false;
+  var end = document.getElementById('scoreEnd');
+
+  function row(host, label, opts) {
+    var box = document.createElement('div');
+    box.innerHTML = '<div class="stepper">' +
+      '<button type="button" data-dec aria-label="' + label + ': one less">−</button>' +
+      '<output data-out aria-live="polite"></output>' +
+      '<button type="button" data-inc class="primary" aria-label="' + label + ': one more">+</button></div>';
+    host.appendChild(box);
+    return TableAids.stepper(box, opts);
+  }
+  function sum(id) { return scores[id].reduce(function (a, b) { return a + b; }, 0); }
+  function draw() {
+    if (!ready) return;
+    var m = sum('M'), s = sum('S');
+    document.getElementById('totalM').textContent = 'Team total: ' + m;
+    document.getElementById('totalS').textContent = 'Team total: ' + s;
+    var over = scores.M.concat(scores.S).some(function (n) { return n >= 10; });
+    end.classList.toggle('show', over);
+    end.textContent = !over ? '' : 'A player has 10 or more. Finish this round, then the game ends. ' +
+      (m === s ? 'The teams are tied now: compare spice, Solari, water, then garrison troops.' : 'Leading now: ' + (m > s ? TEAMS[0].name : TEAMS[1].name) + ' by ' + Math.abs(m - s) + '.');
+  }
+  TEAMS.forEach(function (t) {
+    scores[t.id] = [];
+    var host = document.getElementById('score' + t.id);
+    [[t.cmd, 4], ['Left Ally', 1], ['Right Ally', 1]].forEach(function (p, i) {
+      all.push({ start: p[1], s: row(host, t.name + ', ' + p[0], {
+        min: 0, value: p[1], key: 'dune-score-' + t.id + i,
+        render: function (n) { return n + '<small>' + p[0] + '</small>'; },
+        change: function (n) { scores[t.id][i] = n; draw(); }
+      }) });
+    });
+  });
+  ready = true; draw();
+  document.getElementById('scoreReset').addEventListener('click', function () {
+    all.forEach(function (x) { x.s.set(x.start); });
+    TableAids.toast('New game: Commanders 4, Allies 1');
+  });
+
+  /* combat strength: troop 2, sandworm 3, sword 1, Swordmaster Bonus 2 swords */
+  var v = {}, st = [], ok = false, out = document.getElementById('stOut');
+  function strength() {
+    if (!ok) return;
+    var units = v.troops + v.worms, total = v.troops * 2 + v.worms * 3 + v.swords + v.master * 2;
+    if (!units) { out.innerHTML = 'Strength: 0<br><span class="tool__hint">You need at least 1 troop or sandworm in the Conflict.</span>'; return; }
+    out.innerHTML = 'Strength: ' + total + '<br><span class="tool__hint">' +
+      (v.troops * 2) + ' from troops, ' + (v.worms * 3) + ' from sandworms, ' + (v.swords + v.master * 2) + ' from swords.' +
+      (total > 20 ? ' Turn the marker to the +20 side, on space ' + (total - 20) + '.' : '') +
+      (v.worms ? ' With a sandworm, any prize you take is doubled.' : '') + '</span>';
+  }
+  [['troops', 'stTroops', 'Troops × 2', 12], ['worms', 'stWorms', 'Sandworms × 3', null], ['swords', 'stSwords', 'Swords × 1', null], ['master', 'stMaster', 'Bonus tokens × 2', 2]].forEach(function (f) {
+    st.push(row(document.getElementById(f[1]), f[2], {
+      min: 0, max: f[3], key: 'dune-str-' + f[0],
+      render: function (n) { return n + '<small>' + f[2] + '</small>'; },
+      change: function (n) { v[f[0]] = n; strength(); }
+    }));
+  });
+  ok = true; strength();
+  document.getElementById('stReset').addEventListener('click', function () { st.forEach(function (s) { s.set(0); }); });
+})();
+</script>
+</body>
+</html>

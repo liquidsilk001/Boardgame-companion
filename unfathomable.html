@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unfathomable — Setup, Teach &amp; FAQ · Table Aids</title>
+<meta name="description" content="Unofficial table aid for Unfathomable: simple setup lanes, a step-by-step teach, a searchable rules FAQ, a ship tracker and a skill check calculator.">
+<meta name="theme-color" content="#0e1215">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Table Aids">
+<link rel="stylesheet" href="assets/app.css">
+<style>:root{--hue:220;--accent-d:#5ec8e6;--accent-l:#1f6f8b}</style>
+<script>try{var t=(localStorage.getItem('tableaids-theme')||'').replace(/"/g,'');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}</script>
+</head>
+<body data-game="unfathomable">
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ============ top bar (identical on every game page except the title) ============ -->
+<header class="topbar">
+  <div class="topbar__in">
+    <a class="iconbtn" href="index.html" aria-label="All games"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg><span class="lbl">All games</span></a>
+    <p class="topbar__title">Unfathomable</p>
+    <span class="topbar__spacer"></span>
+    <a class="iconbtn" data-lang-link href="unfathomable-th.html" lang="th" hreflang="th" aria-label="อ่านภาษาไทย">ไทย</a>
+    <button class="iconbtn" id="wakeBtn" type="button" aria-pressed="false" aria-label="Keep the screen on" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/><path d="M6 2v2M10 2v2M14 2v2"/></svg><span class="lbl">Awake</span></button>
+    <button class="iconbtn" id="themeBtn" type="button" aria-label="Switch theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span class="lbl">Light</span></button>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap" style="padding-bottom:0">
+  <section class="hero">
+    <img class="hero__art" src="assets/art/unfathomable.svg" alt="An old steamship at night under a pale moon, with giant tentacles rising from the dark sea" width="800" height="300">
+    <div class="hero__body">
+      <p class="eyebrow">Table reference · Unofficial</p>
+      <h1>Unfathomable</h1>
+      <p class="lede">It is 1913. Your ship is sailing to Boston and sea monsters are attacking. Work together to reach port. But some of you are secret traitors.</p>
+      <ul class="meta">
+        <li><b>3–6</b> players</li>
+        <li><b>120–240</b> min</li>
+        <li>Teach <b>~15 min</b></li>
+        <li>Fantasy Flight Games</li>
+        <li>Base game only</li>
+      </ul>
+    </div>
+  </section>
+</div>
+
+<!-- ============ tabs (identical on every game page) ============ -->
+<nav class="tabs" aria-label="Sections">
+  <div class="tabs__in">
+    <div class="tabs__track" role="tablist">
+      <button class="tab" role="tab" id="tab-setup" aria-controls="panel-setup" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg><span>Setup</span></button>
+      <button class="tab" role="tab" id="tab-play" aria-controls="panel-play" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span class="tab__long">How to play</span><span class="tab__short">Teach</span></button>
+      <button class="tab" role="tab" id="tab-faq" aria-controls="panel-faq" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M9.2 9.2a3 3 0 0 1 5.6 1.3c0 2-2.8 2.5-2.8 4"/><circle cx="12" cy="17.6" r=".6" fill="currentColor"/></svg><span>FAQ</span></button>
+      <button class="tab" role="tab" id="tab-ref" aria-controls="panel-ref" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><span class="tab__long">Quick ref</span><span class="tab__short">Ref</span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<!-- ================================================================ SETUP -->
+<section class="panel" id="panel-setup" role="tabpanel" aria-labelledby="tab-setup">
+
+  <h2>Setup <span class="h-note">· follow the pictures</span></h2>
+  <p>These pictures show a <strong>first game</strong> with 3 players. More players? Only the number of player areas and the loyalty deck change.</p>
+
+  <h3>The finished table</h3>
+  <p>Your table should look like this when you are done.</p>
+  <figure class="bigpic">
+    <a href="assets/art/unfathomable-setup-table.svg"><img src="assets/art/unfathomable-setup-table.svg" width="800" height="1090" alt="The whole table from above: the board, the decks below it, the supply, and three player areas. The numbers match the list below."></a>
+    <figcaption>Tap the picture to zoom in. Our own drawing, not the real art. The people on the ship are only an example.</figcaption>
+  </figure>
+  <p><a class="btn" href="https://cdn.svc.asmodee.net/production-fantasyflightgames/uploads/2026/09/unf01_learn_to_play_eng_v5-compressed.pdf#page=4" target="_blank" rel="noopener">See the real photos: official rulebook, pages 4–7 (PDF)</a></p>
+  <div class="grid2">
+    <ol>
+      <li>Board</li>
+      <li>Travel token (ship) and ritual token, on Start</li>
+      <li>4 dials, all on 8</li>
+      <li>Chaos deck, 10 cards</li>
+      <li>Mother Hydra and Father Dagon, in the Deep</li>
+      <li>6 Deep Ones, at the front</li>
+      <li>2 passengers, face down</li>
+      <li>5 normal skill decks</li>
+      <li>Item deck</li>
+    </ol>
+    <ol start="10">
+      <li>Damage deck</li>
+      <li>Treachery deck</li>
+      <li>Supply: 14 Deep Ones, the other passengers, 4 traitor rings, the 8-sided die</li>
+      <li>Mythos deck</li>
+      <li>Loyalty deck, set aside</li>
+      <li>Player area: sheet, feat card, starting item</li>
+      <li>Captain card and waypoint deck</li>
+      <li>Keeper card and spell deck</li>
+      <li>Ship's wheel: the first player</li>
+    </ol>
+  </div>
+  <p class="muted">The dashed pink box is for your loyalty card. In a first game it comes later. See picture 9.</p>
+
+  <h3>Step by step</h3>
+  <p>Bright = place it now. Grey = already there.</p>
+  <ol class="picsteps">
+    <li><img src="assets/art/unfathomable-setup-1.svg" width="560" height="297" loading="lazy" alt="Two tokens on the first space of the two tracks. Four dials pointing to 8."><div><strong>Tokens on Start, dials on 8.</strong><ul><li>Put the board in the middle.</li><li>Put the travel token and the ritual token on <strong>Start</strong>.</li><li>Turn all 4 dials to <strong>8</strong>. Top: fuel, food. Bottom: sanity, souls.</li></ul></div></li>
+    <li><img src="assets/art/unfathomable-setup-2.svg" width="560" height="420" loading="lazy" alt="Six decks below the bottom edge of the board, each by its label."><div><strong>Place the 6 skill decks.</strong><ul><li>Sort the cards by colour. Shuffle each deck.</li><li>Put each deck next to its label.</li><li>The dark one on the right is <strong>treachery</strong>.</li></ul></div></li>
+    <li><img src="assets/art/unfathomable-setup-3.svg" width="560" height="420" loading="lazy" alt="Two cards from each of five decks make one deck of 10. The treachery deck is crossed out."><div><strong>Make the chaos deck.</strong><ul><li>Take <strong>2 cards</strong> from each of the 5 colours. Do not look at them.</li><li><strong>No treachery cards.</strong></li><li>Shuffle the 10 cards. Put them in the top-left space of the board.</li></ul></div></li>
+    <li><img src="assets/art/unfathomable-setup-4.svg" width="560" height="419" loading="lazy" alt="Two big monsters in the Deep, six Deep Ones at the front, two passengers on deck spaces 3 and 4."><div><strong>Place the monsters and passengers.</strong><ul><li>Mother Hydra and Father Dagon go in the Deep.</li><li>2 Deep Ones in water <strong>1–4</strong>. 2 in water <strong>5–8</strong>.</li><li>1 Deep One on deck <strong>1</strong>. 1 on deck <strong>2</strong>.</li><li>1 passenger, face down, on deck <strong>3</strong>. 1 on deck <strong>4</strong>.</li></ul></div></li>
+    <li><img src="assets/art/unfathomable-setup-5.svg" width="560" height="420" loading="lazy" alt="The damage deck by its label, the mythos deck, and a supply of spare pieces."><div><strong>Place the other decks and the supply.</strong><ul><li>Shuffle the damage deck. Put it by its label.</li><li>Shuffle the mythos deck. Put it near the board.</li><li>Keep the other Deep Ones, passengers (face down), traitor rings and the die near the board.</li></ul></div></li>
+    <li><img src="assets/art/unfathomable-setup-6.svg" width="560" height="420" loading="lazy" alt="A character sheet with two cards and a reference sheet. An arrow takes the standee to the board."><div><strong>Take your character.</strong><ul><li>Pick a first player. Give them the ship's wheel.</li><li>Choose characters clockwise.</li><li>Take your sheet, feat card, reference sheet and starting item.</li><li>Put your standee on your starting space. It is on the <strong>back of your sheet</strong>.</li><li>Now shuffle the other items. Put that deck by its label.</li></ul></div></li>
+    <li><img src="assets/art/unfathomable-setup-7.svg" width="560" height="420" loading="lazy" alt="A list with one name picked out leads to a player, who gets a title card and a deck. Shown twice."><div><strong>Give out the two titles.</strong><ul><li>Look at the list on the back of each title card.</li><li>Find the highest name that is in your game.</li><li>Left: the <strong>Captain</strong> gets the card and the waypoint deck.</li><li>Right: the <strong>Keeper of the Tome</strong> gets the card and the spell deck.</li></ul></div></li>
+    <li><img src="assets/art/unfathomable-setup-8.svg" width="560" height="420" loading="lazy" alt="The player with the wheel has 0 cards. The other two have 5 each."><div><strong>Draw starting hands.</strong><ul><li>The first player draws <strong>nothing</strong>.</li><li>Everyone else draws the <strong>5 cards</strong> shown on their sheet.</li><li>Standard game: choose only <strong>3</strong> of those 5.</li></ul></div></li>
+    <li><img src="assets/art/unfathomable-setup-9.svg" width="560" height="420" loading="lazy" alt="One face-down card goes to each player. A clock shows 30 seconds."><div><strong>Deal loyalty cards.</strong><ul><li>First game: <strong>wait</strong>. Everyone takes one full turn. Then do this.</li><li>Standard game: do it now.</li><li>Build the deck from the table below. Deal <strong>1 card</strong> each.</li><li>Look at your own card for <strong>30 seconds</strong>. Keep it secret.</li><li>Keep the other cards face down for later.</li></ul></div></li>
+  </ol>
+
+  <h3>Pick your version</h3>
+  <div class="grid2">
+    <div class="card">
+      <h3>First game</h3>
+      <ul>
+        <li>Nobody gets a loyalty card at the start.</li>
+        <li>Everyone takes <strong>one full turn</strong> first.</li>
+        <li><strong>Then</strong> deal 1 loyalty card each.</li>
+        <li>Leave the Cultist card in the box.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Standard game</h3>
+      <ul>
+        <li>Deal 1 loyalty card each <strong>before</strong> turn 1.</li>
+        <li>4 and 6 players: use the Cultist card.</li>
+        <li>Starting hands are smaller (3 cards, not 5).</li>
+      </ul>
+    </div>
+  </div>
+  <p class="muted" style="margin-top:14px">A <strong>loyalty card</strong> is secret. It says which side you are on: the humans, or the monsters.</p>
+
+  <h3>Loyalty deck <span class="h-note">· find your row, count twice</span></h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Players</th><th>First game</th><th>Standard game</th></tr></thead>
+      <tbody>
+        <tr><td><b>3</b><br><span class="muted">6 cards</span></td><td>1 Hybrid + 5 Human</td><td>1 Hybrid + 5 Human</td></tr>
+        <tr><td><b>4</b><br><span class="muted">8 cards</span></td><td>1 Hybrid + 7 Human</td><td>1 Hybrid + 1 Cultist + 6 Human</td></tr>
+        <tr><td><b>5</b><br><span class="muted">10 cards</span></td><td>2 Hybrid + 8 Human</td><td>2 Hybrid + 8 Human</td></tr>
+        <tr><td><b>6</b><br><span class="muted">12 cards</span></td><td>2 Hybrid + 10 Human</td><td>2 Hybrid + 1 Cultist + 9 Human</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout callout--warn">
+    <span class="callout__label">Quick check</span>
+    <p>The deck is always <strong>2 cards per player</strong>. You deal 1 each now and 1 each at the halfway point. If your total is different, count again.</p>
+  </div>
+  <p>Nothing else changes with the player count. All other steps are the same for 3, 4, 5 or 6 players.</p>
+
+  <h3>Faster setup <span class="h-note">· four jobs at the same time</span></h3>
+  <p>Give each person one lane. Then do the last steps together.</p>
+  <div class="lanes">
+    <div class="lane">
+      <div class="lane__head"><span class="lane__n">Lane 1</span><span class="lane__title">Board and monsters</span></div>
+      <p class="lane__who">The longest lane</p>
+      <ul>
+        <li>Board in the middle.</li>
+        <li>Travel token and ritual token on <strong>Start</strong>.</li>
+        <li>All 4 dials (fuel, food, sanity, souls) on <strong>8</strong>.</li>
+        <li>Passenger tokens face down. Mix them.</li>
+        <li><strong>Father Dagon</strong> and <strong>Mother Hydra</strong> in the Deep (the box at the top of the board).</li>
+        <li>Place 6 Deep Ones and 2 passengers. See the table below.</li>
+      </ul>
+    </div>
+    <div class="lane">
+      <div class="lane__head"><span class="lane__n">Lane 2</span><span class="lane__title">Skill decks</span></div>
+      <p class="lane__who">Six colours</p>
+      <ul>
+        <li>Sort the skill cards into 6 types.</li>
+        <li>Shuffle each type. Place each deck by its label.</li>
+        <li><strong>Chaos deck:</strong> take 2 cards from each deck, <strong>but not treachery</strong>. Do not look. That makes 10 cards.</li>
+        <li>Shuffle the 10 cards. Put them on the chaos deck space.</li>
+      </ul>
+    </div>
+    <div class="lane">
+      <div class="lane__head"><span class="lane__n">Lane 3</span><span class="lane__title">Other decks</span></div>
+      <p class="lane__who">Shuffle and place</p>
+      <ul>
+        <li><strong>Mythos</strong> deck: near the board.</li>
+        <li><strong>Damage</strong> deck: next to its label.</li>
+        <li><strong>Waypoint</strong> deck: put the Captain card on top.</li>
+        <li><strong>Spell</strong> deck: put the Keeper of the Tome card on top.</li>
+        <li><strong>Item</strong> deck: wait. Players take starting items first.</li>
+      </ul>
+    </div>
+    <div class="lane">
+      <div class="lane__head"><span class="lane__n">Lane 4</span><span class="lane__title">Loyalty deck</span></div>
+      <p class="lane__who">Give this to your most careful person</p>
+      <ul>
+        <li>Count out the exact cards from the table above.</li>
+        <li>Check the total: 2 per player.</li>
+        <li>Shuffle them face down.</li>
+        <li>Put the unused loyalty cards in the box.</li>
+        <li>Put the traitor rings and the 8-sided die near the board.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Starting pieces on the ship</h3>
+  <p><strong>Deep Ones</strong> are the small sea monsters. A <strong>deck space</strong> is outside, around the edge of the ship. The rooms are inside.</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Where</th><th>What goes there</th></tr></thead>
+      <tbody>
+        <tr><td>Front water, space <b>1–4</b></td><td>2 Deep Ones</td></tr>
+        <tr><td>Front water, space <b>5–8</b></td><td>2 Deep Ones</td></tr>
+        <tr><td>Deck space <b>1</b></td><td>1 Deep One</td></tr>
+        <tr><td>Deck space <b>2</b></td><td>1 Deep One</td></tr>
+        <tr><td>Deck space <b>3</b></td><td>1 passenger, face down</td></tr>
+        <tr><td>Deck space <b>4</b></td><td>1 passenger, face down</td></tr>
+        <tr><td>The Deep</td><td>Father Dagon and Mother Hydra</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Then together</h3>
+  <ul class="checklist" data-checklist="unf-players">
+    <li><button type="button"><span class="box">✓</span><span class="txt"><strong>Pick a first player</strong> at random. Give them the ship's wheel (the current player token).</span></button></li>
+    <li><button type="button"><span class="box">✓</span><span class="txt"><strong>Choose characters</strong> clockwise, starting with the first player. Try to cover all five normal skills.</span></button></li>
+    <li><button type="button"><span class="box">✓</span><span class="txt"><strong>Take your things:</strong> character sheet, standee, feat card and reference sheet.</span></button></li>
+    <li><button type="button"><span class="box">✓</span><span class="txt"><strong>Look at the back of your sheet.</strong> Take your starting item. Put your standee on your starting space.</span></button></li>
+    <li><button type="button"><span class="box">✓</span><span class="txt"><strong>Shuffle the other items.</strong> Place the item deck by its label.</span></button></li>
+    <li><button type="button"><span class="box">✓</span><span class="txt"><strong>Give out the titles.</strong> The back of each title card has a list. The highest character in your game gets the card and its deck.</span></button></li>
+    <li><button type="button"><span class="box">✓</span><span class="txt"><strong>Draw starting hands.</strong> The first player draws <strong>nothing</strong>. First game: everyone else draws the 5 cards on their sheet. Standard game: everyone else picks 3 of those 5.</span></button></li>
+    <li><button type="button"><span class="box">✓</span><span class="txt"><strong>Loyalty.</strong> First game: do not deal yet. Standard game: deal 1 card each now.</span></button></li>
+  </ul>
+
+  <h3>Easy characters for a first game</h3>
+  <p>The rulebook suggests these groups.</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Players</th><th>Characters</th><th>Captain</th><th>Keeper</th></tr></thead>
+      <tbody>
+        <tr><td><b>3</b></td><td>Jeanne, Svetlana, William</td><td>Jeanne</td><td>William</td></tr>
+        <tr><td><b>4</b></td><td>Arjun, Jeanne, Samira, William</td><td>Arjun</td><td>William</td></tr>
+        <tr><td><b>5</b></td><td>Arjun, Jamie, Samira, Svetlana, William</td><td>Arjun</td><td>William</td></tr>
+        <tr><td><b>6</b></td><td>Arjun, Jeanne, Jamie, Samira, Svetlana, William</td><td>Arjun</td><td>William</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>How to deal loyalty cards <span class="h-note">· the step people get wrong</span></h3>
+  <ol class="steps">
+    <li>Deal <strong>1 card</strong> face down to each player.</li>
+    <li>Everyone looks at their own card for <strong>30 seconds</strong>. Count out loud. Eyes on your card only.</li>
+    <li>Put the card face down in front of you. Try not to look again. It can give you away.</li>
+    <li>Keep the rest of the deck face down. There is <strong>exactly 1 card left per player</strong>.</li>
+    <li>Do not look at those cards. Do not mix them with the box cards. You need them at the halfway point.</li>
+  </ol>
+  <div class="callout callout--danger">
+    <span class="callout__label">Three common mistakes</span>
+    <ul style="margin-bottom:0">
+      <li>Dealing both cards at the start. It is 1 now, 1 later.</li>
+      <li>Forgetting the second deal at distance 6.</li>
+      <li>Using the Cultist with 3 or 5 players. It is only for 4 or 6.</li>
+    </ul>
+  </div>
+
+  <h3>Easier or harder <span class="h-note">· optional</span></h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>You want</th><th>Change the start</th></tr></thead>
+      <tbody>
+        <tr><td>Easier for the humans</td><td>All four dials start 2 higher (10).</td></tr>
+        <tr><td>Easier for the traitors</td><td>All four dials start 2 lower (6).</td></tr>
+        <tr><td>4 or 6 players, no Cultist</td><td>Swap the Cultist for 1 more Human card. Start with fuel 7, food 6, sanity 6, souls 7.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</section>
+
+<!-- ================================================================ TEACH -->
+<section class="panel" id="panel-play" role="tabpanel" aria-labelledby="tab-play" hidden>
+
+  <h2>How to play</h2>
+  <p class="teachmeta"><span>⏱ About 15 minutes before turn 1</span><span>✋ Point at the board while you read</span></p>
+
+  <ul class="overview" aria-label="The game in 60 seconds">
+    <li><span class="overview__k">Goal</span><strong>Humans:</strong> bring the ship to port. <strong>Traitors:</strong> stop them. Sides are secret.</li>
+    <li><span class="overview__k">Your turn</span>Draw cards. Do <strong>2 actions</strong>. Then a <strong>Mythos card</strong> brings a problem.</li>
+    <li><span class="overview__k">Game ends</span>The ship <strong>arrives</strong>, or the ship is <strong>lost</strong> (no fuel, food, sanity or souls, too much damage, or too many Deep Ones).</li>
+  </ul>
+
+  <p>Lines in speech bubbles are for reading aloud. Italic lines are notes for the teacher.</p>
+
+  <div class="callout">
+    <span class="callout__label">Part 1 · Before turn 1</span>
+    <p>Teach only these six things. Then start playing.</p>
+  </div>
+
+  <h3 class="beat"><span class="beat__n">1</span>The story <span class="h-note">30 seconds</span></h3>
+  <p class="say">"It is 1913. We are on a ship, sailing to Boston. Sea monsters are attacking us. Most of us want to reach port. But some of us may secretly want the ship to sink."</p>
+  <p class="why">First game: say that everyone is human for the first round. Secret cards come after that.</p>
+
+  <h3 class="beat"><span class="beat__n">2</span>How the humans win</h3>
+  <p class="say">"This is the travel track. When the token reaches Arrive, we get a waypoint card. A waypoint is a stop on our trip. It has a distance: 2, 3 or 4. We need 12 distance in total. Then we must reach Arrive one more time. That is when the humans win."</p>
+  <p class="why">People forget the "one more time". Say it twice.</p>
+
+  <h3 class="beat"><span class="beat__n">3</span>How the ship is lost</h3>
+  <p class="say">"There are four dials: fuel, food, sanity and souls. Souls are the people on board. If any dial reaches zero, the game ends and the humans lose."</p>
+  <p class="say">"We also lose if six rooms are damaged at the same time. And the small sea monsters are called Deep Ones. If we must add Deep Ones but have no figures left, we lose."</p>
+
+  <h3 class="beat"><span class="beat__n">4</span>Your turn</h3>
+  <p class="say">"First, draw the skill cards shown on your character sheet. Second, do two actions. Third, turn over a Mythos card. Last, anyone with more than ten cards discards down to ten."</p>
+  <p class="why">A <strong>skill card</strong> has a colour, a number and an ability. You can use the ability, or add the card to a skill check.</p>
+  <p class="why">A <strong>Mythos card</strong> is a bad event. There is one at the end of every human turn.</p>
+
+  <h3 class="beat"><span class="beat__n">5</span>Actions you will use first</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Action</th><th>What you do</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Move</strong></td><td>Go to any space on the ship. Not the Brig (the jail) and not the Sick Bay (the hospital).</td></tr>
+        <tr><td><strong>Attack</strong></td><td>Hit a Deep One in your space. Roll the die: 4 or more removes it.</td></tr>
+        <tr><td><strong>Rescue</strong></td><td>Take 1 passenger in your space to safety.</td></tr>
+        <tr><td><strong>Use a room</strong></td><td>Do the action of the room you are in.</td></tr>
+        <tr><td><strong>Use a card</strong></td><td>Use any text that starts with "Action:".</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="say">"You can do the same action twice. You can move anywhere on the ship with one action."</p>
+  <p class="why">Do not read every room. The Quick ref tab has a room table.</p>
+
+  <h3 class="beat"><span class="beat__n">6</span>Skill checks <span class="h-note">the heart of the game</span></h3>
+  <p class="say">"Many Mythos cards ask for a skill check. The card shows a target number and some skill colours. Cards in those colours help. Cards in any other colour hurt."</p>
+  <p class="say">"We add cards in secret, face down. Two random cards go in as well. Then we shuffle and turn them over. Add the good cards. Take away the bad cards. If we reach the target number, we pass."</p>
+  <p class="why">The two random cards come from the <strong>chaos deck</strong>. They are why nobody can be sure who added a bad card.</p>
+
+  <h3>One full turn, step by step</h3>
+  <p>This uses the rulebook's own Mythos card. Three players: Jeanne, Svetlana and William. It is Jeanne's first turn.</p>
+  <ol class="steps">
+    <li><strong>Draw skill cards.</strong> Jeanne's sheet shows 1 influence, 2 observation and 2 strength. She draws those 5 cards.</li>
+    <li><strong>Action 1: Move.</strong> A passenger is on deck space 3. Jeanne moves there.</li>
+    <li><strong>Action 2: Rescue.</strong> She takes the passenger off the board. The token goes back to the supply, still face down.</li>
+    <li><strong>Mythos card.</strong> She turns over <em>Food Stores Raid</em>. Target number: <strong>11</strong>. Helpful skills: <strong>influence</strong> and <strong>strength</strong>.</li>
+    <li><strong>Start the pile.</strong> Jeanne puts 2 chaos cards face down in the middle.</li>
+    <li><strong>Everyone adds cards.</strong> Start on Jeanne's left. Svetlana adds 1 card. William adds none. Jeanne goes last and adds 3.</li>
+    <li><strong>Shuffle, then turn over.</strong> Helpful cards: 4 + 4 + 3 + 3 = <strong>14</strong>. Other cards: 3 + 1 = <strong>4</strong>.</li>
+    <li><strong>Count.</strong> 14 − 4 = <strong>10</strong>. That is less than 11, so it is not a pass. But the card also says <strong>8+</strong>. This is a partial result: lose 1 food. The food dial goes from 8 to 7.</li>
+    <li><strong>Monster icon.</strong> The card shows Father Dagon. He is in the Deep, so add 2 Deep Ones to the Deep. There are fewer than 4 there, so they stay.</li>
+    <li><strong>Track icon.</strong> The card shows the ship. Move the travel token 1 space. Every monster in the water moves 1 space towards the back of the ship.</li>
+    <li><strong>Check hands.</strong> Nobody has more than 10 cards. Jeanne gives the wheel to Svetlana. Done.</li>
+  </ol>
+
+  <div class="callout callout--warn">
+    <span class="callout__label">First game only</span>
+    <p>After everyone has taken <strong>one turn</strong>, stop. Deal 1 loyalty card to each player. Look for 30 seconds. Then go on.</p>
+  </div>
+
+  <h3 class="beat"><span class="beat__n">★</span>When the loyalty cards arrive</h3>
+  <p class="say">"Look at your card for 30 seconds. Do not react. If it says Human, help the ship. If it says Hybrid, you are a traitor. You win if the ship is lost. Stay hidden for as long as you like."</p>
+  <p class="say">"One Hybrid card is enough. If you have a Hybrid card and a Human card, you are still a traitor."</p>
+  <p class="why">Do not ask "does everyone understand their card?" and look around. Send people to the Loyalty table in Quick ref.</p>
+
+  <h3>Table talk <span class="h-note">what you may say</span></h3>
+  <p>These are the rulebook's guidelines. Agree on them before you start.</p>
+  <div class="grid2">
+    <div class="card">
+      <h3>You may</h3>
+      <ul>
+        <li>Lie about secret things.</li>
+        <li>Say "I am helping a lot" or "a little".</li>
+        <li>Call a card "high" or "low".</li>
+        <li>Say "I think you are a traitor!"</li>
+        <li>Ask yes-or-no questions. The answer can be a lie.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>You may not</h3>
+      <ul>
+        <li>Name the colour, number or title of your cards.</li>
+        <li>Say which cards were yours after a check.</li>
+        <li>Ask directly "Are you a traitor?"</li>
+        <li>Show anyone a card you looked at in secret.</li>
+        <li>Lie about open things, like how many cards you hold.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout">
+    <span class="callout__label">Part 2 · Teach when it first happens</span>
+    <p>Stop the game. Read the line. Carry on. Each one takes less than a minute.</p>
+  </div>
+
+  <h3 class="beat"><span class="beat__n">A</span>First bad card in a skill check</h3>
+  <p class="say">"There is a bad card here. Do not panic. Two cards came from the chaos deck, so one or two bad cards can be bad luck. Three or more bad cards? Then somebody at this table added at least one."</p>
+  <p class="why">A bad card can also be a mistake. Ask, accuse, move on.</p>
+
+  <h3 class="beat"><span class="beat__n">B</span>First Deep One attack</h3>
+  <p class="say">"Now each Deep One does one thing. It does the first thing it can on this list. One: attack a person here. Two: kill a passenger here. Three: damage this room. Four: move closer."</p>
+  <p class="say">"To attack, roll the die. On 6 or more, that person is defeated."</p>
+  <p class="why">Deep Ones follow the arrows: water, then deck, then inside. Fight them before they get inside.</p>
+
+  <h3 class="beat"><span class="beat__n">C</span>First player defeated <span class="h-note">nobody is out of the game</span></h3>
+  <p class="say">"You are hurt, not dead. Move to the Sick Bay. You keep your cards. If you are still there at the start of your turn, you draw only 1 card. Then you can walk out with a move action."</p>
+
+  <h3 class="beat"><span class="beat__n">D</span>First damaged room</h3>
+  <p class="say">"This room is broken. Nobody can use its action. To fix it, stand here and use the action on the damage card. You cannot fix it while a Deep One or a revealed traitor is here. Six broken rooms end the game."</p>
+
+  <h3 class="beat"><span class="beat__n">E</span>First arrival <span class="h-note">the travel token reaches Arrive</span></h3>
+  <p class="say">"Captain, look at the top two waypoint cards in secret. Choose one and do what it says. Put the other at the bottom of the deck. Then the travel token goes back to Start."</p>
+  <p class="why">A bigger distance usually costs more fuel.</p>
+
+  <h3 class="beat"><span class="beat__n">F</span>First ritual <span class="h-note">the ritual token reaches Cast</span></h3>
+  <p class="say">"A great spell hits everything outside. All Deep Ones on the deck and in the water are removed. The two big monsters go back to the Deep. But people and passengers on the deck are defeated too. So get inside before this happens!"</p>
+
+  <h3 class="beat"><span class="beat__n">G</span>Halfway: the second loyalty card <span class="h-note">distance 6 or more</span></h3>
+  <p class="say">"We are halfway. Everyone gets a second loyalty card. Look at both of your cards for 30 seconds. You may have been human until now. If your new card is a Hybrid, you are a traitor from this moment."</p>
+  <p class="why">The rulebook calls this the <strong>Awakening phase</strong>. Finish the waypoint card first, then deal. It happens only once.</p>
+
+  <h3 class="beat"><span class="beat__n">H</span>A traitor reveals</h3>
+  <p class="say">"Someone used an action to show a traitor card. They are now openly against us. Do the seven steps in the Quick ref tab, one at a time."</p>
+  <p class="say">"From now on they skip the Mythos card. They can attack us. We can attack them. And they add only 1 card to each skill check."</p>
+  <p class="why">Before distance 12, they give their hidden loyalty card to another player. That player may become a new traitor. Everyone looks at their own cards for 30 seconds, so nobody can tell.</p>
+
+  <h3 class="beat"><span class="beat__n">I</span>First person in the Brig <span class="h-note">the ship's jail</span></h3>
+  <p class="say">"You are locked up. You lose your titles. You can add only 1 card to each skill check. You cannot use your items. On your turn, skip the problem on your Mythos card, but still do the icons. To get out, use the Brig action and pass a skill check of 8."</p>
+  <p class="why">You still draw your full set of cards. You can still use skill cards.</p>
+
+  <h3 class="beat"><span class="beat__n">J</span>A dial is getting low</h3>
+  <p class="say">"This dial is at 2. Some cards take 2 at once, so one bad card can end the game. Let's talk about this one before every check."</p>
+  <p class="why">No dial can go above 10. Use the ship tracker in Quick ref to see all the dangers in one place.</p>
+
+  <h3 class="beat"><span class="beat__n">K</span>The last leg <span class="h-note">distance 12 or more</span></h3>
+  <p class="say">"We have 12 distance. But we have not won yet. The travel token goes back to Start. We must reach Arrive one more time. Traitors, this is your last chance."</p>
+  <p class="why">4 or 6 players: if the ship is lost now, the Cultist wins too. Before 12, the Cultist does not.</p>
+
+  <div class="grid2" style="margin-top:28px">
+    <div class="card">
+      <h3>First-game tips</h3>
+      <ul>
+        <li><strong>Save some cards.</strong> An empty hand cannot help in a check.</li>
+        <li><strong>Watch the front of the ship.</strong> New monsters come from there.</li>
+        <li><strong>Rescue passengers early.</strong> A lost passenger can cost souls or sanity.</li>
+        <li><strong>Do not use the Brig too soon.</strong> A jailed human helps the traitors.</li>
+        <li><strong>Pick one person to run the tracker.</strong></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Don't teach yet</h3>
+      <ul class="pills">
+        <li>The Cultist</li>
+        <li>Every room action</li>
+        <li>Feat cards</li>
+        <li>Spells</li>
+        <li>Improvement items</li>
+        <li>Treachery cards</li>
+        <li>Title succession</li>
+        <li>Mother Hydra and Father Dagon</li>
+      </ul>
+      <p class="why" style="margin-bottom:0">Each of these is easy when it is on the table. It is hard when it is only words.</p>
+    </div>
+  </div>
+
+</section>
+
+<!-- ================================================================ FAQ -->
+<section class="panel" id="panel-faq" role="tabpanel" aria-labelledby="tab-faq" hidden>
+  <h2>FAQ</h2>
+  <p>Short answers to common questions. Type one or two words to search.</p>
+  <div class="faqbar">
+    <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span class="sr-only">Search the FAQ</span><input id="faqSearch" type="search" placeholder="e.g. brig, chaos deck, passenger…" autocomplete="off" enterkeyhint="search"></label>
+    <div class="faqmeta">
+      <span class="faqcount" id="faqCount"></span>
+      <span class="faqmeta__btns"><button class="chip" id="expandAll" type="button">Expand all</button><button class="chip" id="collapseAll" type="button">Collapse all</button></span>
+    </div>
+    <div class="chips" id="faqChips"></div>
+  </div>
+  <div id="faqResults"></div>
+  <div class="empty" id="faqEmpty">Nothing matches. Try one word, or tap <strong>All</strong> above.</div>
+</section>
+
+<!-- ================================================================ QUICK REF -->
+<section class="panel" id="panel-ref" role="tabpanel" aria-labelledby="tab-ref" hidden>
+
+  <h2>Quick reference</h2>
+  <nav class="chips jump" aria-label="Jump to"><a class="chip" href="#ref-ship">Ship tracker</a><a class="chip" href="#ref-calc">Check calculator</a><a class="chip" href="#ref-turn">Turn</a><a class="chip" href="#ref-actions">Actions</a><a class="chip" href="#ref-rooms">Rooms</a><a class="chip" href="#ref-check">Skill checks</a><a class="chip" href="#ref-monsters">Monsters</a><a class="chip" href="#ref-damage">Damage</a><a class="chip" href="#ref-tracks">Tracks</a><a class="chip" href="#ref-brig">Brig</a><a class="chip" href="#ref-loyalty">Loyalty</a><a class="chip" href="#ref-reveal">Reveal</a><a class="chip" href="#ref-end">Win or lose</a><a class="chip" href="#ref-words">Words</a></nav>
+
+  <div class="tool" id="shipTool">
+    <h3 id="ref-ship">Ship tracker</h3>
+    <p class="tool__hint" style="margin-top:0">Saved on this device. A box turns yellow at 2 or less. That is our own warning, because some cards take 2 at once.</p>
+    <div class="grid2" id="shipDials" style="margin-top:14px"></div>
+    <div class="grid2" id="shipMore" style="margin-top:14px"></div>
+    <div class="gameover" id="shipOver" role="status"></div>
+    <div class="btn-row"><button class="btn btn--ghost" type="button" id="shipReset">New game</button></div>
+  </div>
+
+  <div class="calc" id="checkTool">
+    <h3 id="ref-calc">Skill check calculator</h3>
+    <p class="tool__hint" style="margin-top:0">Type the numbers from the card. Then tap the value of each card you turn over.</p>
+    <div class="calc__row">
+      <div class="calc__field"><label for="ckTarget">Target number</label><input id="ckTarget" type="number" inputmode="numeric" min="0" max="99" placeholder="e.g. 11"></div>
+      <div class="calc__field"><label for="ckPartial">Partial, if any</label><input id="ckPartial" type="number" inputmode="numeric" min="0" max="99" placeholder="e.g. 8"></div>
+    </div>
+    <div class="btn-row"><button class="btn btn--ghost" type="button" id="ckRoom">Captain's Cabin or Brig (8)</button></div>
+    <div class="grid2" style="margin-top:14px">
+      <div id="ckPlus">
+        <div class="stepper">
+          <button type="button" data-dec aria-label="Helpful total: one less">−</button>
+          <output data-out aria-live="polite"></output>
+          <button type="button" data-inc class="primary" aria-label="Helpful total: one more">+</button>
+        </div>
+        <div class="btn-row" aria-label="Add a helpful card"><button class="btn" type="button" data-inc="2">+2</button><button class="btn" type="button" data-inc="3">+3</button><button class="btn" type="button" data-inc="4">+4</button><button class="btn" type="button" data-inc="5">+5</button></div>
+      </div>
+      <div id="ckMinus">
+        <div class="stepper">
+          <button type="button" data-dec aria-label="Other colours total: one less">−</button>
+          <output data-out aria-live="polite"></output>
+          <button type="button" data-inc class="primary" aria-label="Other colours total: one more">+</button>
+        </div>
+        <div class="btn-row" aria-label="Add a card that hurts"><button class="btn" type="button" data-inc="2">+2</button><button class="btn" type="button" data-inc="3">+3</button><button class="btn" type="button" data-inc="4">+4</button><button class="btn" type="button" data-inc="5">+5</button></div>
+      </div>
+    </div>
+    <div class="calc__out" id="ckOut" aria-live="polite"></div>
+    <div class="btn-row"><button class="btn btn--ghost" type="button" id="ckReset">Next check</button></div>
+  </div>
+
+  <h3 id="ref-turn">Turn order</h3>
+  <div class="grid2">
+    <div class="card">
+      <h3>Human (or hidden traitor)</h3>
+      <ol>
+        <li><strong>Draw</strong> the cards on your sheet. In the Sick Bay: only 1.</li>
+        <li><strong>2 actions.</strong></li>
+        <li><strong>Mythos card:</strong> problem, monster icon, track icon.</li>
+        <li><strong>Discard:</strong> everyone goes down to 10 cards.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>Revealed traitor</h3>
+      <ol>
+        <li><strong>Draw</strong> the cards on your sheet. You may swap any of them for treachery cards. Decide before you draw.</li>
+        <li><strong>2 actions</strong> from the traitor list.</li>
+        <li><strong>No Mythos card.</strong></li>
+        <li><strong>Discard:</strong> everyone goes down to 10 cards.</li>
+      </ol>
+    </div>
+  </div>
+
+  <h3 id="ref-actions">Actions</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Human</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Move</strong></td><td>To any deck or inside space. Not the Brig or Sick Bay. Not if you are in the Brig.</td></tr>
+        <tr><td><strong>Attack</strong></td><td>An enemy in your space. Deep One: roll <b>4+</b>. Revealed traitor: roll <b>6+</b>.</td></tr>
+        <tr><td><strong>Rescue</strong></td><td>1 passenger in your space goes back to the supply.</td></tr>
+        <tr><td><strong>Use the room</strong></td><td>Each room works once per turn. Not if it is damaged. Not if a Deep One or revealed traitor is there.</td></tr>
+        <tr><td><strong>Repair</strong></td><td>Use the action on the damage card in your room.</td></tr>
+        <tr><td><strong>Use a card</strong></td><td>Any "Action:" on your sheet, feat, item, title or hand card. A hand card is then discarded.</td></tr>
+        <tr><td><strong>Trade</strong></td><td>Everyone in your space can swap items.</td></tr>
+        <tr><td><strong>Reveal</strong></td><td>Only with a Hybrid or Cultist card.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Revealed traitor</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Move</strong></td><td>Same as a human. To leave the Brig, first discard cards worth <b>12</b> or more.</td></tr>
+        <tr><td><strong>Attack a human</strong></td><td>In your space. Roll <b>6+</b>.</td></tr>
+        <tr><td><strong>Kill a passenger</strong></td><td>In your space, and only if no human is there.</td></tr>
+        <tr><td><strong>Use a card</strong></td><td>"Action:" on a hand card or item. Not on your sheet. No room actions.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="ref-rooms">Rooms</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Room</th><th>Action</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Bridge</strong><br><span class="muted">1–2</span></td><td>Risk 1 passenger. Then look at the top 2 cards of the Mythos or waypoint deck. Put 1 on top and 1 at the bottom.</td></tr>
+        <tr><td><strong>Chapel</strong><br><span class="muted">3</span></td><td>Move the ritual token back 1. <strong>Or</strong> discard 1 lore card and roll: if die + card is 6 or less, lose 1 sanity. Then move the ritual token forward 1.</td></tr>
+        <tr><td><strong>Captain's Cabin</strong><br><span class="muted">4</span></td><td>Choose a character. Skill check <b>8</b>, influence and observation. Pass: they go to the Brig.</td></tr>
+        <tr><td><strong>Cargo Hold</strong><br><span class="muted">5</span></td><td>Look at the top 2 items. Keep 1. Put the other at the bottom.</td></tr>
+        <tr><td><strong>Galley</strong><br><span class="muted">6</span></td><td>Draw up to 5 skill cards of any type except treachery. Then roll: if the die is less than the number you drew, lose 1 food.</td></tr>
+        <tr><td><strong>Boiler Room</strong><br><span class="muted">7–8</span></td><td>Discard 1 strength card and roll: if die + card is 6 or less, lose 1 fuel. Then move the travel token forward 1.</td></tr>
+        <tr><td><strong>Brig</strong></td><td>Skill check <b>8</b>, lore and strength. Pass: move to any ship space.</td></tr>
+        <tr><td><strong>Sick Bay</strong></td><td>No action. Draw only 1 card at the start of your turn.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="muted"><strong>Risk a passenger</strong> means: roll the die, then put 1 passenger from the supply on the deck space with that number.</p>
+
+  <h3 id="ref-check">Skill check rules</h3>
+  <ol class="steps">
+    <li><strong>Say it.</strong> Read the target number and the helpful skills. Now is the time for "before cards are added" abilities.</li>
+    <li><strong>Chaos.</strong> Add the top 2 chaos cards, face down.</li>
+    <li><strong>Add cards.</strong> Start on the current player's left. The current player goes last. Each person gets one chance. Any number of cards, or none.</li>
+    <li><strong>Shuffle</strong> the pile. Turn the cards over.</li>
+    <li><strong>Count.</strong> Helpful colours minus all other colours.</li>
+    <li><strong>Result.</strong> See the table. Then discard all the cards to their own piles.</li>
+  </ol>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Your total</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr><td>Target number or more</td><td><strong>Pass</strong></td></tr>
+        <tr><td>Less, but at least the "+" number (for example 8+)</td><td><strong>Partial.</strong> Do the middle text. It does not count as a pass or a fail.</td></tr>
+        <tr><td>Less than that</td><td><strong>Fail</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Skill</th><th>Colour</th><th>Picture</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Influence</strong></td><td>Orange</td><td>Handshake</td></tr>
+        <tr><td><strong>Lore</strong></td><td>Purple</td><td>Open book</td></tr>
+        <tr><td><strong>Observation</strong></td><td>Green</td><td>Eye</td></tr>
+        <tr><td><strong>Strength</strong></td><td>Red</td><td>Strong arms</td></tr>
+        <tr><td><strong>Will</strong></td><td>Blue</td><td>Head</td></tr>
+        <tr><td><strong>Treachery</strong></td><td colspan="2">Black picture. Traitors only. Always hurts.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card">
+    <ul>
+      <li><strong>Only 1 card</strong> each from a person in the Brig and from a revealed traitor.</li>
+      <li><strong>Chaos deck empty?</strong> Make a new one at once: 2 cards from each deck except treachery.</li>
+      <li><strong>Always open:</strong> how many cards each person adds.</li>
+    </ul>
+  </div>
+
+  <h3 id="ref-monsters">Monsters</h3>
+  <p>Look at the monster icon on the Mythos card. Only that kind acts.</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Icon</th><th>On the board</th><th>In the Deep</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Deep Ones</strong></td><td>Each Deep One does one thing. See the list below.</td><td>They do nothing.</td></tr>
+        <tr><td><strong>Father Dagon</strong></td><td>Put 2 Deep Ones on the deck space next to him. Then he moves 1 water space towards the front.</td><td>Add 2 Deep Ones to the Deep. Then check for a surge.</td></tr>
+        <tr><td><strong>Mother Hydra</strong></td><td>Damage the nearest room. Then she moves 1 water space towards the front.</td><td>Add 2 Deep Ones to the Deep. Then check for a surge.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>Each Deep One does the first thing it can:</strong></p>
+  <ol class="steps">
+    <li><strong>Attack</strong> a human in its space. Roll 6+: the human goes to the Sick Bay. Deep Ones do not attack revealed traitors.</li>
+    <li><strong>Kill</strong> a passenger in its space.</li>
+    <li><strong>Damage</strong> its room, if it is inside and the room is not damaged yet.</li>
+    <li><strong>Move.</strong> Water or deck: follow the arrow. Inside: go towards the nearest undamaged room. Tie: the higher number.</li>
+  </ol>
+  <div class="callout">
+    <span class="callout__label">Surge · our word, not the rulebook's</span>
+    <p>Are there <strong>4 or more</strong> Deep Ones in the Deep? Roll the die. Move them all, with the monster on the icon, to the front water space with that number (1–4 or 5–8).</p>
+    <p><strong>No Deep Ones on the board</strong> when their icon appears? Add 2 to the Deep. If there are 4 or more, roll and move <strong>all</strong> monsters out of the Deep.</p>
+  </div>
+  <div class="card">
+    <ul>
+      <li><strong>There are 20 Deep Ones.</strong> 6 start on the board. If you must add one and have none left, the game ends.</li>
+      <li><strong>Father Dagon and Mother Hydra cannot be attacked.</strong></li>
+      <li><strong>Already at the front?</strong> They act but do not move.</li>
+    </ul>
+  </div>
+
+  <h3 id="ref-damage">Damage and defeat</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>What</th><th>What happens</th></tr></thead>
+      <tbody>
+        <tr><td><strong>"Damage the ship"</strong></td><td>Draw a damage card. Structural Damage? Roll the die for the room.</td></tr>
+        <tr><td><strong>A room is damaged</strong></td><td>Draw a damage card. Structural Damage goes in that room and defeats every human there. Other cards do what they say.</td></tr>
+        <tr><td><strong>Already damaged</strong></td><td>Damage the nearest undamaged room. Tie: the higher number.</td></tr>
+        <tr><td><strong>Brig, Sick Bay, deck</strong></td><td>Can never be damaged.</td></tr>
+        <tr><td><strong>Human defeated</strong></td><td>Goes to the Sick Bay. If already in the Brig, stays there.</td></tr>
+        <tr><td><strong>Revealed traitor defeated</strong></td><td>Goes to the Brig.</td></tr>
+        <tr><td><strong>Passenger defeated</strong></td><td>Turn it over. Lose 1 resource for each icon. Remove it from the game. An X means you lose nothing.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="ref-tracks">The two tracks</h3>
+  <div class="grid2">
+    <div class="card">
+      <h3>Travel track</h3>
+      <ul>
+        <li>Each step: all monsters in the <strong>water</strong> move 1 space back. From the last space they go to the Deep.</li>
+        <li><strong>Arrive:</strong> the Captain sees 2 waypoints and picks 1. Token back to Start.</li>
+        <li><strong>Total 6 or more:</strong> second loyalty card, once.</li>
+        <li><strong>Total 12 or more:</strong> the next Arrive wins for the humans.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Ritual track</h3>
+      <ul>
+        <li><strong>Cast:</strong> remove all Deep Ones on deck and in water.</li>
+        <li>Father Dagon and Mother Hydra go to the Deep.</li>
+        <li>All passengers and characters <strong>on deck</strong> are defeated.</li>
+        <li>Anything inside the ship is safe. Token back to Start.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 id="ref-titles">Titles</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Title</th><th>Job</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Captain</strong></td><td>Chooses the waypoint. Makes some Mythos choices. Chooses the track when a human in the Brig draws a "choose a track" icon.</td></tr>
+        <tr><td><strong>Keeper of the Tome</strong></td><td>Action, once per turn: look at the top 2 spells. Put 1 at the bottom. Cast the other. Also makes some Mythos choices.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>You lose your titles when you go to the Brig or reveal as a traitor. The next person on the list (back of the card) gets them.</p>
+
+  <h3 id="ref-brig">The Brig</h3>
+  <div class="card">
+    <ul>
+      <li><strong>Lose</strong> all your titles.</li>
+      <li><strong>Only 1 card</strong> into each skill check.</li>
+      <li><strong>No items.</strong> No ability that says "if you are not in the Brig".</li>
+      <li><strong>Your Mythos card:</strong> skip the problem. Do the monster icon and track icon.</li>
+      <li><strong>You still</strong> draw your full set of cards and can use skill cards.</li>
+      <li><strong>Human gets out:</strong> Brig action, skill check 8, lore and strength.</li>
+      <li><strong>Revealed traitor gets out:</strong> discard cards worth 12 or more, then move.</li>
+    </ul>
+  </div>
+
+  <h3 id="ref-loyalty">Loyalty cards</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Your cards</th><th>You win when</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Only Human</strong></td><td>The ship arrives.</td></tr>
+        <tr><td><strong>Any Hybrid</strong></td><td>The ship is lost, at any time.</td></tr>
+        <tr><td><strong>Cultist</strong>, no Hybrid<br><span class="muted">4 or 6 players</span></td><td>The ship is lost <strong>after</strong> the distance total is 12 or more.</td></tr>
+        <tr><td><strong>Hybrid and Cultist</strong></td><td>Same as Hybrid.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>Second deal</strong> (the Awakening phase), once, right after the waypoint that makes the total 6 or more:</p>
+  <ol class="steps">
+    <li>Deal 1 more loyalty card to each player.</li>
+    <li>Everyone looks at all of their own cards. Then face down.</li>
+    <li>A revealed traitor gives their new card to a human they choose. That human looks at it.</li>
+  </ol>
+
+  <h3 id="ref-reveal">Revealing as a traitor</h3>
+  <p>It costs 1 action. You need a Hybrid or Cultist card.</p>
+  <ol class="steps">
+    <li><strong>Show 1</strong> Hybrid or Cultist card. Only one.</li>
+    <li><strong>Do the "When you reveal" text</strong> on your character sheet. Then cover your sheet's abilities with the loyalty card.</li>
+    <li><strong>Distance less than 12:</strong> give your other loyalty card to 1 other player. <strong>12 or more:</strong> keep it face down.</li>
+    <li><strong>Lose</strong> your titles.</li>
+    <li><strong>Remove</strong> your feat card from the game. Discard Mythos cards in front of you.</li>
+    <li><strong>Not in the Brig?</strong> You may discard any number of cards and draw that many treachery cards.</li>
+    <li><strong>Add a traitor ring</strong> to your standee. If it is your turn, use any action you have left. Skip your Mythos card.</li>
+  </ol>
+
+  <h3 id="ref-end">Win or lose</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>The game ends when</th><th>Who wins</th></tr></thead>
+      <tbody>
+        <tr class="hl"><td>The travel token reaches Arrive and the distance total is <b>already</b> 12 or more</td><td><strong>Humans</strong></td></tr>
+        <tr><td>Any dial reaches <b>0</b></td><td><strong>Traitors</strong></td></tr>
+        <tr><td><b>6</b> rooms are damaged at the same time</td><td><strong>Traitors</strong></td></tr>
+        <tr><td>You must add Deep Ones and there are not enough</td><td><strong>Traitors</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The game stops at once. Everyone shows their loyalty cards. A traitor can win without ever revealing.</p>
+
+  <h3 id="ref-words">Word list</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Word</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Human</strong></td><td>Any player who has not revealed as a traitor. Hidden traitors count as humans.</td></tr>
+        <tr><td><strong>Hybrid</strong></td><td>Half human, half Deep One. The main traitor card.</td></tr>
+        <tr><td><strong>Cultist</strong></td><td>A second kind of traitor. Wants the ship to sink near the end.</td></tr>
+        <tr><td><strong>Deep One</strong></td><td>A small sea monster.</td></tr>
+        <tr><td><strong>The Deep</strong></td><td>The box where monsters wait. Nothing can touch them there.</td></tr>
+        <tr><td><strong>Supply</strong></td><td>The pieces next to the board.</td></tr>
+        <tr><td><strong>Skill set</strong></td><td>The cards you draw each turn. See the bottom of your sheet.</td></tr>
+        <tr><td><strong>Feat card</strong></td><td>Your strong ability. Use it once per game.</td></tr>
+        <tr><td><strong>Treachery</strong></td><td>Skill cards that only revealed traitors draw and use.</td></tr>
+        <tr><td><strong>Interior space</strong></td><td>A room inside the ship.</td></tr>
+        <tr><td><strong>Spawn</strong></td><td>Put new Deep Ones on the board from the supply.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</section>
+
+<footer class="sitefoot">
+  <p><strong>Unofficial, player-made table aid for Unfathomable</strong> (Fantasy Flight Games, 2021). Game design by Tony Fanchi, based on a design by Corey Konieczka.</p>
+  <p>Sources: the official Learn to Play book and Rules Reference from Fantasy Flight Games. Base game only, without the <em>From the Abyss</em> expansion.</p>
+  <p>The official rulebook wins any disagreement. <a href="index.html">← All games</a></p>
+</footer>
+
+</div>
+</main>
+
+<button class="iconbtn totop" id="toTop" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
+<script src="assets/app.js"></script>
+<script src="data/unfathomable.js"></script>
+<script>
+/* Unfathomable: ship tracker (4 dials, distance, damaged rooms) */
+(function () {
+  var DIALS = [
+    { k: 'fuel', label: 'Fuel' }, { k: 'food', label: 'Food' },
+    { k: 'sanity', label: 'Sanity' }, { k: 'souls', label: 'Souls' }
+  ];
+  var START = 8, TOP = 10, LOW = 2, ROOMS = 6, HALF = 6, GOAL = 12;
+  var vals = {}, all = [], ready = false;
+  var over = document.getElementById('shipOver');
+
+  function box(parent, label, extra) {
+    var el = document.createElement('div');
+    el.innerHTML = '<div class="stepper">' +
+      '<button type="button" data-dec aria-label="' + label + ': one less">−</button>' +
+      '<output data-out aria-live="polite"></output>' +
+      '<button type="button" data-inc class="primary" aria-label="' + label + ': one more">+</button></div>' + (extra || '');
+    document.getElementById(parent).appendChild(el);
+    return el;
+  }
+  function paint(el, level) { /* 0 normal, 1 warning, 2 lost */
+    el.className = 'callout' + (level === 2 ? ' callout--danger' : level === 1 ? ' callout--warn' : '');
+    el.style.margin = '0';
+  }
+  function check() {
+    if (!ready) return;
+    var out = DIALS.filter(function (d) { return vals[d.k] === 0; }).map(function (d) { return d.label + ' is at 0.'; });
+    if (vals.damage >= ROOMS) out.push('Six rooms are damaged.');
+    over.textContent = out.length ? out.join(' ') + ' The game ends now. Everyone shows their loyalty cards.' : '';
+    over.classList.toggle('show', out.length > 0);
+  }
+
+  DIALS.forEach(function (d) {
+    var el = box('shipDials', d.label);
+    all.push([START, TableAids.stepper(el, {
+      min: 0, max: TOP, value: START, key: 'unf-' + d.k,
+      render: function (n) { return n + '<small>' + d.label + (n === 0 ? ' · out' : n <= LOW ? ' · low' : '') + '</small>'; },
+      change: function (n) { vals[d.k] = n; paint(el, n === 0 ? 2 : n <= LOW ? 1 : 0); check(); }
+    })]);
+  });
+
+  var dist = box('shipMore', 'Distance',
+    '<div class="btn-row"><button class="btn" type="button" data-inc="2">+2</button><button class="btn" type="button" data-inc="3">+3</button><button class="btn" type="button" data-inc="4">+4</button></div><p class="tool__hint" data-note></p>');
+  var seen = null;
+  all.push([0, TableAids.stepper(dist, {
+    min: 0, max: 15, value: 0, key: 'unf-distance',
+    render: function (n) { return n + '<small>Distance</small>'; },
+    change: function (n) {
+      paint(dist, 0);
+      dist.querySelector('[data-note]').innerHTML = n >= GOAL ? '<strong>Last leg.</strong> The next Arrive wins for the humans.'
+        : n >= HALF ? 'Second loyalty card: should be dealt. ' + (GOAL - n) + ' more to go.'
+        : 'Goal: ' + GOAL + '. Second loyalty card at ' + HALF + '. Tap the number on each waypoint card.';
+      if (seen !== null && seen < HALF && n >= HALF) TableAids.toast('Halfway: deal 1 loyalty card to each player');
+      seen = n;
+    }
+  })]);
+
+  var dmg = box('shipMore', 'Damaged rooms', '<p class="tool__hint">Count damage cards on the ship now. Take 1 off after a repair. Six at once ends the game.</p>');
+  all.push([0, TableAids.stepper(dmg, {
+    min: 0, max: ROOMS, value: 0, key: 'unf-damage',
+    render: function (n) { return n + '<small>Damaged rooms' + '</small>'; },
+    change: function (n) { vals.damage = n; paint(dmg, n === ROOMS ? 2 : n >= 4 ? 1 : 0); check(); }
+  })]);
+  ready = true; check();
+
+  /* two taps, so nobody clears a long game by accident */
+  var btn = document.getElementById('shipReset'), timer = null;
+  function calm() { clearTimeout(timer); timer = null; btn.textContent = 'New game'; }
+  btn.addEventListener('click', function () {
+    if (!timer) { btn.textContent = 'Tap again to clear everything'; timer = setTimeout(calm, 4000); return; }
+    calm();
+    all.forEach(function (x) { x[1].set(x[0]); });
+    TableAids.toast('New game: all dials at 8');
+  });
+})();
+
+/* Unfathomable: skill check calculator */
+(function () {
+  var target = document.getElementById('ckTarget'), partial = document.getElementById('ckPartial'), out = document.getElementById('ckOut');
+  var good = 0, bad = 0, KEY = 'unf-check';
+  function num(el) { var v = parseInt(el.value, 10); return isNaN(v) || v < 0 ? null : v; }
+  function minus(n) { return n < 0 ? '−' + Math.abs(n) : String(n); }
+  function draw() {
+    var t = num(target), p = num(partial), total = good - bad;
+    var sum = good + ' − ' + bad + ' = ' + minus(total);
+    out.className = 'calc__out';
+    TableAids.store.set(KEY, { t: t, p: p });
+    if (t === null) { out.innerHTML = 'Total: ' + minus(total) + '<small>' + sum + '. Type the target number to see the result.</small>'; return; }
+    if (p !== null && p >= t) { out.innerHTML = 'Check the numbers<small>The partial number must be lower than the target number.</small>'; return; }
+    if (total >= t) {
+      out.innerHTML = 'PASS' + (total === t ? ' · exactly' : ' · by ' + (total - t)) + '<small>' + sum + '. Target ' + t + '. Do the "Pass" text.</small>';
+    } else if (p !== null && total >= p) {
+      out.classList.add('hot');
+      out.innerHTML = 'PARTIAL · ' + (t - total) + ' short of a pass<small>' + sum + '. Do the "' + p + '+" text. This is not a pass and not a fail.</small>';
+    } else {
+      out.classList.add('bad');
+      out.innerHTML = 'FAIL · ' + (t - total) + ' short of a pass<small>' + sum + '. Target ' + t + '.' + (p !== null ? ' Also ' + (p - total) + ' short of partial.' : '') + ' Do the "Fail" text. A room check has no fail effect.</small>';
+    }
+  }
+  var saved = TableAids.store.get(KEY, null);
+  if (saved) { if (saved.t != null) target.value = saved.t; if (saved.p != null) partial.value = saved.p; }
+  var plus = TableAids.stepper('ckPlus', {
+    min: 0, max: 199, value: 0, key: 'unf-ck-good',
+    render: function (n) { return n + '<small>Helpful colours</small>'; }, change: function (n) { good = n; draw(); }
+  });
+  var less = TableAids.stepper('ckMinus', {
+    min: 0, max: 199, value: 0, key: 'unf-ck-bad',
+    render: function (n) { return n + '<small>All other colours</small>'; }, change: function (n) { bad = n; draw(); }
+  });
+  target.addEventListener('input', draw); partial.addEventListener('input', draw);
+  document.getElementById('ckRoom').addEventListener('click', function () { target.value = 8; partial.value = ''; draw(); });
+  document.getElementById('ckReset').addEventListener('click', function () { target.value = ''; partial.value = ''; plus.set(0); less.set(0); });
+})();
+</script>
+</body>
+</html>

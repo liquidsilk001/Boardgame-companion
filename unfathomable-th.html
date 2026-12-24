@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unfathomable — จัดเกม วิธีเล่น และถามบ่อย · Table Aids</title>
+<meta name="description" content="ตัวช่วยเล่น Unfathomable ภาษาไทย ไม่เป็นทางการ: จัดเกมตามรูป สอนเล่นทีละขั้น ค้นหาคำถามกติกา ตัวนับสถานะเรือ และตัวช่วยคิดผลเช็กสกิล">
+<meta name="theme-color" content="#0e1215">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Table Aids">
+<link rel="stylesheet" href="assets/app.css">
+<style>:root{--hue:220;--accent-d:#5ec8e6;--accent-l:#1f6f8b}</style>
+<script>try{var t=(localStorage.getItem('tableaids-theme')||'').replace(/"/g,'');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}</script>
+</head>
+<body data-game="unfathomable">
+<a class="skip" href="#main">ข้ามไปที่เนื้อหา</a>
+
+<!-- ============ top bar (identical on every game page except the title) ============ -->
+<header class="topbar">
+  <div class="topbar__in">
+    <a class="iconbtn" href="index.html" aria-label="เกมทั้งหมด"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg><span class="lbl">เกมทั้งหมด</span></a>
+    <p class="topbar__title">Unfathomable</p>
+    <span class="topbar__spacer"></span>
+    <a class="iconbtn" data-lang-link href="unfathomable.html" lang="en" hreflang="en">English</a>
+    <button class="iconbtn" id="wakeBtn" type="button" aria-pressed="false" aria-label="เปิดหน้าจอค้างไว้" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/><path d="M6 2v2M10 2v2M14 2v2"/></svg><span class="lbl">จอไม่ดับ</span></button>
+    <button class="iconbtn" id="themeBtn" type="button" aria-label="เปลี่ยนธีม"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span class="lbl">สว่าง</span></button>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap" style="padding-bottom:0">
+  <section class="hero">
+    <img class="hero__art" src="assets/art/unfathomable.svg" alt="เรือกลไฟเก่ายามค่ำคืนใต้แสงจันทร์จาง ๆ มีหนวดยักษ์โผล่ขึ้นจากทะเลมืด" width="800" height="300">
+    <div class="hero__body">
+      <p class="eyebrow">ตัวช่วยข้างโต๊ะ · ไม่เป็นทางการ</p>
+      <h1>Unfathomable</h1>
+      <p class="lede">ปี 1913 เรือของคุณกำลังไปบอสตัน แล้วสัตว์ประหลาดทะเลก็บุกเรือ ช่วยกันพาเรือไปให้ถึงฝั่ง แต่ในกลุ่มคุณมีคนทรยศซ่อนตัวอยู่</p>
+      <ul class="meta">
+        <li><b>3–6</b> คน</li>
+        <li><b>120–240</b> นาที</li>
+        <li>สอน <b>~15 นาที</b></li>
+        <li>Fantasy Flight Games</li>
+        <li>เฉพาะเกมหลัก</li>
+      </ul>
+    </div>
+  </section>
+</div>
+
+<!-- ============ tabs (identical on every game page) ============ -->
+<nav class="tabs" aria-label="หมวด">
+  <div class="tabs__in">
+    <div class="tabs__track" role="tablist">
+      <button class="tab" role="tab" id="tab-setup" aria-controls="panel-setup" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg><span>จัดเกม</span></button>
+      <button class="tab" role="tab" id="tab-play" aria-controls="panel-play" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span class="tab__long">วิธีเล่น</span><span class="tab__short">วิธีเล่น</span></button>
+      <button class="tab" role="tab" id="tab-faq" aria-controls="panel-faq" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M9.2 9.2a3 3 0 0 1 5.6 1.3c0 2-2.8 2.5-2.8 4"/><circle cx="12" cy="17.6" r=".6" fill="currentColor"/></svg><span>ถามบ่อย</span></button>
+      <button class="tab" role="tab" id="tab-ref" aria-controls="panel-ref" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><span class="tab__long">สรุปย่อ</span><span class="tab__short">สรุปย่อ</span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<!-- ================================================================ SETUP -->
+<section class="panel" id="panel-setup" role="tabpanel" aria-labelledby="tab-setup">
+
+  <h2>จัดเกม <span class="h-note">· ทำตามรูปได้เลย</span></h2>
+  <p>รูปชุดนี้เป็น<strong>เกมแรก</strong> เล่น 3 คน ถ้าเล่นมากกว่านี้ จะต่างกันแค่จำนวนพื้นที่ผู้เล่นกับกอง Loyalty (การ์ดบอกฝ่าย)</p>
+
+  <h3>โต๊ะที่จัดเสร็จแล้ว</h3>
+  <p>จัดเสร็จแล้ว โต๊ะจะหน้าตาแบบนี้</p>
+  <figure class="bigpic">
+    <a href="assets/art/unfathomable-setup-table.svg"><img src="assets/art/unfathomable-setup-table.svg" width="800" height="1090" alt="ภาพโต๊ะทั้งหมดจากด้านบน มีกระดาน กองการ์ดด้านล่างกระดาน กองกลาง และพื้นที่ของผู้เล่น 3 คน ตัวเลขในรูปตรงกับรายการด้านล่าง"></a>
+    <figcaption>แตะที่รูปเพื่อขยาย รูปนี้เราวาดเอง ไม่ใช่ภาพจริงจากเกม ตำแหน่งคนบนเรือเป็นแค่ตัวอย่าง</figcaption>
+  </figure>
+  <p><a class="btn" href="https://cdn.svc.asmodee.net/production-fantasyflightgames/uploads/2026/09/unf01_learn_to_play_eng_v5-compressed.pdf#page=4" target="_blank" rel="noopener">ดูรูปถ่ายของจริง: คู่มือทางการ หน้า 4–7 (PDF ภาษาอังกฤษ)</a></p>
+  <div class="grid2">
+    <ol>
+      <li>กระดาน</li>
+      <li>โทเคน Travel (การเดินทาง รูปเรือ) และโทเคน Ritual (พิธีกรรม) วางที่ Start (จุดเริ่ม)</li>
+      <li>หน้าปัด 4 อัน ตั้งที่ 8 ทุกอัน</li>
+      <li>กอง Chaos (ความวุ่นวาย) 10 ใบ</li>
+      <li>Mother Hydra และ Father Dagon อยู่ใน the Deep (ห้วงลึก)</li>
+      <li>Deep One (สัตว์ประหลาดทะเลตัวเล็ก) 6 ตัว อยู่ที่หัวเรือ</li>
+      <li>ผู้โดยสาร 2 คน คว่ำหน้า</li>
+      <li>กองสกิลปกติ 5 กอง</li>
+      <li>กอง Item (ไอเทม)</li>
+    </ol>
+    <ol start="10">
+      <li>กอง Damage (ความเสียหาย)</li>
+      <li>กอง Treachery (การทรยศ)</li>
+      <li>กองกลาง: Deep One 14 ตัว ผู้โดยสารที่เหลือ ห่วงคนทรยศ 4 อัน และลูกเต๋า 8 หน้า</li>
+      <li>กอง Mythos (เหตุร้าย)</li>
+      <li>กอง Loyalty วางแยกไว้ก่อน</li>
+      <li>พื้นที่ผู้เล่น: แผ่นตัวละคร การ์ด Feat (ท่าเด็ด) และไอเทมเริ่มต้น</li>
+      <li>การ์ด Captain (กัปตัน) และกอง Waypoint (จุดแวะ)</li>
+      <li>การ์ด Keeper of the Tome (ผู้ดูแลตำรา) และกอง Spell (คาถา)</li>
+      <li>พวงมาลัยเรือ: อยู่กับผู้เล่นคนแรก</li>
+    </ol>
+  </div>
+  <p class="muted">กรอบเส้นประสีชมพูคือที่วางการ์ด Loyalty ของคุณ เกมแรกจะแจกทีหลัง ดูรูปที่ 9</p>
+
+  <h3>ทำทีละขั้น</h3>
+  <p>สีสด = วางตอนนี้ สีเทา = วางไปแล้ว</p>
+  <ol class="picsteps">
+    <li><img src="assets/art/unfathomable-setup-1.svg" width="560" height="297" loading="lazy" alt="โทเคน 2 อันอยู่ช่องแรกของแทร็กทั้งสอง หน้าปัด 4 อันชี้ที่ 8"><div><strong>วางโทเคนที่ Start หมุนหน้าปัดไปที่ 8</strong><ul><li>วางกระดานไว้กลางโต๊ะ</li><li>วางโทเคน Travel และโทเคน Ritual ที่ <strong>Start</strong></li><li>หมุนหน้าปัดทั้ง 4 อันไปที่ <strong>8</strong> แถวบนคือ Fuel (เชื้อเพลิง) กับ Food (อาหาร) แถวล่างคือ Sanity (สติ) กับ Souls (ชีวิตคนบนเรือ)</li></ul></div></li>
+    <li><img src="assets/art/unfathomable-setup-2.svg" width="560" height="420" loading="lazy" alt="การ์ด 6 กองอยู่ใต้ขอบล่างของกระดาน แต่ละกองอยู่ตรงป้ายของตัวเอง"><div><strong>วางกองสกิล 6 กอง</strong><ul><li>แยกการ์ดตามสี แล้วสับทีละกอง</li><li>วางแต่ละกองข้างป้ายของมัน</li><li>กองสีเข้มทางขวาคือ <strong>Treachery</strong></li></ul></div></li>
+    <li><img src="assets/art/unfathomable-setup-3.svg" width="560" height="420" loading="lazy" alt="เอาการ์ดกองละ 2 ใบจาก 5 กอง มารวมเป็นกองเดียว 10 ใบ กอง Treachery ถูกกากบาทไว้"><div><strong>ทำกอง Chaos</strong><ul><li>หยิบ <strong>2 ใบ</strong> จากแต่ละสีใน 5 สี ห้ามแอบดู</li><li><strong>ไม่ใส่การ์ด Treachery</strong></li><li>สับทั้ง 10 ใบ แล้ววางที่ช่องมุมซ้ายบนของกระดาน</li></ul></div></li>
+    <li><img src="assets/art/unfathomable-setup-4.svg" width="560" height="419" loading="lazy" alt="สัตว์ประหลาดใหญ่ 2 ตัวอยู่ใน the Deep มี Deep One 6 ตัวที่หัวเรือ และผู้โดยสาร 2 คนที่ช่องดาดฟ้า 3 และ 4"><div><strong>วางสัตว์ประหลาดกับผู้โดยสาร</strong><ul><li>วาง Mother Hydra กับ Father Dagon ใน the Deep</li><li>วาง Deep One 2 ตัวที่ช่องน้ำ <strong>1–4</strong> และ 2 ตัวที่ช่องน้ำ <strong>5–8</strong></li><li>วาง Deep One 1 ตัวที่ดาดฟ้า <strong>1</strong> และ 1 ตัวที่ดาดฟ้า <strong>2</strong></li><li>วางผู้โดยสารคว่ำหน้า 1 คนที่ดาดฟ้า <strong>3</strong> และ 1 คนที่ดาดฟ้า <strong>4</strong></li></ul></div></li>
+    <li><img src="assets/art/unfathomable-setup-5.svg" width="560" height="420" loading="lazy" alt="กอง Damage อยู่ข้างป้ายของมัน มีกอง Mythos และกองกลางสำหรับชิ้นส่วนที่เหลือ"><div><strong>วางกองที่เหลือกับกองกลาง</strong><ul><li>สับกอง Damage แล้ววางข้างป้ายของมัน</li><li>สับกอง Mythos แล้ววางไว้ใกล้กระดาน</li><li>วาง Deep One ที่เหลือ ผู้โดยสาร (คว่ำหน้า) ห่วงคนทรยศ และลูกเต๋าไว้ใกล้กระดาน</li></ul></div></li>
+    <li><img src="assets/art/unfathomable-setup-6.svg" width="560" height="420" loading="lazy" alt="แผ่นตัวละครกับการ์ด 2 ใบและแผ่นสรุปกติกา มีลูกศรพาตัวตั้งของตัวละครไปวางบนกระดาน"><div><strong>เลือกตัวละคร</strong><ul><li>เลือกผู้เล่นคนแรก แล้วให้คนนั้นถือพวงมาลัยเรือ</li><li>เลือกตัวละครกันวนตามเข็มนาฬิกา</li><li>หยิบแผ่นตัวละคร การ์ด Feat แผ่นสรุปกติกา และไอเทมเริ่มต้นของตัวเอง</li><li>วางตัวตั้งของคุณที่ช่องเริ่มต้น ดูได้ที่<strong>ด้านหลังแผ่นตัวละคร</strong></li><li>จากนั้นค่อยสับไอเทมที่เหลือ แล้ววางกองข้างป้ายของมัน</li></ul></div></li>
+    <li><img src="assets/art/unfathomable-setup-7.svg" width="560" height="420" loading="lazy" alt="รายชื่อที่มีชื่อหนึ่งถูกเลือก ชี้ไปหาผู้เล่นที่ได้การ์ดตำแหน่งกับกองการ์ด แสดง 2 แบบ"><div><strong>แจกตำแหน่ง 2 ตำแหน่ง</strong><ul><li>ดูรายชื่อหลังการ์ดตำแหน่งแต่ละใบ</li><li>หาชื่อบนสุดที่มีคนเล่นอยู่ในเกมนี้</li><li>รูปซ้าย: <strong>Captain</strong> ได้การ์ดตำแหน่งกับกอง Waypoint</li><li>รูปขวา: <strong>Keeper of the Tome</strong> ได้การ์ดตำแหน่งกับกอง Spell</li></ul></div></li>
+    <li><img src="assets/art/unfathomable-setup-8.svg" width="560" height="420" loading="lazy" alt="ผู้เล่นที่ถือพวงมาลัยมีการ์ด 0 ใบ อีก 2 คนมีคนละ 5 ใบ"><div><strong>จั่วการ์ดเริ่มต้น</strong><ul><li>ผู้เล่นคนแรก<strong>ไม่จั่ว</strong></li><li>คนอื่นจั่ว <strong>5 ใบ</strong> ตามที่แผ่นตัวละครบอก</li><li>เกมปกติ: เลือกจั่วแค่ <strong>3</strong> ใบจาก 5 ใบนั้น</li></ul></div></li>
+    <li><img src="assets/art/unfathomable-setup-9.svg" width="560" height="420" loading="lazy" alt="แจกการ์ดคว่ำหน้าให้ผู้เล่นคนละ 1 ใบ มีนาฬิกาบอกเวลา 30 วินาที"><div><strong>แจกการ์ด Loyalty</strong><ul><li>เกมแรก: <strong>ยังไม่แจก</strong> ให้ทุกคนเล่นจบคนละ 1 เทิร์นก่อน แล้วค่อยทำขั้นนี้</li><li>เกมปกติ: แจกเลย</li><li>จัดกองตามตารางด้านล่าง แล้วแจกคนละ <strong>1 ใบ</strong></li><li>ดูการ์ดของตัวเอง <strong>30 วินาที</strong> อย่าให้ใครรู้</li><li>การ์ดที่เหลือเก็บคว่ำหน้าไว้ใช้ทีหลัง</li></ul></div></li>
+  </ol>
+
+  <h3>เลือกแบบที่จะเล่น</h3>
+  <div class="grid2">
+    <div class="card">
+      <h3>เกมแรก</h3>
+      <ul>
+        <li>ตอนเริ่มยังไม่มีใครได้การ์ด Loyalty</li>
+        <li>ทุกคนเล่น<strong>จบคนละ 1 เทิร์น</strong>ก่อน</li>
+        <li><strong>จากนั้น</strong>ค่อยแจกการ์ด Loyalty คนละ 1 ใบ</li>
+        <li>เก็บการ์ด Cultist (สาวกลัทธิ) ไว้ในกล่อง</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>เกมปกติ</h3>
+      <ul>
+        <li>แจกการ์ด Loyalty คนละ 1 ใบ <strong>ก่อน</strong>เริ่มเทิร์น 1</li>
+        <li>เล่น 4 หรือ 6 คน: ใส่การ์ด Cultist ด้วย</li>
+        <li>การ์ดเริ่มต้นน้อยกว่า (3 ใบ ไม่ใช่ 5)</li>
+      </ul>
+    </div>
+  </div>
+  <p class="muted" style="margin-top:14px"><strong>การ์ด Loyalty</strong> เป็นความลับ บอกว่าคุณอยู่ฝ่ายไหน ฝ่ายมนุษย์หรือฝ่ายสัตว์ประหลาด</p>
+
+  <h3>กอง Loyalty <span class="h-note">· หาแถวของคุณ แล้วนับ 2 รอบ</span></h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>ผู้เล่น</th><th>เกมแรก</th><th>เกมปกติ</th></tr></thead>
+      <tbody>
+        <tr><td><b>3</b><br><span class="muted">6 ใบ</span></td><td>1 Hybrid (ลูกครึ่ง) + 5 Human (มนุษย์)</td><td>1 Hybrid + 5 Human</td></tr>
+        <tr><td><b>4</b><br><span class="muted">8 ใบ</span></td><td>1 Hybrid + 7 Human</td><td>1 Hybrid + 1 Cultist + 6 Human</td></tr>
+        <tr><td><b>5</b><br><span class="muted">10 ใบ</span></td><td>2 Hybrid + 8 Human</td><td>2 Hybrid + 8 Human</td></tr>
+        <tr><td><b>6</b><br><span class="muted">12 ใบ</span></td><td>2 Hybrid + 10 Human</td><td>2 Hybrid + 1 Cultist + 9 Human</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout callout--warn">
+    <span class="callout__label">เช็กเร็ว ๆ</span>
+    <p>กองนี้มี <strong>2 ใบต่อผู้เล่น 1 คน</strong>เสมอ แจกตอนนี้คนละ 1 ใบ แล้วแจกอีกคนละ 1 ใบตอนครึ่งทาง ถ้านับแล้วไม่ตรง ให้นับใหม่</p>
+  </div>
+  <p>นอกจากนี้ไม่มีอะไรเปลี่ยนตามจำนวนผู้เล่น จะเล่น 3, 4, 5 หรือ 6 คน ขั้นตอนอื่นเหมือนกันหมด</p>
+
+  <h3>จัดให้เร็วขึ้น <span class="h-note">· แบ่ง 4 งาน ทำพร้อมกัน</span></h3>
+  <p>แบ่งกันคนละงาน แล้วค่อยทำขั้นสุดท้ายพร้อมกัน</p>
+  <div class="lanes">
+    <div class="lane">
+      <div class="lane__head"><span class="lane__n">งาน 1</span><span class="lane__title">กระดานกับสัตว์ประหลาด</span></div>
+      <p class="lane__who">งานนี้นานที่สุด</p>
+      <ul>
+        <li>วางกระดานกลางโต๊ะ</li>
+        <li>วางโทเคน Travel และโทเคน Ritual ที่ <strong>Start</strong></li>
+        <li>หมุนหน้าปัดทั้ง 4 อัน (Fuel, Food, Sanity, Souls) ไปที่ <strong>8</strong></li>
+        <li>คว่ำโทเคนผู้โดยสารแล้วคละกัน</li>
+        <li>วาง <strong>Father Dagon</strong> กับ <strong>Mother Hydra</strong> ใน the Deep (กรอบด้านบนของกระดาน)</li>
+        <li>วาง Deep One 6 ตัวกับผู้โดยสาร 2 คน ดูตารางด้านล่าง</li>
+      </ul>
+    </div>
+    <div class="lane">
+      <div class="lane__head"><span class="lane__n">งาน 2</span><span class="lane__title">กองสกิล</span></div>
+      <p class="lane__who">มี 6 สี</p>
+      <ul>
+        <li>แยกการ์ดสกิลเป็น 6 ชนิด</li>
+        <li>สับทีละชนิด แล้ววางแต่ละกองข้างป้ายของมัน</li>
+        <li><strong>กอง Chaos:</strong> หยิบกองละ 2 ใบ <strong>ยกเว้น Treachery</strong> ห้ามดู จะได้ 10 ใบ</li>
+        <li>สับ 10 ใบนั้น แล้ววางที่ช่อง Chaos</li>
+      </ul>
+    </div>
+    <div class="lane">
+      <div class="lane__head"><span class="lane__n">งาน 3</span><span class="lane__title">กองอื่น ๆ</span></div>
+      <p class="lane__who">สับแล้ววาง</p>
+      <ul>
+        <li>กอง <strong>Mythos</strong>: วางใกล้กระดาน</li>
+        <li>กอง <strong>Damage</strong>: วางข้างป้ายของมัน</li>
+        <li>กอง <strong>Waypoint</strong>: วางการ์ด Captain ทับไว้ข้างบน</li>
+        <li>กอง <strong>Spell</strong>: วางการ์ด Keeper of the Tome ทับไว้ข้างบน</li>
+        <li>กอง <strong>Item</strong>: รอก่อน ให้ผู้เล่นหยิบไอเทมเริ่มต้นไปก่อน</li>
+      </ul>
+    </div>
+    <div class="lane">
+      <div class="lane__head"><span class="lane__n">งาน 4</span><span class="lane__title">กอง Loyalty</span></div>
+      <p class="lane__who">ให้คนที่รอบคอบที่สุดทำ</p>
+      <ul>
+        <li>นับการ์ดให้ตรงตามตารางด้านบน</li>
+        <li>เช็กจำนวนรวม: 2 ใบต่อผู้เล่น 1 คน</li>
+        <li>คว่ำหน้าแล้วสับ</li>
+        <li>เก็บการ์ด Loyalty ที่ไม่ใช้กลับลงกล่อง</li>
+        <li>วางห่วงคนทรยศกับลูกเต๋า 8 หน้าไว้ใกล้กระดาน</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>ของที่วางบนเรือตอนเริ่ม</h3>
+  <p><strong>Deep One</strong> คือสัตว์ประหลาดทะเลตัวเล็ก <strong>ช่องดาดฟ้า</strong>อยู่ด้านนอก รอบขอบเรือ ส่วนห้องต่าง ๆ อยู่ด้านใน</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>ตรงไหน</th><th>วางอะไร</th></tr></thead>
+      <tbody>
+        <tr><td>ช่องน้ำหน้าเรือ <b>1–4</b></td><td>Deep One 2 ตัว</td></tr>
+        <tr><td>ช่องน้ำหน้าเรือ <b>5–8</b></td><td>Deep One 2 ตัว</td></tr>
+        <tr><td>ช่องดาดฟ้า <b>1</b></td><td>Deep One 1 ตัว</td></tr>
+        <tr><td>ช่องดาดฟ้า <b>2</b></td><td>Deep One 1 ตัว</td></tr>
+        <tr><td>ช่องดาดฟ้า <b>3</b></td><td>ผู้โดยสาร 1 คน คว่ำหน้า</td></tr>
+        <tr><td>ช่องดาดฟ้า <b>4</b></td><td>ผู้โดยสาร 1 คน คว่ำหน้า</td></tr>
+        <tr><td>The Deep</td><td>Father Dagon และ Mother Hydra</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>ขั้นสุดท้าย ทำพร้อมกัน</h3>
+  <ul class="checklist" data-checklist="unf-players">
+    <li><button type="button"><span class="box">✓</span><span class="txt"><strong>สุ่มผู้เล่นคนแรก</strong> ให้คนนั้นถือพวงมาลัยเรือ (โทเคนบอกว่าเทิร์นใคร)</span></button></li>
+    <li><button type="button"><span class="box">✓</span><span class="txt"><strong>เลือกตัวละคร</strong> วนตามเข็มนาฬิกา เริ่มจากผู้เล่นคนแรก พยายามให้มีสกิลปกติครบ 5 ชนิด</span></button></li>
+    <li><button type="button"><span class="box">✓</span><span class="txt"><strong>หยิบของของตัวเอง:</strong> แผ่นตัวละคร ตัวตั้ง การ์ด Feat และแผ่นสรุปกติกา</span></button></li>
+    <li><button type="button"><span class="box">✓</span><span class="txt"><strong>ดูด้านหลังแผ่นตัวละคร</strong> หยิบไอเทมเริ่มต้น แล้ววางตัวตั้งที่ช่องเริ่มต้น</span></button></li>
+    <li><button type="button"><span class="box">✓</span><span class="txt"><strong>สับไอเทมที่เหลือ</strong> แล้ววางกอง Item ข้างป้ายของมัน</span></button></li>
+    <li><button type="button"><span class="box">✓</span><span class="txt"><strong>แจกตำแหน่ง</strong> หลังการ์ดตำแหน่งแต่ละใบมีรายชื่อ ใครเล่นตัวละครที่อยู่บนสุดในรายชื่อ ได้การ์ดกับกองของตำแหน่งนั้นไป</span></button></li>
+    <li><button type="button"><span class="box">✓</span><span class="txt"><strong>จั่วการ์ดเริ่มต้น</strong> ผู้เล่นคนแรก<strong>ไม่จั่ว</strong> เกมแรก: คนอื่นจั่ว 5 ใบตามแผ่นตัวละคร เกมปกติ: คนอื่นเลือกแค่ 3 ใบจาก 5 ใบนั้น</span></button></li>
+    <li><button type="button"><span class="box">✓</span><span class="txt"><strong>การ์ด Loyalty</strong> เกมแรก: ยังไม่ต้องแจก เกมปกติ: แจกคนละ 1 ใบตอนนี้เลย</span></button></li>
+  </ul>
+
+  <h3>ตัวละครที่เล่นง่ายสำหรับเกมแรก</h3>
+  <p>คู่มือเกมแนะนำกลุ่มนี้</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>ผู้เล่น</th><th>ตัวละคร</th><th>Captain</th><th>Keeper</th></tr></thead>
+      <tbody>
+        <tr><td><b>3</b></td><td>Jeanne, Svetlana, William</td><td>Jeanne</td><td>William</td></tr>
+        <tr><td><b>4</b></td><td>Arjun, Jeanne, Samira, William</td><td>Arjun</td><td>William</td></tr>
+        <tr><td><b>5</b></td><td>Arjun, Jamie, Samira, Svetlana, William</td><td>Arjun</td><td>William</td></tr>
+        <tr><td><b>6</b></td><td>Arjun, Jeanne, Jamie, Samira, Svetlana, William</td><td>Arjun</td><td>William</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>วิธีแจกการ์ด Loyalty <span class="h-note">· ขั้นที่คนทำผิดบ่อย</span></h3>
+  <ol class="steps">
+    <li>แจกการ์ดคว่ำหน้าคนละ <strong>1 ใบ</strong></li>
+    <li>ทุกคนดูการ์ดของตัวเอง <strong>30 วินาที</strong> นับออกเสียงด้วย มองแค่การ์ดตัวเอง</li>
+    <li>วางการ์ดคว่ำหน้าไว้ตรงหน้า พยายามอย่าหยิบมาดูอีก เดี๋ยวคนอื่นจับพิรุธได้</li>
+    <li>เก็บกองที่เหลือแบบคว่ำหน้า ต้อง<strong>เหลือ 1 ใบต่อผู้เล่น 1 คนพอดี</strong></li>
+    <li>ห้ามดูการ์ดที่เหลือ และอย่าให้ปนกับการ์ดในกล่อง ต้องใช้อีกทีตอนครึ่งทาง</li>
+  </ol>
+  <div class="callout callout--danger">
+    <span class="callout__label">3 อย่างที่พลาดบ่อย</span>
+    <ul style="margin-bottom:0">
+      <li>แจก 2 ใบตั้งแต่เริ่ม ที่ถูกคือตอนนี้ 1 ใบ ทีหลังอีก 1 ใบ</li>
+      <li>ลืมแจกใบที่ 2 ตอนระยะทางรวมถึง 6</li>
+      <li>ใส่การ์ด Cultist ตอนเล่น 3 หรือ 5 คน ใบนี้ใช้แค่ตอนเล่น 4 หรือ 6 คน</li>
+    </ul>
+  </div>
+
+  <h3>ปรับให้ง่ายหรือยากขึ้น <span class="h-note">· จะทำหรือไม่ก็ได้</span></h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>อยากได้แบบไหน</th><th>เปลี่ยนตอนเริ่ม</th></tr></thead>
+      <tbody>
+        <tr><td>ให้ฝ่ายมนุษย์ง่ายขึ้น</td><td>หน้าปัดทั้ง 4 อันเริ่มสูงขึ้น 2 (คือ 10)</td></tr>
+        <tr><td>ให้ฝ่ายคนทรยศง่ายขึ้น</td><td>หน้าปัดทั้ง 4 อันเริ่มต่ำลง 2 (คือ 6)</td></tr>
+        <tr><td>เล่น 4 หรือ 6 คน แต่ไม่ใช้ Cultist</td><td>เปลี่ยน Cultist เป็น Human อีก 1 ใบ แล้วเริ่มที่ Fuel 7, Food 6, Sanity 6, Souls 7</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</section>
+
+<!-- ================================================================ TEACH -->
+<section class="panel" id="panel-play" role="tabpanel" aria-labelledby="tab-play" hidden>
+
+  <h2>วิธีเล่น</h2>
+  <p class="teachmeta"><span>⏱ สอนประมาณ 15 นาทีก่อนเริ่มเทิร์น 1</span><span>✋ อ่านไป ชี้กระดานไปด้วย</span></p>
+
+  <ul class="overview" aria-label="เกมนี้ใน 60 วินาที">
+    <li><span class="overview__k">เป้าหมาย</span><strong>ฝ่ายมนุษย์:</strong> พาเรือไปให้ถึงฝั่ง <strong>คนทรยศ:</strong> ขัดขวางให้ได้ ใครอยู่ฝ่ายไหนเป็นความลับ</li>
+    <li><span class="overview__k">เทิร์นของคุณ</span>จั่วการ์ด ทำ <strong>2 แอ็กชัน</strong> แล้วเปิด<strong>การ์ด Mythos (เหตุร้าย)</strong> ซึ่งจะมีปัญหามาให้แก้</li>
+    <li><span class="overview__k">จบเกมเมื่อ</span>เรือ<strong>ถึงฝั่ง</strong> หรือ<strong>เสียเรือ</strong> (เชื้อเพลิง อาหาร สติ หรือชีวิตคนบนเรือหมด เรือพังมากเกินไป หรือ Deep One (สัตว์ประหลาดทะเลตัวเล็ก) มากเกินไป)</li>
+  </ul>
+
+  <p>ข้อความในกรอบคำพูดมีไว้อ่านออกเสียง ข้อความตัวเล็กสีจางเป็นโน้ตสำหรับคนสอน</p>
+
+  <div class="callout">
+    <span class="callout__label">ช่วง 1 · ก่อนเริ่มเทิร์น 1</span>
+    <p>สอนแค่ 6 เรื่องนี้ แล้วเริ่มเล่นได้เลย</p>
+  </div>
+
+  <h3 class="beat"><span class="beat__n">1</span>เรื่องย่อ <span class="h-note">30 วินาที</span></h3>
+  <p class="say">"ปี 1913 เราอยู่บนเรือที่กำลังไปบอสตัน อยู่ดี ๆ ก็มีสัตว์ประหลาดทะเลบุกเรือ พวกเราส่วนใหญ่อยากไปให้ถึงฝั่ง แต่บางคนในวงนี้อาจแอบอยากให้เรือจม"</p>
+  <p class="why">เกมแรก: บอกทุกคนว่ารอบแรกเป็นมนุษย์กันหมด การ์ดลับจะแจกหลังจากนั้น</p>
+
+  <h3 class="beat"><span class="beat__n">2</span>ฝ่ายมนุษย์ชนะยังไง</h3>
+  <p class="say">"อันนี้คือแทร็ก Travel (การเดินทาง) พอโทเคนเดินมาถึง Arrive (ถึงที่หมาย) เราจะได้การ์ด Waypoint (จุดแวะ) 1 ใบ แต่ละใบมีระยะทาง 2, 3 หรือ 4 เราต้องสะสมให้ครบ 12 แล้วต้องเดินมาถึง Arrive อีก 1 รอบ ถึงจะชนะ"</p>
+  <p class="why">คนชอบลืมตรง "อีก 1 รอบ" พูดย้ำ 2 ครั้งเลย</p>
+
+  <h3 class="beat"><span class="beat__n">3</span>เสียเรือยังไง</h3>
+  <p class="say">"มีหน้าปัด 4 อัน Fuel (เชื้อเพลิง) Food (อาหาร) Sanity (สติ) แล้วก็ Souls (ชีวิตคนบนเรือ) ถ้าอันไหนเหลือ 0 เกมจบทันที ฝ่ายมนุษย์แพ้"</p>
+  <p class="say">"ถ้ามีห้องพังพร้อมกัน 6 ห้อง เราก็แพ้ ส่วนสัตว์ประหลาดตัวเล็กพวกนี้ชื่อ Deep One ถ้าต้องวาง Deep One เพิ่มแต่ไม่มีตัวเหลือให้วาง เราก็แพ้เหมือนกัน"</p>
+
+  <h3 class="beat"><span class="beat__n">4</span>เทิร์นของคุณ</h3>
+  <p class="say">"อย่างแรก จั่วการ์ดสกิลตามที่แผ่นตัวละครบอก อย่างที่ 2 ทำ 2 แอ็กชัน อย่างที่ 3 เปิดการ์ด Mythos สุดท้าย ใครมีการ์ดเกิน 10 ใบ ทิ้งให้เหลือ 10"</p>
+  <p class="why"><strong>การ์ดสกิล</strong>มีสี ตัวเลข และความสามารถ จะใช้ความสามารถก็ได้ หรือเอาไปใส่ในการเช็กสกิลก็ได้</p>
+  <p class="why"><strong>การ์ด Mythos</strong> คือเหตุร้าย ต้องเปิด 1 ใบทุกครั้งที่มนุษย์จบเทิร์น</p>
+
+  <h3 class="beat"><span class="beat__n">5</span>แอ็กชันที่จะได้ใช้ก่อน</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>แอ็กชัน</th><th>ทำอะไร</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Move (เดิน)</strong></td><td>ไปช่องไหนบนเรือก็ได้ ยกเว้น Brig (คุก) กับ Sick Bay (ห้องพยาบาล)</td></tr>
+        <tr><td><strong>Attack (โจมตี)</strong></td><td>ตี Deep One ที่อยู่ช่องเดียวกัน ทอยเต๋าได้ 4 ขึ้นไป เอามันออกได้</td></tr>
+        <tr><td><strong>Rescue (ช่วยคน)</strong></td><td>พาผู้โดยสาร 1 คนในช่องของคุณไปที่ปลอดภัย</td></tr>
+        <tr><td><strong>ใช้ห้อง</strong></td><td>ทำแอ็กชันของห้องที่คุณอยู่</td></tr>
+        <tr><td><strong>ใช้การ์ด</strong></td><td>ใช้ข้อความที่ขึ้นต้นด้วย "Action:" (แอ็กชัน)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="say">"ทำแอ็กชันเดิมซ้ำ 2 ครั้งก็ได้ แล้วใช้แค่ 1 แอ็กชันก็เดินไปตรงไหนบนเรือก็ได้เลย"</p>
+  <p class="why">ไม่ต้องอ่านให้ฟังทุกห้อง แท็บสรุปย่อมีตารางห้องอยู่แล้ว</p>
+
+  <h3 class="beat"><span class="beat__n">6</span>เช็กสกิล (skill check) <span class="h-note">หัวใจของเกม</span></h3>
+  <p class="say">"การ์ด Mythos หลายใบจะให้เราเช็กสกิล บนการ์ดมีเลขเป้าหมายกับสีของสกิล การ์ดสีที่ตรงคือช่วย การ์ดสีอื่นทั้งหมดคือถ่วง"</p>
+  <p class="say">"ทุกคนแอบใส่การ์ดคว่ำหน้า แล้วมีการ์ดสุ่มใส่มาด้วยอีก 2 ใบ จากนั้นสับแล้วเปิด เอาการ์ดที่ช่วยมาบวกกัน แล้วลบด้วยการ์ดที่ถ่วง ถ้าถึงเลขเป้าหมายก็ผ่าน"</p>
+  <p class="why">การ์ดสุ่ม 2 ใบนั้นมาจาก<strong>กอง Chaos (ความวุ่นวาย)</strong> เพราะมีกองนี้ เลยไม่มีใครแน่ใจได้ว่าใครใส่การ์ดถ่วง</p>
+
+  <h3>ตัวอย่าง 1 เทิร์นเต็ม ทีละขั้น</h3>
+  <p>ใช้การ์ด Mythos จากตัวอย่างในคู่มือเกม มีผู้เล่น 3 คน คือ Jeanne, Svetlana และ William ตอนนี้เป็นเทิร์นแรกของ Jeanne</p>
+  <ol class="steps">
+    <li><strong>จั่วการ์ดสกิล</strong> แผ่นของ Jeanne บอกว่า Influence (อิทธิพล) 1 ใบ Observation (การสังเกต) 2 ใบ และ Strength (พละกำลัง) 2 ใบ เธอเลยจั่ว 5 ใบ</li>
+    <li><strong>แอ็กชัน 1: Move</strong> มีผู้โดยสารอยู่ที่ช่องดาดฟ้า 3 เธอเดินไปที่นั่น</li>
+    <li><strong>แอ็กชัน 2: Rescue</strong> เธอเอาผู้โดยสารออกจากกระดาน คืนโทเคนลงกองกลางโดยยังคว่ำหน้าอยู่</li>
+    <li><strong>การ์ด Mythos</strong> เธอเปิดได้ <em>Food Stores Raid</em> (ปล้นคลังอาหาร) เลขเป้าหมายคือ <strong>11</strong> สกิลที่ช่วยคือ <strong>Influence</strong> กับ <strong>Strength</strong></li>
+    <li><strong>เริ่มกอง</strong> Jeanne วางการ์ด Chaos 2 ใบคว่ำหน้าไว้ตรงกลาง</li>
+    <li><strong>ทุกคนใส่การ์ด</strong> เริ่มจากคนทางซ้ายของ Jeanne คือ Svetlana ใส่ 1 ใบ William ไม่ใส่ แล้ว Jeanne ใส่เป็นคนสุดท้าย 3 ใบ</li>
+    <li><strong>สับแล้วเปิด</strong> การ์ดที่ช่วย: 4 + 4 + 3 + 3 = <strong>14</strong> การ์ดสีอื่น: 3 + 1 = <strong>4</strong></li>
+    <li><strong>นับแต้ม</strong> 14 − 4 = <strong>10</strong> น้อยกว่า 11 เลยไม่ผ่าน แต่การ์ดมีช่อง <strong>8+</strong> ด้วย เลยได้ผลกลาง (partial) คือเสีย Food 1 หน้าปัด Food ลดจาก 8 เหลือ 7</li>
+    <li><strong>ไอคอนสัตว์ประหลาด</strong> การ์ดเป็นรูป Father Dagon ตอนนี้มันอยู่ใน the Deep (ห้วงลึก) เลยเพิ่ม Deep One 2 ตัวลงใน the Deep ในนั้นยังมีไม่ถึง 4 ตัว จึงยังไม่ออกมา</li>
+    <li><strong>ไอคอนแทร็ก</strong> การ์ดเป็นรูปเรือ เลื่อนโทเคน Travel ไป 1 ช่อง สัตว์ประหลาดทุกตัวในน้ำถอยไปทางท้ายเรือ 1 ช่อง</li>
+    <li><strong>เช็กการ์ดในมือ</strong> ไม่มีใครเกิน 10 ใบ Jeanne ส่งพวงมาลัยให้ Svetlana จบเทิร์น</li>
+  </ol>
+
+  <div class="callout callout--warn">
+    <span class="callout__label">เฉพาะเกมแรก</span>
+    <p>พอทุกคนเล่นครบ<strong>คนละ 1 เทิร์น</strong> ให้หยุดก่อน แจกการ์ด Loyalty (การ์ดบอกฝ่าย) คนละ 1 ใบ ดู 30 วินาที แล้วเล่นต่อ</p>
+  </div>
+
+  <h3 class="beat"><span class="beat__n">★</span>ตอนได้การ์ด Loyalty</h3>
+  <p class="say">"ดูการ์ดของตัวเอง 30 วินาที อย่าออกอาการ ถ้าเขียนว่า Human (มนุษย์) ให้ช่วยเรือ ถ้าเขียนว่า Hybrid (ลูกครึ่ง) คุณคือคนทรยศ คุณชนะถ้าเสียเรือ จะซ่อนตัวไปนานแค่ไหนก็ได้"</p>
+  <p class="say">"มี Hybrid แค่ 1 ใบก็พอแล้ว ถ้ามีทั้ง Hybrid กับ Human ก็ยังเป็นคนทรยศ"</p>
+  <p class="why">อย่าถามว่า "ทุกคนเข้าใจการ์ดตัวเองไหม" แล้วมองไปรอบวง ให้ไปดูตาราง Loyalty ในแท็บสรุปย่อแทน</p>
+
+  <h3>คุยกันบนโต๊ะ <span class="h-note">พูดอะไรได้บ้าง</span></h3>
+  <p>นี่คือแนวทางจากคู่มือเกม ตกลงกันให้เรียบร้อยก่อนเริ่ม</p>
+  <div class="grid2">
+    <div class="card">
+      <h3>ทำได้</h3>
+      <ul>
+        <li>โกหกเรื่องที่เป็นความลับ</li>
+        <li>พูดว่า "ช่วยเยอะเลย" หรือ "ช่วยได้นิดเดียว"</li>
+        <li>บอกว่าการ์ด "สูง" หรือ "ต่ำ"</li>
+        <li>พูดว่า "ฉันว่าเธอเป็นคนทรยศ!"</li>
+        <li>ถามคำถามที่ตอบว่าใช่หรือไม่ใช่ คนตอบโกหกได้</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>ห้ามทำ</h3>
+      <ul>
+        <li>บอกสี ตัวเลข หรือชื่อการ์ดของตัวเอง</li>
+        <li>บอกว่าใบไหนเป็นของเราหลังเช็กสกิล</li>
+        <li>ถามตรง ๆ ว่า "เธอเป็นคนทรยศหรือเปล่า"</li>
+        <li>เอาการ์ดที่แอบดูไปให้คนอื่นดู</li>
+        <li>โกหกเรื่องที่เปิดเผยอยู่แล้ว เช่น มีการ์ดในมือกี่ใบ</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout">
+    <span class="callout__label">ช่วง 2 · สอนตอนเจอครั้งแรก</span>
+    <p>หยุดเกม อ่านให้ฟัง แล้วเล่นต่อ แต่ละเรื่องใช้เวลาไม่ถึง 1 นาที</p>
+  </div>
+
+  <h3 class="beat"><span class="beat__n">A</span>เจอการ์ดถ่วงครั้งแรกในการเช็กสกิล</h3>
+  <p class="say">"มีการ์ดถ่วงโผล่มา แต่ยังไม่ต้องตกใจ มี 2 ใบที่มาจากกอง Chaos เพราะงั้นการ์ดถ่วง 1 หรือ 2 ใบอาจแค่ดวงไม่ดี แต่ถ้ามี 3 ใบขึ้นไป แปลว่ามีคนในวงนี้ใส่มาอย่างน้อย 1 ใบแน่นอน"</p>
+  <p class="why">อาจเป็นแค่ใส่ผิดก็ได้ ถามกัน กล่าวหากัน แล้วเล่นต่อ</p>
+
+  <h3 class="beat"><span class="beat__n">B</span>Deep One โจมตีครั้งแรก</h3>
+  <p class="say">"ตอนนี้ Deep One แต่ละตัวจะทำแค่ 1 อย่าง คือข้อแรกที่มันทำได้ ข้อ 1 โจมตีคนที่อยู่ช่องเดียวกัน ข้อ 2 ฆ่าผู้โดยสารในช่องนั้น ข้อ 3 พังห้องที่อยู่ ข้อ 4 เดินเข้ามาใกล้อีก"</p>
+  <p class="say">"ตอนมันโจมตี ให้ทอยเต๋า ถ้าได้ 6 ขึ้นไป คนนั้นโดนล้ม"</p>
+  <p class="why">Deep One เดินตามลูกศร จากน้ำขึ้นดาดฟ้า แล้วเข้าข้างใน รีบจัดการก่อนมันเข้ามาได้</p>
+
+  <h3 class="beat"><span class="beat__n">C</span>ผู้เล่นโดนล้มครั้งแรก <span class="h-note">ไม่มีใครต้องออกจากเกม</span></h3>
+  <p class="say">"แค่เจ็บ ยังไม่ตาย ย้ายไป Sick Bay การ์ดในมือยังอยู่ครบ ถ้าเริ่มเทิร์นแล้วยังอยู่ที่นั่น จะจั่วได้แค่ 1 ใบ จากนั้นใช้แอ็กชัน Move เดินออกมาได้เลย"</p>
+
+  <h3 class="beat"><span class="beat__n">D</span>ห้องพังครั้งแรก</h3>
+  <p class="say">"ห้องนี้พังแล้ว ใช้แอ็กชันของห้องไม่ได้ ถ้าจะซ่อม ต้องมายืนตรงนี้แล้วใช้แอ็กชันบนการ์ด Damage (ความเสียหาย) แต่ถ้ามี Deep One หรือคนทรยศที่เปิดเผยตัวแล้วอยู่ในห้อง จะซ่อมไม่ได้ ถ้าพังครบ 6 ห้อง เกมจบเลย"</p>
+
+  <h3 class="beat"><span class="beat__n">E</span>ถึง Arrive ครั้งแรก <span class="h-note">โทเคน Travel ถึงช่อง Arrive</span></h3>
+  <p class="say">"Captain (กัปตัน) แอบดูการ์ด Waypoint 2 ใบบนสุด เลือก 1 ใบแล้วทำตามการ์ด อีกใบเอาไปไว้ใต้กอง จากนั้นโทเคน Travel กลับไปที่ Start (จุดเริ่ม)"</p>
+  <p class="why">ยิ่งระยะทางมาก ส่วนใหญ่ก็ยิ่งเสีย Fuel มาก</p>
+
+  <h3 class="beat"><span class="beat__n">F</span>พิธีกรรมครั้งแรก <span class="h-note">โทเคน Ritual (พิธีกรรม) ถึงช่อง Cast (ร่ายคาถา)</span></h3>
+  <p class="say">"คาถาใหญ่จัดการทุกอย่างที่อยู่ข้างนอก Deep One บนดาดฟ้ากับในน้ำหายหมด สัตว์ประหลาดใหญ่ 2 ตัวกลับลง the Deep แต่คนกับผู้โดยสารบนดาดฟ้าก็โดนล้มด้วย เพราะงั้นรีบเข้าข้างในก่อนนะ!"</p>
+
+  <h3 class="beat"><span class="beat__n">G</span>ครึ่งทาง: การ์ด Loyalty ใบที่ 2 <span class="h-note">ระยะทางรวม 6 ขึ้นไป</span></h3>
+  <p class="say">"ถึงครึ่งทางแล้ว ทุกคนได้การ์ด Loyalty ใบที่ 2 ดูการ์ดทั้ง 2 ใบของตัวเอง 30 วินาที ที่ผ่านมาคุณอาจเป็นมนุษย์ แต่ถ้าใบใหม่เป็น Hybrid ตั้งแต่ตอนนี้คุณคือคนทรยศ"</p>
+  <p class="why">ในคู่มือเรียกช่วงนี้ว่า <strong>Awakening phase (ช่วงตื่นรู้)</strong> ทำตามการ์ด Waypoint ให้เสร็จก่อน แล้วค่อยแจก ทำแค่ครั้งเดียวทั้งเกม</p>
+
+  <h3 class="beat"><span class="beat__n">H</span>คนทรยศเปิดเผยตัว</h3>
+  <p class="say">"มีคนใช้แอ็กชันเปิดการ์ดคนทรยศให้เห็นแล้ว ตั้งแต่นี้เขาเป็นศัตรูกับเราเต็มตัว ทำตาม 7 ขั้นในแท็บสรุปย่อ ทีละขั้น"</p>
+  <p class="say">"ต่อไปนี้เขาไม่ต้องเปิดการ์ด Mythos เขาโจมตีเราได้ เราก็โจมตีเขาได้ และเขาใส่การ์ดในการเช็กสกิลได้แค่ครั้งละ 1 ใบ"</p>
+  <p class="why">ถ้าระยะทางรวมยังไม่ถึง 12 เขาต้องส่งการ์ด Loyalty ใบที่ยังคว่ำอยู่ให้ผู้เล่นคนอื่น คนนั้นอาจกลายเป็นคนทรยศคนใหม่ ให้ทุกคนดูการ์ดของตัวเอง 30 วินาที จะได้ไม่มีใครจับได้</p>
+
+  <h3 class="beat"><span class="beat__n">I</span>มีคนเข้า Brig ครั้งแรก <span class="h-note">คุกบนเรือ</span></h3>
+  <p class="say">"คุณโดนขังแล้ว ตำแหน่งที่มีหลุดหมด ใส่การ์ดในการเช็กสกิลได้แค่ครั้งละ 1 ใบ แล้วก็ใช้ไอเทมไม่ได้ ในเทิร์นของคุณ ข้ามปัญหาบนการ์ด Mythos ไปเลย แต่ยังต้องทำตามไอคอน ถ้าอยากออก ให้ใช้แอ็กชันของ Brig แล้วเช็กสกิล 8 ให้ผ่าน"</p>
+  <p class="why">ยังจั่วการ์ดได้ครบชุดเหมือนเดิม และยังใช้การ์ดสกิลได้</p>
+
+  <h3 class="beat"><span class="beat__n">J</span>หน้าปัดใกล้หมด</h3>
+  <p class="say">"อันนี้เหลือ 2 แล้ว การ์ดบางใบลดทีเดียว 2 เจอใบแย่ ๆ แค่ 1 ใบก็จบเกมได้เลย ก่อนเช็กสกิลทุกครั้ง มาคุยเรื่องนี้กันก่อน"</p>
+  <p class="why">หน้าปัดขึ้นได้ไม่เกิน 10 ใช้ตัวนับสถานะเรือในแท็บสรุปย่อ จะเห็นจุดอันตรายทั้งหมดในที่เดียว</p>
+
+  <h3 class="beat"><span class="beat__n">K</span>ช่วงสุดท้าย <span class="h-note">ระยะทางรวม 12 ขึ้นไป</span></h3>
+  <p class="say">"ครบ 12 แล้ว แต่ยังไม่ชนะนะ โทเคน Travel กลับไปที่ Start เราต้องไปให้ถึง Arrive อีก 1 รอบ ส่วนคนทรยศ นี่คือโอกาสสุดท้ายแล้ว"</p>
+  <p class="why">เล่น 4 หรือ 6 คน: ถ้าเสียเรือตอนนี้ Cultist (สาวกลัทธิ) ชนะด้วย แต่ถ้ายังไม่ถึง 12 Cultist ไม่ชนะ</p>
+
+  <div class="grid2" style="margin-top:28px">
+    <div class="card">
+      <h3>เคล็ดลับเกมแรก</h3>
+      <ul>
+        <li><strong>เก็บการ์ดไว้บ้าง</strong> มือเปล่าช่วยเช็กสกิลไม่ได้</li>
+        <li><strong>คอยดูหัวเรือ</strong> สัตว์ประหลาดตัวใหม่มาจากทางนั้น</li>
+        <li><strong>รีบช่วยผู้โดยสาร</strong> เสียผู้โดยสารไป อาจเสีย Souls หรือ Sanity</li>
+        <li><strong>อย่ารีบจับคนเข้า Brig</strong> ถ้าจับมนุษย์ไปขัง คนทรยศสบายเลย</li>
+        <li><strong>เลือก 1 คนไว้คอยกดตัวนับ</strong></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>เรื่องที่ยังไม่ต้องสอน</h3>
+      <ul class="pills">
+        <li>Cultist</li>
+        <li>แอ็กชันของทุกห้อง</li>
+        <li>การ์ด Feat (ท่าเด็ด)</li>
+        <li>Spell (คาถา)</li>
+        <li>ไอเทม Improvement (ของเสริมพลัง)</li>
+        <li>การ์ด Treachery (การทรยศ)</li>
+        <li>ลำดับการรับตำแหน่งต่อ</li>
+        <li>Mother Hydra กับ Father Dagon</li>
+      </ul>
+      <p class="why" style="margin-bottom:0">พวกนี้พอเจอของจริงบนโต๊ะจะเข้าใจง่าย แต่ถ้าฟังอย่างเดียวจะงง</p>
+    </div>
+  </div>
+
+</section>
+
+<!-- ================================================================ FAQ -->
+<section class="panel" id="panel-faq" role="tabpanel" aria-labelledby="tab-faq" hidden>
+  <h2>ถามบ่อย</h2>
+  <p>คำตอบสั้น ๆ ของคำถามที่เจอบ่อย พิมพ์ 1 หรือ 2 คำเพื่อค้นหา ใช้ภาษาไทยหรืออังกฤษก็ได้</p>
+  <div class="faqbar">
+    <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span class="sr-only">ค้นหาในหน้าถามบ่อย</span><input id="faqSearch" type="search" placeholder="เช่น คุก, chaos, ผู้โดยสาร…" autocomplete="off" enterkeyhint="search"></label>
+    <div class="faqmeta">
+      <span class="faqcount" id="faqCount"></span>
+      <span class="faqmeta__btns"><button class="chip" id="expandAll" type="button">เปิดทั้งหมด</button><button class="chip" id="collapseAll" type="button">ปิดทั้งหมด</button></span>
+    </div>
+    <div class="chips" id="faqChips"></div>
+  </div>
+  <div id="faqResults"></div>
+  <div class="empty" id="faqEmpty">ไม่เจอเลย ลองพิมพ์แค่คำเดียว หรือแตะ <strong>ทั้งหมด</strong> ด้านบน</div>
+</section>
+
+<!-- ================================================================ QUICK REF -->
+<section class="panel" id="panel-ref" role="tabpanel" aria-labelledby="tab-ref" hidden>
+
+  <h2>สรุปย่อ</h2>
+  <nav class="chips jump" aria-label="ข้ามไปที่"><a class="chip" href="#ref-ship">สถานะเรือ</a><a class="chip" href="#ref-calc">คิดผลเช็กสกิล</a><a class="chip" href="#ref-turn">เทิร์น</a><a class="chip" href="#ref-actions">แอ็กชัน</a><a class="chip" href="#ref-rooms">ห้อง</a><a class="chip" href="#ref-check">เช็กสกิล</a><a class="chip" href="#ref-monsters">สัตว์ประหลาด</a><a class="chip" href="#ref-damage">ความเสียหาย</a><a class="chip" href="#ref-tracks">แทร็ก</a><a class="chip" href="#ref-brig">Brig (คุก)</a><a class="chip" href="#ref-loyalty">Loyalty (ฝ่าย)</a><a class="chip" href="#ref-reveal">เปิดเผยตัว</a><a class="chip" href="#ref-end">แพ้ชนะ</a><a class="chip" href="#ref-words">คำศัพท์</a></nav>
+
+  <div class="tool" id="shipTool">
+    <h3 id="ref-ship">ตัวนับสถานะเรือ</h3>
+    <p class="tool__hint" style="margin-top:0">บันทึกไว้ในเครื่องนี้ ช่องจะเป็นสีเหลืองเมื่อเหลือ 2 หรือน้อยกว่า อันนี้เราเตือนเอง เพราะการ์ดบางใบลดทีเดียว 2</p>
+    <div class="grid2" id="shipDials" style="margin-top:14px"></div>
+    <div class="grid2" id="shipMore" style="margin-top:14px"></div>
+    <div class="gameover" id="shipOver" role="status"></div>
+    <div class="btn-row"><button class="btn btn--ghost" type="button" id="shipReset">เริ่มเกมใหม่</button></div>
+  </div>
+
+  <div class="calc" id="checkTool">
+    <h3 id="ref-calc">ตัวช่วยคิดผลเช็กสกิล (skill check)</h3>
+    <p class="tool__hint" style="margin-top:0">ใส่ตัวเลขจากการ์ดก่อน แล้วแตะค่าของการ์ดแต่ละใบที่เปิดได้</p>
+    <div class="calc__row">
+      <div class="calc__field"><label for="ckTarget">เลขเป้าหมาย</label><input id="ckTarget" type="number" inputmode="numeric" min="0" max="99" placeholder="เช่น 11"></div>
+      <div class="calc__field"><label for="ckPartial">เลขผลกลาง (ถ้ามี)</label><input id="ckPartial" type="number" inputmode="numeric" min="0" max="99" placeholder="เช่น 8"></div>
+    </div>
+    <div class="btn-row"><button class="btn btn--ghost" type="button" id="ckRoom">Captain's Cabin หรือ Brig (8)</button></div>
+    <div class="grid2" style="margin-top:14px">
+      <div id="ckPlus">
+        <div class="stepper">
+          <button type="button" data-dec aria-label="แต้มสีที่ช่วย: ลด 1">−</button>
+          <output data-out aria-live="polite"></output>
+          <button type="button" data-inc class="primary" aria-label="แต้มสีที่ช่วย: เพิ่ม 1">+</button>
+        </div>
+        <div class="btn-row" aria-label="เพิ่มการ์ดที่ช่วย"><button class="btn" type="button" data-inc="2">+2</button><button class="btn" type="button" data-inc="3">+3</button><button class="btn" type="button" data-inc="4">+4</button><button class="btn" type="button" data-inc="5">+5</button></div>
+      </div>
+      <div id="ckMinus">
+        <div class="stepper">
+          <button type="button" data-dec aria-label="แต้มสีอื่น: ลด 1">−</button>
+          <output data-out aria-live="polite"></output>
+          <button type="button" data-inc class="primary" aria-label="แต้มสีอื่น: เพิ่ม 1">+</button>
+        </div>
+        <div class="btn-row" aria-label="เพิ่มการ์ดที่ถ่วง"><button class="btn" type="button" data-inc="2">+2</button><button class="btn" type="button" data-inc="3">+3</button><button class="btn" type="button" data-inc="4">+4</button><button class="btn" type="button" data-inc="5">+5</button></div>
+      </div>
+    </div>
+    <div class="calc__out" id="ckOut" aria-live="polite"></div>
+    <div class="btn-row"><button class="btn btn--ghost" type="button" id="ckReset">เช็กครั้งต่อไป</button></div>
+  </div>
+
+  <h3 id="ref-turn">ลำดับในเทิร์น</h3>
+  <div class="grid2">
+    <div class="card">
+      <h3>มนุษย์ (หรือคนทรยศที่ยังซ่อนตัว)</h3>
+      <ol>
+        <li><strong>จั่ว</strong>การ์ดตามแผ่นตัวละคร ถ้าอยู่ใน Sick Bay (ห้องพยาบาล) จั่วแค่ 1 ใบ</li>
+        <li><strong>ทำ 2 แอ็กชัน</strong></li>
+        <li><strong>การ์ด Mythos (เหตุร้าย):</strong> ปัญหา ไอคอนสัตว์ประหลาด แล้วไอคอนแทร็ก</li>
+        <li><strong>ทิ้งการ์ด:</strong> ทุกคนทิ้งให้เหลือไม่เกิน 10 ใบ</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>คนทรยศที่เปิดเผยตัวแล้ว</h3>
+      <ol>
+        <li><strong>จั่ว</strong>การ์ดตามแผ่นตัวละคร จะเปลี่ยนกี่ใบเป็นการ์ด Treachery (การทรยศ) ก็ได้ แต่ต้องตัดสินใจก่อนจั่ว</li>
+        <li><strong>ทำ 2 แอ็กชัน</strong> จากตารางของคนทรยศ</li>
+        <li><strong>ไม่ต้องเปิดการ์ด Mythos</strong></li>
+        <li><strong>ทิ้งการ์ด:</strong> ทุกคนทิ้งให้เหลือไม่เกิน 10 ใบ</li>
+      </ol>
+    </div>
+  </div>
+
+  <h3 id="ref-actions">แอ็กชัน</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>มนุษย์</th><th>ทำอะไร</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Move (เดิน)</strong></td><td>ไปช่องดาดฟ้าหรือช่องข้างในช่องไหนก็ได้ ยกเว้น Brig กับ Sick Bay ถ้าอยู่ใน Brig ใช้ไม่ได้</td></tr>
+        <tr><td><strong>Attack (โจมตี)</strong></td><td>ตีศัตรูในช่องเดียวกัน Deep One (สัตว์ประหลาดตัวเล็ก): ทอยได้ <b>4+</b> คนทรยศที่เปิดเผยตัวแล้ว: ทอยได้ <b>6+</b></td></tr>
+        <tr><td><strong>Rescue (ช่วยคน)</strong></td><td>ผู้โดยสาร 1 คนในช่องของคุณกลับไปกองกลาง</td></tr>
+        <tr><td><strong>ใช้ห้อง</strong></td><td>แต่ละห้องใช้ได้ 1 ครั้งต่อเทิร์น ห้องที่พังใช้ไม่ได้ ห้องที่มี Deep One หรือคนทรยศที่เปิดเผยตัวแล้วก็ใช้ไม่ได้</td></tr>
+        <tr><td><strong>Repair (ซ่อม)</strong></td><td>ใช้แอ็กชันบนการ์ด Damage (ความเสียหาย) ในห้องของคุณ</td></tr>
+        <tr><td><strong>ใช้การ์ด</strong></td><td>ใช้ข้อความ "Action:" (แอ็กชัน) บนแผ่นตัวละคร การ์ด Feat (ท่าเด็ด) ไอเทม การ์ดตำแหน่ง หรือการ์ดในมือ การ์ดในมือใช้แล้วทิ้ง</td></tr>
+        <tr><td><strong>Trade (แลกของ)</strong></td><td>ทุกคนในช่องเดียวกันแลกไอเทมกันได้</td></tr>
+        <tr><td><strong>Reveal (เปิดเผยตัว)</strong></td><td>ทำได้เฉพาะคนที่มีการ์ด Hybrid (ลูกครึ่ง) หรือ Cultist (สาวกลัทธิ)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>คนทรยศที่เปิดเผยตัวแล้ว</th><th>ทำอะไร</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Move</strong></td><td>เหมือนมนุษย์ ถ้าจะออกจาก Brig ต้องทิ้งการ์ดรวมแต้ม <b>12</b> ขึ้นไปก่อน</td></tr>
+        <tr><td><strong>โจมตีมนุษย์</strong></td><td>ในช่องเดียวกัน ทอยได้ <b>6+</b></td></tr>
+        <tr><td><strong>ฆ่าผู้โดยสาร</strong></td><td>ในช่องเดียวกัน และต้องไม่มีมนุษย์อยู่ตรงนั้น</td></tr>
+        <tr><td><strong>ใช้การ์ด</strong></td><td>ใช้ "Action:" บนการ์ดในมือหรือไอเทม ใช้ของบนแผ่นตัวละครไม่ได้ ใช้แอ็กชันของห้องไม่ได้</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="ref-rooms">ห้อง</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>ห้อง</th><th>แอ็กชัน</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Bridge</strong> (สะพานเดินเรือ)<br><span class="muted">1–2</span></td><td>เสี่ยงผู้โดยสาร 1 คน แล้วดูการ์ด 2 ใบบนสุดของกอง Mythos หรือกอง Waypoint (จุดแวะ) วาง 1 ใบไว้บนกอง และ 1 ใบไว้ใต้กอง</td></tr>
+        <tr><td><strong>Chapel</strong> (ห้องสวดมนต์)<br><span class="muted">3</span></td><td>เลื่อนโทเคน Ritual (พิธีกรรม) ถอย 1 ช่อง <strong>หรือ</strong>ทิ้งการ์ด Lore (ความรู้) 1 ใบแล้วทอยเต๋า ถ้าเต๋า + การ์ดได้ 6 หรือน้อยกว่า เสีย Sanity 1 จากนั้นเลื่อนโทเคน Ritual ไปข้างหน้า 1 ช่อง</td></tr>
+        <tr><td><strong>Captain's Cabin</strong> (ห้องกัปตัน)<br><span class="muted">4</span></td><td>เลือกตัวละคร 1 คน เช็กสกิล <b>8</b> ใช้ Influence (อิทธิพล) กับ Observation (การสังเกต) ถ้าผ่าน คนนั้นเข้า Brig</td></tr>
+        <tr><td><strong>Cargo Hold</strong> (ห้องเก็บสินค้า)<br><span class="muted">5</span></td><td>ดูไอเทม 2 ใบบนสุด เก็บ 1 ใบ อีกใบไว้ใต้กอง</td></tr>
+        <tr><td><strong>Galley</strong> (ห้องครัว)<br><span class="muted">6</span></td><td>จั่วการ์ดสกิลได้ถึง 5 ใบ ชนิดไหนก็ได้ยกเว้น Treachery แล้วทอยเต๋า ถ้าเต๋าน้อยกว่าจำนวนที่จั่ว เสีย Food 1</td></tr>
+        <tr><td><strong>Boiler Room</strong> (ห้องหม้อไอน้ำ)<br><span class="muted">7–8</span></td><td>ทิ้งการ์ด Strength (พละกำลัง) 1 ใบแล้วทอยเต๋า ถ้าเต๋า + การ์ดได้ 6 หรือน้อยกว่า เสีย Fuel 1 จากนั้นเลื่อนโทเคน Travel (การเดินทาง) ไปข้างหน้า 1 ช่อง</td></tr>
+        <tr><td><strong>Brig</strong></td><td>เช็กสกิล <b>8</b> ใช้ Lore กับ Strength ถ้าผ่าน ย้ายไปช่องไหนบนเรือก็ได้</td></tr>
+        <tr><td><strong>Sick Bay</strong></td><td>ไม่มีแอ็กชัน ถ้าเริ่มเทิร์นที่นี่ จั่วแค่ 1 ใบ</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="muted"><strong>เสี่ยงผู้โดยสาร (risk a passenger)</strong> คือทอยเต๋า แล้วเอาผู้โดยสาร 1 คนจากกองกลางไปวางที่ช่องดาดฟ้าตามเลขนั้น</p>
+
+  <h3 id="ref-check">กติกาเช็กสกิล</h3>
+  <ol class="steps">
+    <li><strong>อ่านออกเสียง</strong> อ่านเลขเป้าหมายกับสกิลที่ช่วย ใครมีความสามารถที่ใช้ "before cards are added" (ก่อนใส่การ์ด) ให้ใช้ตอนนี้</li>
+    <li><strong>กอง Chaos (ความวุ่นวาย)</strong> ใส่การ์ด Chaos 2 ใบบนสุด คว่ำหน้า</li>
+    <li><strong>ใส่การ์ด</strong> เริ่มจากคนทางซ้ายของเจ้าของเทิร์น เจ้าของเทิร์นใส่เป็นคนสุดท้าย แต่ละคนมีโอกาสครั้งเดียว ใส่กี่ใบก็ได้ หรือไม่ใส่ก็ได้</li>
+    <li><strong>สับ</strong>กองนั้น แล้วหงายการ์ด</li>
+    <li><strong>นับแต้ม</strong> เอาสีที่ช่วย ลบด้วยสีอื่นทั้งหมด</li>
+    <li><strong>ดูผล</strong> ตามตาราง แล้วทิ้งการ์ดทุกใบลงกองทิ้งของแต่ละชนิด</li>
+  </ol>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>แต้มรวม</th><th>ผล</th></tr></thead>
+      <tbody>
+        <tr><td>เท่ากับเลขเป้าหมายหรือมากกว่า</td><td><strong>Pass (ผ่าน)</strong></td></tr>
+        <tr><td>ไม่ถึงเป้า แต่ถึงเลขที่มี "+" (เช่น 8+)</td><td><strong>Partial (ผลกลาง)</strong> ทำตามข้อความช่องกลาง ไม่นับว่าผ่านหรือไม่ผ่าน</td></tr>
+        <tr><td>น้อยกว่านั้น</td><td><strong>Fail (ไม่ผ่าน)</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>สกิล</th><th>สี</th><th>รูป</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Influence</strong></td><td>ส้ม</td><td>จับมือ</td></tr>
+        <tr><td><strong>Lore</strong></td><td>ม่วง</td><td>หนังสือเปิด</td></tr>
+        <tr><td><strong>Observation</strong></td><td>เขียว</td><td>ดวงตา</td></tr>
+        <tr><td><strong>Strength</strong></td><td>แดง</td><td>แขนมีกล้าม</td></tr>
+        <tr><td><strong>Will</strong> (พลังใจ)</td><td>น้ำเงิน</td><td>ศีรษะ</td></tr>
+        <tr><td><strong>Treachery</strong></td><td colspan="2">รูปสีดำ มีแต่คนทรยศที่ใช้ เป็นการ์ดถ่วงเสมอ</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card">
+    <ul>
+      <li><strong>ใส่ได้แค่ 1 ใบ</strong> สำหรับคนที่อยู่ใน Brig และคนทรยศที่เปิดเผยตัวแล้ว</li>
+      <li><strong>กอง Chaos หมด?</strong> ทำกองใหม่ทันที หยิบกองละ 2 ใบ ยกเว้น Treachery</li>
+      <li><strong>เปิดเผยเสมอ:</strong> แต่ละคนใส่กี่ใบ</li>
+    </ul>
+  </div>
+
+  <h3 id="ref-monsters">สัตว์ประหลาด</h3>
+  <p>ดูไอคอนสัตว์ประหลาดบนการ์ด Mythos เฉพาะชนิดนั้นที่ขยับ</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>ไอคอน</th><th>อยู่บนกระดาน</th><th>อยู่ใน the Deep</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Deep One</strong></td><td>แต่ละตัวทำ 1 อย่าง ดูรายการด้านล่าง</td><td>ไม่ทำอะไร</td></tr>
+        <tr><td><strong>Father Dagon</strong></td><td>วาง Deep One 2 ตัวที่ช่องดาดฟ้าข้างมัน แล้วมันเดินไปทางหัวเรือ 1 ช่องน้ำ</td><td>เพิ่ม Deep One 2 ตัวใน the Deep (ห้วงลึก) แล้วดูว่าทะลักหรือยัง</td></tr>
+        <tr><td><strong>Mother Hydra</strong></td><td>ทำห้องที่ใกล้ที่สุดเสียหาย แล้วมันเดินไปทางหัวเรือ 1 ช่องน้ำ</td><td>เพิ่ม Deep One 2 ตัวใน the Deep แล้วดูว่าทะลักหรือยัง</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>Deep One แต่ละตัวทำข้อแรกที่ทำได้:</strong></p>
+  <ol class="steps">
+    <li><strong>โจมตี</strong>มนุษย์ในช่องเดียวกัน ทอยได้ 6+ มนุษย์คนนั้นไป Sick Bay มันไม่โจมตีคนทรยศที่เปิดเผยตัวแล้ว</li>
+    <li><strong>ฆ่า</strong>ผู้โดยสารในช่องเดียวกัน</li>
+    <li><strong>พังห้อง</strong> ถ้ามันอยู่ข้างในและห้องนั้นยังไม่พัง</li>
+    <li><strong>เดิน</strong> ถ้าอยู่ในน้ำหรือบนดาดฟ้า เดินตามลูกศร ถ้าอยู่ข้างใน เดินไปทางห้องที่ใกล้ที่สุดที่ยังไม่พัง ถ้าใกล้เท่ากัน ไปทางเลขที่สูงกว่า</li>
+  </ol>
+  <div class="callout">
+    <span class="callout__label">ทะลัก · คำที่เราตั้งเอง ไม่มีในคู่มือ</span>
+    <p>ใน the Deep มี Deep One <strong>4 ตัวขึ้นไป</strong>ไหม? ถ้ามี ให้ทอยเต๋า แล้วย้ายทุกตัวพร้อมกับสัตว์ประหลาดบนไอคอน ไปที่ช่องน้ำหน้าเรือตามเลขนั้น (1–4 หรือ 5–8)</p>
+    <p>ไอคอน Deep One ขึ้นมา แต่<strong>ไม่มี Deep One บนกระดาน</strong>? เพิ่ม 2 ตัวใน the Deep ถ้ามี 4 ตัวขึ้นไป ให้ทอยเต๋า แล้วย้ายสัตว์ประหลาด<strong>ทั้งหมด</strong>ออกจาก the Deep</p>
+  </div>
+  <div class="card">
+    <ul>
+      <li><strong>Deep One มีทั้งหมด 20 ตัว</strong> เริ่มเกมอยู่บนกระดาน 6 ตัว ถ้าต้องวางเพิ่มแต่ไม่มีเหลือ เกมจบ</li>
+      <li><strong>โจมตี Father Dagon กับ Mother Hydra ไม่ได้</strong></li>
+      <li><strong>อยู่หัวเรือแล้ว?</strong> มันยังทำผลของมัน แต่ไม่เดินต่อ</li>
+    </ul>
+  </div>
+
+  <h3 id="ref-damage">ความเสียหายและการโดนล้ม</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>เกิดอะไรขึ้น</th><th>ทำยังไง</th></tr></thead>
+      <tbody>
+        <tr><td><strong>"Damage the ship"</strong> (ทำเรือเสียหาย)</td><td>จั่วการ์ด Damage ถ้าได้ Structural Damage (ตัวเรือพัง) ให้ทอยเต๋าดูว่าห้องไหน</td></tr>
+        <tr><td><strong>ห้องเสียหาย</strong></td><td>จั่วการ์ด Damage ถ้าได้ Structural Damage วางไว้ในห้องนั้น มนุษย์ทุกคนในห้องโดนล้ม ใบอื่นให้ทำตามที่เขียน</td></tr>
+        <tr><td><strong>ห้องนั้นพังอยู่แล้ว</strong></td><td>ไปพังห้องที่ใกล้ที่สุดที่ยังไม่พังแทน ถ้าใกล้เท่ากัน เลือกเลขที่สูงกว่า</td></tr>
+        <tr><td><strong>Brig, Sick Bay, ดาดฟ้า</strong></td><td>ไม่มีวันพัง</td></tr>
+        <tr><td><strong>มนุษย์โดนล้ม (defeated)</strong></td><td>ไป Sick Bay ถ้าอยู่ใน Brig อยู่แล้ว ก็อยู่ที่เดิม</td></tr>
+        <tr><td><strong>คนทรยศที่เปิดเผยตัวแล้วโดนล้ม</strong></td><td>ไป Brig</td></tr>
+        <tr><td><strong>ผู้โดยสารโดนล้ม</strong></td><td>หงายโทเคน เสียทรัพยากรไอคอนละ 1 แล้วเอาโทเคนออกจากเกม ถ้าเป็นรูป X ไม่เสียอะไร</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="ref-tracks">แทร็กทั้ง 2 เส้น</h3>
+  <div class="grid2">
+    <div class="card">
+      <h3>แทร็ก Travel</h3>
+      <ul>
+        <li>ทุก 1 ช่องที่เดินหน้า สัตว์ประหลาดทุกตัวใน<strong>น้ำ</strong>ถอยไปท้ายเรือ 1 ช่อง ถ้าอยู่ช่องสุดท้ายแล้ว จะลง the Deep</li>
+        <li><strong>Arrive (ถึงที่หมาย):</strong> Captain (กัปตัน) ดูการ์ด Waypoint 2 ใบ เลือก 1 ใบ โทเคนกลับไป Start (จุดเริ่ม)</li>
+        <li><strong>ระยะทางรวม 6 ขึ้นไป:</strong> แจกการ์ด Loyalty ใบที่ 2 ทำครั้งเดียว</li>
+        <li><strong>ระยะทางรวม 12 ขึ้นไป:</strong> ถึง Arrive ครั้งถัดไป ฝ่ายมนุษย์ชนะ</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>แทร็ก Ritual</h3>
+      <ul>
+        <li><strong>Cast (ร่ายคาถา):</strong> เอา Deep One ทุกตัวบนดาดฟ้าและในน้ำออก</li>
+        <li>Father Dagon กับ Mother Hydra กลับลง the Deep</li>
+        <li>ผู้โดยสารและตัวละครทุกคนที่อยู่<strong>บนดาดฟ้า</strong>โดนล้ม</li>
+        <li>ทุกอย่างข้างในเรือปลอดภัย โทเคนกลับไป Start</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 id="ref-titles">ตำแหน่ง</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>ตำแหน่ง</th><th>หน้าที่</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Captain</strong></td><td>เลือกการ์ด Waypoint และเป็นคนตัดสินใจบนการ์ด Mythos บางใบ ถ้ามนุษย์ที่อยู่ใน Brig เปิดได้ไอคอน "choose a track" (เลือกแทร็ก) Captain เป็นคนเลือก</td></tr>
+        <tr><td><strong>Keeper of the Tome</strong> (ผู้ดูแลตำรา)</td><td>แอ็กชัน ใช้ได้ 1 ครั้งต่อเทิร์น: ดูการ์ด Spell (คาถา) 2 ใบบนสุด เอา 1 ใบไว้ใต้กอง แล้วร่ายอีกใบ และเป็นคนตัดสินใจบนการ์ด Mythos บางใบด้วย</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>ถ้าเข้า Brig หรือเปิดเผยตัวเป็นคนทรยศ จะเสียตำแหน่งทั้งหมด คนถัดไปในรายชื่อ (หลังการ์ด) ได้ไปแทน</p>
+
+  <h3 id="ref-brig">Brig (คุก)</h3>
+  <div class="card">
+    <ul>
+      <li><strong>เสีย</strong>ตำแหน่งทั้งหมด</li>
+      <li><strong>ใส่การ์ดได้แค่ 1 ใบ</strong> ในการเช็กสกิลแต่ละครั้ง</li>
+      <li><strong>ใช้ไอเทมไม่ได้</strong> ความสามารถที่เขียนว่า "if you are not in the Brig" (ถ้าไม่ได้อยู่ใน Brig) ก็ใช้ไม่ได้</li>
+      <li><strong>การ์ด Mythos ของคุณ:</strong> ข้ามปัญหา แต่ทำตามไอคอนสัตว์ประหลาดกับไอคอนแทร็ก</li>
+      <li><strong>ยังทำได้</strong> จั่วการ์ดครบชุด และใช้การ์ดสกิล</li>
+      <li><strong>มนุษย์จะออก:</strong> ใช้แอ็กชันของ Brig เช็กสกิล 8 ใช้ Lore กับ Strength</li>
+      <li><strong>คนทรยศที่เปิดเผยตัวแล้วจะออก:</strong> ทิ้งการ์ดรวมแต้ม 12 ขึ้นไป แล้วใช้ Move</li>
+    </ul>
+  </div>
+
+  <h3 id="ref-loyalty">การ์ด Loyalty (ฝ่าย)</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>การ์ดของคุณ</th><th>คุณชนะเมื่อ</th></tr></thead>
+      <tbody>
+        <tr><td><strong>มีแต่ Human</strong> (มนุษย์)</td><td>เรือถึงฝั่ง</td></tr>
+        <tr><td><strong>มี Hybrid</strong></td><td>เสียเรือ ตอนไหนก็ได้</td></tr>
+        <tr><td><strong>มี Cultist</strong> ไม่มี Hybrid<br><span class="muted">เล่น 4 หรือ 6 คน</span></td><td>เสียเรือ<strong>หลังจาก</strong>ระยะทางรวมถึง 12 ขึ้นไป</td></tr>
+        <tr><td><strong>มีทั้ง Hybrid และ Cultist</strong></td><td>เหมือน Hybrid</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>แจกครั้งที่ 2</strong> (Awakening phase หรือช่วงตื่นรู้) ทำครั้งเดียว ทันทีหลังการ์ด Waypoint ที่ทำให้ระยะทางรวมถึง 6 ขึ้นไป:</p>
+  <ol class="steps">
+    <li>แจกการ์ด Loyalty เพิ่มคนละ 1 ใบ</li>
+    <li>ทุกคนดูการ์ดของตัวเองทุกใบ แล้วคว่ำไว้</li>
+    <li>คนทรยศที่เปิดเผยตัวแล้วเลือกมนุษย์ 1 คน แล้วส่งใบใหม่ให้ คนนั้นดูการ์ดได้</li>
+  </ol>
+
+  <h3 id="ref-reveal">เปิดเผยตัวเป็นคนทรยศ</h3>
+  <p>ใช้ 1 แอ็กชัน และต้องมีการ์ด Hybrid หรือ Cultist</p>
+  <ol class="steps">
+    <li><strong>หงาย 1 ใบ</strong> เป็นการ์ด Hybrid หรือ Cultist แค่ใบเดียว</li>
+    <li><strong>ทำตามข้อความ "When you reveal"</strong> (เมื่อเปิดเผยตัว) บนแผ่นตัวละคร แล้วเอาการ์ด Loyalty ใบนั้นวางทับความสามารถบนแผ่น</li>
+    <li><strong>ระยะทางรวมไม่ถึง 12:</strong> ส่งการ์ด Loyalty อีกใบให้ผู้เล่นอื่น 1 คน <strong>ถึง 12 ขึ้นไป:</strong> เก็บคว่ำหน้าไว้เอง</li>
+    <li><strong>เสีย</strong>ตำแหน่งทั้งหมด</li>
+    <li><strong>เอาการ์ด Feat</strong> ออกจากเกม และทิ้งการ์ด Mythos ที่อยู่ตรงหน้าคุณ</li>
+    <li><strong>ไม่ได้อยู่ใน Brig?</strong> จะทิ้งการ์ดกี่ใบก็ได้ แล้วจั่ว Treachery เท่าจำนวนนั้น</li>
+    <li><strong>ใส่ห่วงคนทรยศ</strong>ที่ตัวตั้งของคุณ ถ้าเป็นเทิร์นของคุณ ใช้แอ็กชันที่เหลือได้ แล้วข้ามการ์ด Mythos</li>
+  </ol>
+
+  <h3 id="ref-end">แพ้ชนะ</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>เกมจบเมื่อ</th><th>ใครชนะ</th></tr></thead>
+      <tbody>
+        <tr class="hl"><td>โทเคน Travel ถึง Arrive โดยที่ระยะทางรวมถึง 12 ขึ้นไป<b>อยู่ก่อนแล้ว</b></td><td><strong>ฝ่ายมนุษย์</strong></td></tr>
+        <tr><td>หน้าปัดอันไหนก็ตามเหลือ <b>0</b></td><td><strong>ฝ่ายคนทรยศ</strong></td></tr>
+        <tr><td>ห้องพังพร้อมกัน <b>6</b> ห้อง</td><td><strong>ฝ่ายคนทรยศ</strong></td></tr>
+        <tr><td>ต้องวาง Deep One เพิ่ม แต่มีไม่พอ</td><td><strong>ฝ่ายคนทรยศ</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>เกมจบทันที ทุกคนหงายการ์ด Loyalty คนทรยศชนะได้แม้ไม่เคยเปิดเผยตัว</p>
+
+  <h3 id="ref-words">คำศัพท์</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>คำ</th><th>ความหมาย</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Human</strong></td><td>ผู้เล่นทุกคนที่ยังไม่เปิดเผยตัวเป็นคนทรยศ คนทรยศที่ยังซ่อนตัวก็นับเป็นมนุษย์</td></tr>
+        <tr><td><strong>Hybrid</strong></td><td>ครึ่งมนุษย์ครึ่ง Deep One เป็นการ์ดคนทรยศหลัก</td></tr>
+        <tr><td><strong>Cultist</strong></td><td>คนทรยศอีกแบบ อยากให้เรือจมตอนใกล้ถึงฝั่ง</td></tr>
+        <tr><td><strong>Deep One</strong></td><td>สัตว์ประหลาดทะเลตัวเล็ก</td></tr>
+        <tr><td><strong>The Deep</strong></td><td>กรอบที่สัตว์ประหลาดรออยู่ ในนั้นไม่มีอะไรทำอะไรพวกมันได้</td></tr>
+        <tr><td><strong>Supply</strong></td><td>กองกลาง ชิ้นส่วนที่วางข้างกระดาน</td></tr>
+        <tr><td><strong>Skill set</strong></td><td>ชุดการ์ดที่จั่วทุกเทิร์น ดูด้านล่างของแผ่นตัวละคร</td></tr>
+        <tr><td><strong>Feat card</strong></td><td>ท่าเด็ดของคุณ ใช้ได้ 1 ครั้งต่อเกม</td></tr>
+        <tr><td><strong>Treachery</strong></td><td>การ์ดสกิลที่จั่วและใช้ได้เฉพาะคนทรยศที่เปิดเผยตัวแล้ว</td></tr>
+        <tr><td><strong>Interior space</strong></td><td>ห้องข้างในเรือ</td></tr>
+        <tr><td><strong>Spawn</strong></td><td>เอา Deep One ตัวใหม่จากกองกลางมาวางบนกระดาน</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</section>
+
+<footer class="sitefoot">
+  <p><strong>ตัวช่วยเล่น Unfathomable ที่ผู้เล่นทำเอง ไม่เป็นทางการ</strong> (Fantasy Flight Games, 2021) ออกแบบเกมโดย Tony Fanchi ต่อยอดจากงานออกแบบของ Corey Konieczka</p>
+  <p>ที่มา: คู่มือ Learn to Play และ Rules Reference ฉบับทางการของ Fantasy Flight Games เฉพาะเกมหลัก ไม่รวมภาคเสริม <em>From the Abyss</em></p>
+  <p>ถ้าข้อมูลไม่ตรงกัน ให้ยึดคู่มือทางการ <a href="index.html">← เกมทั้งหมด</a></p>
+</footer>
+
+</div>
+</main>
+
+<button class="iconbtn totop" id="toTop" type="button" aria-label="กลับขึ้นบนสุด"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
+<script src="assets/app.js"></script>
+<script src="data/unfathomable-th.js"></script>
+<script>
+/* Unfathomable: ship tracker (4 dials, distance, damaged rooms) */
+(function () {
+  var DIALS = [
+    { k: 'fuel', label: 'Fuel (เชื้อเพลิง)' }, { k: 'food', label: 'Food (อาหาร)' },
+    { k: 'sanity', label: 'Sanity (สติ)' }, { k: 'souls', label: 'Souls (ชีวิตคน)' }
+  ];
+  var START = 8, TOP = 10, LOW = 2, ROOMS = 6, HALF = 6, GOAL = 12;
+  var vals = {}, all = [], ready = false;
+  var over = document.getElementById('shipOver');
+
+  function box(parent, label, extra) {
+    var el = document.createElement('div');
+    el.innerHTML = '<div class="stepper">' +
+      '<button type="button" data-dec aria-label="' + label + ': ลด 1">−</button>' +
+      '<output data-out aria-live="polite"></output>' +
+      '<button type="button" data-inc class="primary" aria-label="' + label + ': เพิ่ม 1">+</button></div>' + (extra || '');
+    document.getElementById(parent).appendChild(el);
+    return el;
+  }
+  function paint(el, level) { /* 0 normal, 1 warning, 2 lost */
+    el.className = 'callout' + (level === 2 ? ' callout--danger' : level === 1 ? ' callout--warn' : '');
+    el.style.margin = '0';
+  }
+  function check() {
+    if (!ready) return;
+    var out = DIALS.filter(function (d) { return vals[d.k] === 0; }).map(function (d) { return d.label + ' เหลือ 0'; });
+    if (vals.damage >= ROOMS) out.push('ห้องพังครบ 6 ห้อง');
+    over.textContent = out.length ? out.join(' ') + ' เกมจบทันที ทุกคนหงายการ์ด Loyalty' : '';
+    over.classList.toggle('show', out.length > 0);
+  }
+
+  DIALS.forEach(function (d) {
+    var el = box('shipDials', d.label);
+    all.push([START, TableAids.stepper(el, {
+      min: 0, max: TOP, value: START, key: 'unf-' + d.k,
+      render: function (n) { return n + '<small>' + d.label + (n === 0 ? '<br>หมดแล้ว' : n <= LOW ? '<br>ใกล้หมด' : '') + '</small>'; },
+      change: function (n) { vals[d.k] = n; paint(el, n === 0 ? 2 : n <= LOW ? 1 : 0); check(); }
+    })]);
+  });
+
+  var dist = box('shipMore', 'ระยะทางรวม',
+    '<div class="btn-row"><button class="btn" type="button" data-inc="2">+2</button><button class="btn" type="button" data-inc="3">+3</button><button class="btn" type="button" data-inc="4">+4</button></div><p class="tool__hint" data-note></p>');
+  var seen = null;
+  all.push([0, TableAids.stepper(dist, {
+    min: 0, max: 15, value: 0, key: 'unf-distance',
+    render: function (n) { return n + '<small>ระยะทางรวม</small>'; },
+    change: function (n) {
+      paint(dist, 0);
+      dist.querySelector('[data-note]').innerHTML = n >= GOAL ? '<strong>ช่วงสุดท้ายแล้ว</strong> ถึง Arrive ครั้งถัดไป ฝ่ายมนุษย์ชนะ'
+        : n >= HALF ? 'ต้องแจกการ์ด Loyalty ใบที่ 2 แล้ว เหลืออีก ' + (GOAL - n)
+        : 'เป้าหมาย ' + GOAL + ' แจกการ์ด Loyalty ใบที่ 2 ตอนถึง ' + HALF + ' แตะเลขตามการ์ด Waypoint (จุดแวะ) แต่ละใบ';
+      if (seen !== null && seen < HALF && n >= HALF) TableAids.toast('ครึ่งทางแล้ว แจกการ์ด Loyalty คนละ 1 ใบ');
+      seen = n;
+    }
+  })]);
+
+  var dmg = box('shipMore', 'ห้องที่พัง', '<p class="tool__hint">นับการ์ด Damage ที่อยู่บนเรือตอนนี้ ซ่อมแล้วลด 1 ถ้าพังพร้อมกัน 6 ห้อง เกมจบ</p>');
+  all.push([0, TableAids.stepper(dmg, {
+    min: 0, max: ROOMS, value: 0, key: 'unf-damage',
+    render: function (n) { return n + '<small>ห้องที่พัง' + '</small>'; },
+    change: function (n) { vals.damage = n; paint(dmg, n === ROOMS ? 2 : n >= 4 ? 1 : 0); check(); }
+  })]);
+  ready = true; check();
+
+  /* two taps, so nobody clears a long game by accident */
+  var btn = document.getElementById('shipReset'), timer = null;
+  function calm() { clearTimeout(timer); timer = null; btn.textContent = 'เริ่มเกมใหม่'; }
+  btn.addEventListener('click', function () {
+    if (!timer) { btn.textContent = 'แตะอีกครั้งเพื่อล้างทั้งหมด'; timer = setTimeout(calm, 4000); return; }
+    calm();
+    all.forEach(function (x) { x[1].set(x[0]); });
+    TableAids.toast('เกมใหม่: หน้าปัดทุกอันอยู่ที่ 8');
+  });
+})();
+
+/* Unfathomable: skill check calculator */
+(function () {
+  var target = document.getElementById('ckTarget'), partial = document.getElementById('ckPartial'), out = document.getElementById('ckOut');
+  var good = 0, bad = 0, KEY = 'unf-check';
+  function num(el) { var v = parseInt(el.value, 10); return isNaN(v) || v < 0 ? null : v; }
+  function minus(n) { return n < 0 ? '−' + Math.abs(n) : String(n); }
+  function draw() {
+    var t = num(target), p = num(partial), total = good - bad;
+    var sum = good + ' − ' + bad + ' = ' + minus(total);
+    out.className = 'calc__out';
+    TableAids.store.set(KEY, { t: t, p: p });
+    if (t === null) { out.innerHTML = 'แต้มรวม: ' + minus(total) + '<small>' + sum + '<br>ใส่เลขเป้าหมายเพื่อดูผล</small>'; return; }
+    if (p !== null && p >= t) { out.innerHTML = 'เช็กตัวเลขอีกที<small>เลขผลกลางต้องน้อยกว่าเลขเป้าหมาย</small>'; return; }
+    if (total >= t) {
+      out.innerHTML = 'PASS (ผ่าน)' + (total === t ? ' · พอดีเป๊ะ' : ' · เกินมา ' + (total - t)) + '<small>' + sum + ' · เป้าหมาย ' + t + '<br>ทำตามข้อความช่อง "Pass"</small>';
+    } else if (p !== null && total >= p) {
+      out.classList.add('hot');
+      out.innerHTML = 'PARTIAL (ผลกลาง) · ขาดอีก ' + (t - total) + ' ถึงจะผ่าน<small>' + sum + '<br>ทำตามข้อความช่อง "' + p + '+" ไม่นับว่าผ่านหรือไม่ผ่าน</small>';
+    } else {
+      out.classList.add('bad');
+      out.innerHTML = 'FAIL (ไม่ผ่าน) · ขาดอีก ' + (t - total) + ' ถึงจะผ่าน<small>' + sum + ' · เป้าหมาย ' + t + (p !== null ? ' · ขาดอีก ' + (p - total) + ' ถึงผลกลาง' : '') + '<br>ทำตามข้อความช่อง "Fail" ถ้าเป็นการเช็กของห้อง ไม่ผ่านก็ไม่มีผลอะไร</small>';
+    }
+  }
+  var saved = TableAids.store.get(KEY, null);
+  if (saved) { if (saved.t != null) target.value = saved.t; if (saved.p != null) partial.value = saved.p; }
+  var plus = TableAids.stepper('ckPlus', {
+    min: 0, max: 199, value: 0, key: 'unf-ck-good',
+    render: function (n) { return n + '<small>สีที่ช่วย</small>'; }, change: function (n) { good = n; draw(); }
+  });
+  var less = TableAids.stepper('ckMinus', {
+    min: 0, max: 199, value: 0, key: 'unf-ck-bad',
+    render: function (n) { return n + '<small>สีอื่นทั้งหมด</small>'; }, change: function (n) { bad = n; draw(); }
+  });
+  target.addEventListener('input', draw); partial.addEventListener('input', draw);
+  document.getElementById('ckRoom').addEventListener('click', function () { target.value = 8; partial.value = ''; draw(); });
+  document.getElementById('ckReset').addEventListener('click', function () { target.value = ''; partial.value = ''; plus.set(0); less.set(0); });
+})();
+</script>
+</body>
+</html>

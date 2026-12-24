@@ -18,7 +18,7 @@ TableAids.faq("agricola", [
    {
     "q": "Can I eat grain and vegetables without any improvement?",
     "r": "Yes — at any time, each grain or vegetable in your supply is worth 1 food.",
-    "a": "<p>Only crops in your <strong>supply</strong>, not ones still on fields. Baking bread (2–3 food per grain) or cooking vegetables gets you more, but needs an improvement.</p>"
+    "a": "<p>Only crops in your <strong>supply</strong>, not ones still on fields. Baking bread (at least 2 food per grain) or cooking vegetables gets you more, but needs an improvement.</p>"
    },
    {
     "q": "Can I eat animals without a Fireplace or Cooking Hearth?",

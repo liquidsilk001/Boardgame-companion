@@ -1,0 +1,23 @@
+<svg viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="duSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1a3a"/><stop offset=".45" stop-color="#8a3f3c"/><stop offset=".8" stop-color="#f0a04b"/></linearGradient>
+<linearGradient id="duSand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d98a45"/><stop offset="1" stop-color="#a85a2c"/></linearGradient>
+<linearGradient id="duWorm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a4030"/><stop offset="1" stop-color="#4a2420"/></linearGradient>
+</defs>
+<rect width="800" height="300" fill="url(#duSky)"/>
+<g fill="#f7e3c4" opacity=".6"><circle cx="60" cy="40" r="1.6"/><circle cx="120" cy="78" r="1.4"/><circle cx="330" cy="30" r="1.8"/><circle cx="420" cy="58" r="1.4"/><circle cx="560" cy="28" r="1.6"/><circle cx="750" cy="50" r="1.8"/><circle cx="700" cy="96" r="1.4"/></g>
+<circle cx="216" cy="84" r="66" fill="#f7d9a8" opacity=".12"/><circle cx="216" cy="84" r="42" fill="#f7d9a8"/><g fill="#e2b985" opacity=".7"><circle cx="204" cy="74" r="8"/><circle cx="230" cy="94" r="6"/><circle cx="222" cy="66" r="4"/></g>
+<circle cx="300" cy="52" r="17" fill="#efe2d2" opacity=".92"/>
+<path d="M0 206 C110 182 190 190 300 202 C420 214 520 182 640 190 C710 194 760 186 800 180 L800 300 L0 300 Z" fill="#c8733c"/>
+<!-- sandworm arching out of the sand -->
+<path d="M452 236 C448 120 520 74 584 84 C640 92 664 132 660 176" fill="none" stroke="url(#duWorm)" stroke-width="54" stroke-linecap="round"/>
+<g fill="none" stroke="#32171a" stroke-width="3" opacity=".55"><path d="M426 204 q26 -10 53 4"/><path d="M430 176 q26 -8 51 10"/><path d="M440 148 q26 -2 47 18"/><path d="M458 122 q22 6 38 28"/><path d="M484 98 q18 12 28 36"/><path d="M516 78 q12 18 14 42"/><path d="M552 64 q6 22 2 46"/><path d="M590 58 q-2 24 -12 46"/><path d="M626 74 q-12 20 -28 36"/><path d="M654 104 q-20 10 -40 22"/><path d="M676 138 q-24 0 -46 8"/></g>
+<ellipse cx="660" cy="186" rx="33" ry="24" fill="#2a1115"/><ellipse cx="660" cy="188" rx="23" ry="15" fill="#c2502f"/><ellipse cx="660" cy="190" rx="13" ry="8" fill="#2a1115"/>
+<g fill="#f7e3c4"><path d="M634 182 l7 11 3 -13z"/><path d="M647 173 l4 12 5 -13z"/><path d="M664 172 l3 12 5 -11z"/><path d="M679 177 l-1 13 7 -8z"/></g>
+<path d="M0 238 C130 206 250 232 380 236 C520 240 640 214 800 232 L800 300 L0 300 Z" fill="url(#duSand)"/>
+<g fill="#f3c283" opacity=".75"><ellipse cx="452" cy="238" rx="50" ry="10"/><circle cx="404" cy="222" r="7"/><circle cx="500" cy="222" r="8"/><circle cx="418" cy="208" r="4"/><circle cx="492" cy="204" r="4"/><circle cx="516" cy="212" r="3"/></g>
+<path d="M0 268 C160 240 300 276 470 266 C610 258 700 276 800 262 L800 300 L0 300 Z" fill="#6e3523"/>
+<!-- two walkers -->
+<g fill="#2a1512"><path d="M130 252 c-3 -14 0 -22 6 -24 c6 2 9 10 6 24 z"/><circle cx="136" cy="223" r="5"/><path d="M158 256 c-3 -12 0 -19 5 -21 c5 2 8 9 5 21 z"/><circle cx="163" cy="231" r="4.4"/></g>
+<path d="M120 254 C90 262 60 258 20 272" fill="none" stroke="#f3c283" stroke-width="2.4" stroke-dasharray="3 9" stroke-linecap="round" opacity=".6"/>
+</svg>

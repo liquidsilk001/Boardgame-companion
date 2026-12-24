@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nemesis: Lockdown — จัดเกม วิธีเล่น และถามบ่อย · Table Aids</title>
+<meta name="description" content="ตัวช่วยเล่น Nemesis: Lockdown ภาษาไทย ฉบับไม่เป็นทางการ: แบ่งงานจัดเกมทำพร้อมกัน บทสอนเกมทีละช่วงพร้อมตัวอย่างรอบแรก ค้นหาคำถามเรื่องกฎ และตัวช่วย Event Phase">
+<meta name="theme-color" content="#131118">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Table Aids">
+<link rel="stylesheet" href="assets/app.css">
+<style>:root{--hue:290;--accent-d:#b47cff;--accent-l:#6b3fc4}</style>
+<script>try{var t=(localStorage.getItem('tableaids-theme')||'').replace(/"/g,'');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}</script>
+</head>
+<body data-game="nemesis-lockdown">
+<a class="skip" href="#main">ข้ามไปที่เนื้อหา</a>
+
+<!-- ============ top bar (identical on every game page except the title) ============ -->
+<header class="topbar">
+  <div class="topbar__in">
+    <a class="iconbtn" href="index.html" aria-label="เกมทั้งหมด"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg><span class="lbl">เกมทั้งหมด</span></a>
+    <p class="topbar__title"><span>Nemesis<span class="wide">: Lockdown</span></span></p>
+    <span class="topbar__spacer"></span>
+    <a class="iconbtn" data-lang-link href="nemesis-lockdown.html" lang="en" hreflang="en">English</a>
+    <button class="iconbtn" id="wakeBtn" type="button" aria-pressed="false" aria-label="เปิดหน้าจอค้างไว้" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/><path d="M6 2v2M10 2v2M14 2v2"/></svg><span class="lbl">จอไม่ดับ</span></button>
+    <button class="iconbtn" id="themeBtn" type="button" aria-label="เปลี่ยนธีม"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span class="lbl">สว่าง</span></button>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap" style="padding-bottom:0">
+  <section class="hero">
+    <img class="hero__art" src="assets/art/nemesis-lockdown.svg" alt="ฐานวิจัยบนดาวอังคารใต้ท้องฟ้าสีแดง มีสัตว์ประหลาดซุ่มอยู่ด้านหน้า" width="800" height="300">
+    <div class="hero__body">
+      <p class="eyebrow">ตัวช่วยข้างโต๊ะ · ไม่เป็นทางการ</p>
+      <h1>Nemesis: Lockdown</h1>
+      <p class="lede">เกมเอาตัวรอดสุดสยองแบบกึ่งร่วมมือ ในฐานบนดาวอังคารที่โดนสัตว์ประหลาดยึดไปแล้ว เสียงดังเรียกพวกมันมา ไฟค่อย ๆ ดับตามเวลา และมีแค่บางคนที่จะได้กลับบ้าน</p>
+      <ul class="meta">
+        <li><b>1–5</b> คน</li>
+        <li><b>90–180</b> นาที</li>
+        <li>สอนเกม <b>~15 นาที</b></li>
+        <li>Awaken Realms</li>
+        <li>คู่มือนี้เขียนสำหรับ <b>5 คน</b></li>
+      </ul>
+    </div>
+  </section>
+</div>
+
+<!-- ============ tabs (identical on every game page) ============ -->
+<nav class="tabs" aria-label="หมวด">
+  <div class="tabs__in">
+    <div class="tabs__track" role="tablist">
+      <button class="tab" role="tab" id="tab-setup" aria-controls="panel-setup" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg><span>จัดเกม</span></button>
+      <button class="tab" role="tab" id="tab-play" aria-controls="panel-play" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span class="tab__long">วิธีเล่น</span><span class="tab__short">วิธีเล่น</span></button>
+      <button class="tab" role="tab" id="tab-faq" aria-controls="panel-faq" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M9.2 9.2a3 3 0 0 1 5.6 1.3c0 2-2.8 2.5-2.8 4"/><circle cx="12" cy="17.6" r=".6" fill="currentColor"/></svg><span>ถามบ่อย</span></button>
+      <button class="tab" role="tab" id="tab-ref" aria-controls="panel-ref" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><span class="tab__long">สรุปย่อ</span><span class="tab__short">สรุปย่อ</span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<!-- ================================================================ SETUP -->
+<section class="panel" id="panel-setup" role="tabpanel" aria-labelledby="tab-setup">
+
+  <h2>จัดเกม <span class="h-note">· ไม่ถึง 10 นาที ถ้าแยกถุงไว้แล้ว</span></h2>
+  <p>Lockdown จัดเกมช้าเพราะ 2 เรื่อง คือต้องแยกชิ้นส่วนใหม่ทุกเกม และมีคนเดียวทำครบ 21 ขั้นตอนโดยที่คนอื่นนั่งดู<br>เรื่องแรกแก้ครั้งเดียวจบ (ส่วนที่ 1) เรื่องที่สองให้แบ่งเป็น 5 งานแล้วทำพร้อมกันทุกเกม (ส่วนที่ 2)</p>
+
+  <h3>ส่วนที่ 1 — แยกถุงครั้งเดียว ใช้ได้ตลอด</h3>
+  <p>แยกใส่ถุงตามชนิดไว้ครั้งเดียว ต่อไปจัดเกมก็แค่ <em>หยิบถุง เท สับ</em> ไม่ต้อง <em>นั่งแยก</em> อีก ใช้ถุงซิปเล็กก็พอ จะใช้กล่องแบ่งช่องแทนก็ได้</p>
+
+  <ul class="checklist" data-checklist="nl-prep">
+    <li><button type="button"><span class="box">✓</span><span class="txt"><strong>แผ่นห้อง "I" (ครบ 10 แผ่น)</strong> ใส่ถุงเดียวกัน ใช้ทุกแผ่นทุกเกม <strong>แผ่นห้อง "II" (ครบ 9 แผ่น)</strong> ใส่อีกถุง แต่ละเกมสุ่มใช้แค่บางแผ่น</span></button></li>
+    <li><button type="button"><span class="box">✓</span><span class="txt"><strong>ห้องที่อยู่ที่เดิมเสมอ 3 ห้อง เก็บไว้ด้วยกัน:</strong> Isolation Room (ห้องกักตัว), Repository (ห้องเก็บของ), Backup Power Supply (ห้องไฟสำรอง) วางช่องเดิมทุกเกม</span></button></li>
+    <li><button type="button"><span class="box">✓</span><span class="txt"><strong>โทเคน Exploration (สำรวจห้อง) ห้ามปนกัน</strong> แบบ <em>Underground</em> (ใต้ดิน) 20 อันแยกใส่ถุงของตัวเอง แบบ <em>Surface</em> (พื้นผิว) 10 อันเก็บไว้ต่างหาก ใช้กับกระดานอีกด้านเท่านั้น</span></button></li>
+    <li><button type="button"><span class="box">✓</span><span class="txt"><strong>ชุดหลักของถุง Intruder (สัตว์ประหลาด)</strong> นับ <code>1 Blank + 4 Larva + 1 Creeper + 1 Queen + 3 Adult</code> ใส่ถุงเดียวไว้เลย โทเคน Night Stalker ที่เหลือทั้งหมดใส่ถุงสำรองแยกไว้</span></button></li>
+    <li><button type="button"><span class="box">✓</span><span class="txt"><strong>Egg (ไข่), Carcass (ซากสัตว์ประหลาด) และตัวนับ Ammo/Injury (กระสุน/แผล)</strong> ใส่ถุงเดียวกัน เพราะวางใกล้ Intruder กับกระดาน Laboratory ทั้งหมด</span></button></li>
+    <li><button type="button"><span class="box">✓</span><span class="txt"><strong>โทเคนกองกลาง ใส่ถุงเดียวกัน:</strong> Fire (ไฟไหม้), Malfunction (ระบบเสีย), Noise (เสียงดัง), Status (สถานะ), Door (ประตู) และ Character Corpse (ศพตัวละคร)</span></button></li>
+    <li><button type="button"><span class="box">✓</span><span class="txt"><strong>โทเคนบนกระดาน ใส่ถุงเดียวกัน:</strong> Time (เวลา), Alert Procedure (แจ้งเตือนภัย), Autodestruction (ระเบิดตัวเอง), Venting (ระบายอากาศ), First Player (ผู้เล่นคนแรก), Main Gate (ประตูใหญ่), Elevator (ลิฟต์), Rover (รถสำรวจ), โทเคน Power (ไฟฟ้า) 4 อัน และโทเคน CSS (แคปซูลขนส่ง)</span></button></li>
+    <li><button type="button"><span class="box">✓</span><span class="txt"><strong>การ์ดแต่ละกอง รัดยางหรือใส่ถุงแยกกัน:</strong> Item 3 กอง (แดง เหลือง เขียว), Crafted Item, Event, Attack, Contamination, Serious Wound, Computer Action, Weakness, Help, Contingency Reference, Night Stalker Reference ส่วน<strong>โทเคน Contingency</strong> ใส่ถุงเล็กแยกไว้</span></button></li>
+    <li><button type="button"><span class="box">✓</span><span class="txt"><strong>จัดชุดตัวละคร 6 ชุด ข้อนี้ประหยัดเวลาที่สุด</strong> แต่ละถุงใส่กระดานตัวละคร กอง Action, Starting Item (ถ้ามี), Quest Item และโทเคน Knowledge ของตัวนั้น พอเลือกตัวเสร็จก็แค่หยิบถุงไป ส่วนที่เสียบ Inventory ที่มีเลข ให้เก็บกับการ์ด Help เพราะแจกตามเลขผู้เล่น ไม่ได้แจกตามตัวละคร</span></button></li>
+  </ul>
+
+  <div class="callout">
+    <span class="callout__label">ถ้าเล่นจำนวนคนเท่าเดิมทุกครั้ง</span>
+    <p>คัดกอง Objective (เป้าหมายลับ) ทั้งสองกองไว้ครั้งเดียว เอาใบที่ระบุจำนวนผู้เล่นมากกว่าโต๊ะคุณออก แล้วรัดยางไว้ ถ้าจำนวนคนไม่แน่นอน ค่อยคัดตอนจัดเกมในงานที่ 5</p>
+  </div>
+
+  <h3>ส่วนที่ 2 — ทำทุกเกม</h3>
+
+  <div class="callout callout--warn">
+    <span class="callout__label">อะไรเปลี่ยนตามจำนวนผู้เล่น</span>
+    <p>ดูแถวของโต๊ะคุณก่อนเริ่มแบ่งงาน<br>ถุง Intruder ใช้ชุดหลัก 10 อันเสมอ (<code>1 Blank, 4 Larva, 1 Creeper, 1 Queen, 3 Adult</code>) แล้วเพิ่ม Adult อีก 1 อันต่อผู้เล่น 1 คน<br>การ์ด Help, Inventory และการ์ด Reference ทั้งสองกอง ใช้เลข 1 ถึงเลขเท่าจำนวนผู้เล่น</p>
+  </div>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>ผู้เล่น</th><th>ถุง Intruder</th><th>Contingency (แผนฉุกเฉิน) คนละ</th><th>Objective คนละ</th></tr></thead>
+      <tbody>
+        <tr><td>1 (เล่นเดี่ยว)</td><td><b>11</b> โทเคน</td><td><b>2</b></td><td>2 ใบจากกอง <b>Solo/Coop</b></td></tr>
+        <tr><td>2</td><td><b>12</b> โทเคน</td><td><b>2</b></td><td>1 Corporate + 1 Personal</td></tr>
+        <tr><td>3</td><td><b>13</b> โทเคน</td><td>1</td><td>1 Corporate + 1 Personal</td></tr>
+        <tr><td>4</td><td><b>14</b> โทเคน</td><td>1</td><td>1 Corporate + 1 Personal</td></tr>
+        <tr class="hl"><td>5</td><td><b>15</b> โทเคน</td><td>1</td><td>1 Corporate + 1 Personal</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>กอง Objective:</strong> ก่อนแจก ให้เอาใบที่ระบุจำนวนผู้เล่น <em>มากกว่า</em> โต๊ะคุณออกจาก<strong>ทั้งสองกอง</strong><br><strong>เฉพาะเล่นเดี่ยว:</strong> ลดตัวนับไอเทมของทุกห้องเหลือครึ่งเดียว ปัดขึ้น</p>
+
+  <p><strong>วางกระดานก่อน</strong> ใช้ด้านพื้นฐาน ลูกศรแดงอยู่มุมซ้ายบน จากนั้นเริ่มทั้ง 5 งานพร้อมกันได้เลย แต่ละงานใช้ของคนละชุด ไม่มีใครต้องรอใคร</p>
+
+  <div class="lanes">
+    <div class="lane">
+      <div class="lane__head"><span class="lane__n">งานที่ 1</span><span class="lane__title">ห้อง</span></div>
+      <p class="lane__who">ขั้นตอน 2–5 · งานยาวที่สุด ให้คนที่มือไวที่สุดทำ</p>
+      <p>วางห้องประจำที่ก่อน: Isolation Room <strong>หงายด้านที่ไม่มีแอ็กชัน</strong>, Repository และ Backup Power Supply<br>สับแผ่น "II" แบบคว่ำ วางช่อง <strong>II</strong> ช่องละแผ่น ที่เหลือเก็บลงกล่อง<br>วางแผ่น "I" ทุกแผ่นแบบคว่ำลงช่อง <strong>I</strong><br>สุดท้าย วางโทเคน Exploration แบบ Underground คว่ำไว้บนห้องที่คว่ำอยู่ ห้องละอัน</p>
+    </div>
+    <div class="lane">
+      <div class="lane__head"><span class="lane__n">งานที่ 2</span><span class="lane__title">โทเคนบนกระดานและเวลา</span></div>
+      <p class="lane__who">ขั้นตอน 6–8, 13–14</p>
+      <p>วาง Elevator, Main Gate และ Rover<br>สับโทเคน Power แล้ววางช่อง Section (โซน) ช่องละอัน กับบน Elevator อีกอัน <strong>เลข 1 และ 2 หงายด้านน้ำเงิน เลข 3 และ 4 หงายด้านแดง</strong><br>วางโทเคน CSS แบบคว่ำ ช่อง CSS บนแถบเวลา (Time track) ช่องละอัน อันสุดท้ายที่เหลือเก็บลงกล่อง<br>วางโทเคน Alert, Autodestruction และ Venting ไว้ข้างกระดาน<br><strong>วาง Time token หงายด้านแดงที่ช่องที่ 15 (ช่องสีเขียว)</strong></p>
+    </div>
+    <div class="lane">
+      <div class="lane__head"><span class="lane__n">งานที่ 3</span><span class="lane__title">Intruder และห้องแล็บ</span></div>
+      <p class="lane__who">ขั้นตอน 9–10</p>
+      <p>เอากระดาน Laboratory (ห้องแล็บ) ออกมา วาง <strong>Egg 5 อัน</strong>ในช่อง Nest (รัง)<br>สุ่ม<strong>การ์ด Weakness (จุดอ่อน) 3 ใบ</strong> ใบซ้ายสุดหงาย ที่เหลือคว่ำ<br>จัดถุง Intruder: ชุดหลัก <strong>บวก Adult ตามตารางข้างบน</strong><br>วางโทเคนสำรองกับ Carcass ไว้ข้างกระดาน</p>
+    </div>
+    <div class="lane">
+      <div class="lane__head"><span class="lane__n">งานที่ 4</span><span class="lane__title">กองการ์ดและกองกลาง</span></div>
+      <p class="lane__who">ขั้นตอน 11–12</p>
+      <p>สับแล้ววาง: Item 3 กอง, Event, Attack, Contamination, Serious Wound<br>วางกอง Computer Action ในช่องของมัน <strong>หงายใบบนสุด</strong> ถ้าเป็น Lock-down ให้เปิดใบถัดไปแทน แล้วสับ Lock-down กลับเข้ากอง<br>วาง Crafted Item ข้างกอง Item และวาง Scanner (เครื่องสแกน) ข้างกอง Contamination<br>จากนั้นวางโทเคนกองกลางกับลูกเต๋า: Combat 2 ลูก, Noise 2 ลูก, Advantage 2 ลูก</p>
+    </div>
+    <div class="lane">
+      <div class="lane__head"><span class="lane__n">งานที่ 5</span><span class="lane__title">การ์ดของผู้เล่น</span></div>
+      <p class="lane__who">ขั้นตอน 15–18</p>
+      <p>สุ่มแจก<strong>การ์ด Help</strong> คนละใบ เลขบนการ์ดคือเลขผู้เล่น แล้วแจก <strong>Inventory</strong> เลขเดียวกัน พร้อม Contingency Reference และ Night Stalker Reference<br>คัดกอง Objective ทั้งสองกอง แล้วแจกคนละ <strong>1 Corporate (ของบริษัท) + 1 Personal (ส่วนตัว)</strong> ห้ามให้ใครเห็น<br>สับโทเคน Contingency แล้วแจกตามตารางข้างบน <strong>วางคว่ำ 1 อันในช่อง Active Contingency</strong> ที่เหลือวางใน Neutral Pool (กองกลาง) ข้าง Alert Room</p>
+    </div>
+  </div>
+  <p class="muted">คนไม่ถึงห้า? ให้คนเดียวทำงานสั้น ๆ ควบกัน<br>4 คน: คนหนึ่งทำงาน 2 + 4<br>3 คน: แบ่งเป็นงาน 1 · 2 + 4 · 3 + 5<br>2 คน: แบ่งเป็นงาน 1 + 2 + 4 กับ 3 + 5</p>
+
+  <div class="callout">
+    <span class="callout__label">แล้วทำพร้อมกันทั้งโต๊ะ — ประมาณ 90 วินาที</span>
+    <ol>
+      <li><strong>เลือกตัวละคร (ขั้นตอน 19)</strong> ตามลำดับเลขผู้เล่น สับการ์ดเลือกตัว 6 ใบ ผู้เล่น 1 จั่ว 2 ใบ เก็บ 1 ใบ สับอีกใบกลับ แล้วต่อด้วยผู้เล่น 2 ไปเรื่อย ๆ ดู Objective ของตัวเองก่อนเลือก เพราะแจกมาก่อนแล้ว จะได้เลือกตัวที่เข้ากัน</li>
+      <li><strong>หยิบชุดของตัวเอง (ขั้นตอน 20)</strong> ทำพร้อมกันได้ทุกคน<br>สับกอง Action วางคว่ำไว้ทางซ้ายของกระดานตัวละคร<br>Starting Item (ถ้ามี) ใส่ช่องมือ พร้อม Ammo เต็มความจุ<br>Quest Item วางแนวนอนข้างกระดาน แปลว่ายังใช้ไม่ได้<br>โทเคน Knowledge (ความรู้) วางบนกระดาน Laboratory หงายด้านที่ยังไม่ทำงาน: <strong>Nemesis Survivors ช่อง 3 ส่วน Facility Workers ช่อง 1</strong></li>
+      <li><strong>ฟิกเกอร์:</strong> กลุ่ม Nemesis Survivors (Survivor กับ Lab Rat) เริ่มที่ <strong>Isolation Room</strong> ส่วนกลุ่ม Facility Workers เริ่มที่ <strong>Repository</strong></li>
+      <li><strong>ให้ First Player token</strong> กับผู้เล่น 1 (ขั้นตอน 21) เสร็จแล้ว</li>
+    </ol>
+  </div>
+
+  <div class="callout">
+    <span class="callout__label">เก็บดี ๆ เกมหน้าจัดเร็ว</span>
+    <p>เก็บย้อนตามส่วนที่ 1: การ์ดรัดยางคืนทุกกอง โทเคนลงถุงตามชนิด จัดชุดตัวละครคืนครบหกชุด แยก Exploration แบบ Underground กับ Surface และนับชุดหลักของ Intruder ให้ครบ (Adult ที่เกินใส่ถุงสำรอง)<br>เสียเวลาตอนนี้แค่สองนาที เกมหน้าจัดเสร็จในสิบนาที</p>
+  </div>
+
+</section>
+
+<!-- ================================================================ TEACH -->
+<section class="panel" id="panel-play" role="tabpanel" aria-labelledby="tab-play" hidden>
+
+  <h2>วิธีเล่น</h2>
+  <p class="teachmeta"><span>⏱ สอนประมาณ 15 นาทีก่อนรอบ 1 แล้วค่อยสอนเพิ่มครั้งละนาทีตอนเจอเรื่องใหม่</span><span>✋ เปิดตัวช่วย Event Phase ในแท็บสรุปย่อรอไว้ ใช้ตอนจบรอบ 1</span></p>
+
+  <ul class="overview" aria-label="สรุปเกมใน 60 วินาที">
+    <li><span class="overview__k">เป้าหมาย</span>ทำ <strong>Objective (เป้าหมายลับ) 1 ใบ</strong>ให้สำเร็จ และ<strong>หนีรอดออกไปให้ได้</strong> ทาง Isolation Room (ห้องกักตัว), Cargo Pod (แคปซูลขนส่ง) หรือ Bunker (หลุมหลบภัย)</li>
+    <li><span class="overview__k">หนึ่งรอบ</span>ผลัดกันเล่นเทิร์นละ <strong>2 แอ็กชัน</strong> จนทุกคนผ่านหมด แล้วเข้า <strong>Event Phase (ช่วงเหตุการณ์)</strong>: สัตว์ประหลาดโจมตีและเดิน แล้วเวลาก็ลดลง</li>
+    <li><span class="overview__k">เกมจบเมื่อ</span><strong>เวลาหมด</strong>, ฐาน<strong>ระเบิด</strong> หรือตัวละครทุกตัวหนีไปแล้วหรือตายหมด</li>
+  </ul>
+
+  <p>ข้อความในกล่องคำพูดมีไว้อ่านให้เพื่อนฟัง ส่วนข้อความสีจางใต้กล่องเป็นโน้ตสำหรับคนสอน<br>การสอนแบ่งเป็นสองช่วง ช่วงแรกสอนแค่พอให้เล่นรอบ 1 ได้ ที่เหลือสอน<strong>ตอนที่เรื่องนั้นเกิดขึ้นครั้งแรก</strong></p>
+
+  <div class="callout">
+    <span class="callout__label">ช่วงที่ 1 · ก่อนเริ่มรอบ 1</span>
+    <p>สอนแค่สิ่งที่ต้องรู้เพื่อเล่นเทิร์นแรก ใช้เวลาประมาณ 12 นาที</p>
+  </div>
+
+  <h3 class="beat"><span class="beat__n">1</span>เปิดเรื่อง <span class="h-note">30 วินาที</span></h3>
+  <p class="say">“เราติดอยู่ในฐานวิจัยบนดาวอังคาร ที่นี่โดนสัตว์ประหลาดยึดไปแล้ว เราต้องช่วยกัน ไม่งั้นโดนมันฆ่าหมดแน่ แต่ทุกคนมีเป้าหมายลับของตัวเอง และจะมีแค่บางคนที่รอดออกไปได้ จะชนะคนเดียว ชนะด้วยกัน หรือตายหมดก็ได้ทั้งนั้น แผนที่คิดมาดีแค่ไหนก็พังได้ ไม่ต้องตกใจ เกมนี้มันเป็นแบบนี้แหละ”</p>
+  <p class="why">บอกตั้งแต่แรกว่านี่ไม่ใช่เกมร่วมมือกันเต็มตัว และการตายเป็นเรื่องปกติ ตายก็สนุกได้</p>
+
+  <h3 class="beat"><span class="beat__n">2</span>ชนะยังไง และมีเวลาแค่ไหน</h3>
+  <p class="say">“จะชนะต้องทำให้ได้สองอย่าง คือทำ Objective ลับของตัวเองให้สำเร็จ แล้วก็ต้องรอด รอดแปลว่าหาทางออกให้ได้ จะล็อกตัวเองใน Isolation Room ก็ได้ ขึ้น Cargo Pod ก็ได้ หรือหนีไป Bunker ก็ได้ ใครตายก็หมดสิทธิ์ชนะ ส่วน Time token (ตัวนับเวลา) อันนี้ขยับทุกรอบ พอเวลาหมด บริษัทจะกวาดล้างทั้งฐาน ใครยังอยู่ข้างในตายหมด”</p>
+  <p class="why">ชี้ทางออกทั้งสามทางบนกระดาน แล้วชี้ Time token รายละเอียดเอาไว้บอกตอนมีคนจะหนี</p>
+
+  <h3 class="beat"><span class="beat__n">3</span>หนึ่งรอบเล่นยังไง และการ์ดในมือ <span class="h-note">หัวใจของการเล่น</span></h3>
+  <p class="say">“เริ่มรอบ ทุกคนจั่วการ์ดให้ครบ 5 ใบ แล้ววนเล่นรอบโต๊ะ เทิร์นละสองแอ็กชัน วนไปเรื่อย ๆ จนทุกคนผ่านหมด การ์ดในมือเป็นทั้งท่าที่เราทำได้ <em>และ</em>เป็นค่าใช้จ่ายด้วย เพราะแอ็กชันส่วนใหญ่ต้องทิ้งการ์ดจ่าย ถ้าใช้จนหมดมือ พอสัตว์ประหลาดโผล่มาจะลำบากมาก”</p>
+  <p class="say">“ถ้าเทิร์นไหนทำแค่แอ็กชันเดียว แอ็กชันที่สองจะถือว่าผ่าน พอผ่านแล้วก็จบรอบของเรา ตอนผ่านจะทิ้งการ์ดที่ไม่อยากได้กี่ใบก็ได้”</p>
+  <p class="why">จำนวนการ์ดในมือสำคัญสองทาง คือใช้จ่ายค่าแอ็กชัน และช่วยป้องกันตัวตอนเจอสัตว์ประหลาด (ข้อ 5) พูดไว้ก่อนเลย เดี๋ยวเพื่อนจะเข้าใจเอง</p>
+
+  <h3 class="beat"><span class="beat__n">4</span>แอ็กชันที่จะได้ใช้ก่อน</h3>
+  <ul>
+    <li><strong>Move (เดิน)</strong> จ่ายการ์ด 1 ใบ — เดินไปห้องที่ติดกัน ถ้าห้องยังคว่ำอยู่ ให้หงาย แล้วทำตามโทเคน Exploration (สำรวจ) ของห้องนั้น</li>
+    <li><strong>Careful Move (เดินเบา ๆ)</strong> จ่ายการ์ด 2 ใบ (เช็กค่านี้บนแผ่นของคุณอีกที) — เดินเหมือนกัน แต่ไม่ต้องทอยเต๋า Noise (เสียงดัง) ให้ <em>เลือกเอง</em> ว่าจะวาง Noise ในทางเดินไหน</li>
+    <li><strong>Search (ค้นหา)</strong> ใช้การ์ด Search ของคุณ — จั่วไอเทม 2 ใบตามสีของห้อง เก็บ 1 ใบ</li>
+    <li><strong>แอ็กชันของห้อง</strong> — พิมพ์อยู่บนแผ่นห้อง ไปยืนห้องไหนค่อยอ่านห้องนั้น</li>
+  </ul>
+  <p class="say">“บนการ์ดกับไอเทมยังมีแอ็กชันอื่นอีก แต่รอบแรกส่วนใหญ่ก็แค่เดิน ค้นหา แล้วก็ใช้แอ็กชันของห้อง ที่เหลืออ่านการ์ดของตัวเองไปเรื่อย ๆ ได้เลย”</p>
+  <p class="why">ไม่ต้องอธิบายการ์ด Action ทุกใบ เรื่องยิงกับสู้ระยะประชิด รอให้มีตัวให้ยิงก่อนค่อยสอน</p>
+
+  <h3 class="beat"><span class="beat__n">5</span>เสียงเรียกสัตว์ประหลาด (Noise) <span class="h-note">หัวใจของเกม</span></h3>
+  <p class="say">“ถ้าเดินเข้าห้องที่ไม่มีใครอยู่ ต้องทอยเต๋า Noise ออก 1 ถึง 4 ให้วาง Noise ในทางเดินเลขนั้น ทางเดินหนึ่งมี Noise ได้แค่อันเดียว ถ้าต้องวางอันที่สองเมื่อไหร่ นั่นคือ Encounter (เจอสัตว์ประหลาด) จะมีตัวอะไรสักอย่างโผล่จากถุงมาหาเราทันที”</p>
+  <p class="say">“ถ้าออก Danger (อันตราย) สัตว์ประหลาดที่อยู่ใกล้จะวิ่งเข้ามาหา ถ้าออก Silence (เงียบ) ก็โชคดีไป แล้วตอนที่สัตว์ประหลาดโผล่มา ให้เทียบเลขของมันกับจำนวนการ์ดในมือเรา ถ้าการ์ดเราน้อยกว่า มันได้โจมตีฟรีหนึ่งครั้ง”</p>
+  <p class="why">จำง่าย ๆ ว่า เสียงสะสมไปเรื่อย ๆ แล้วคนที่มาทีหลังจะโดน ถ้าเดินเข้าห้องที่มีตัวละครอื่นหรือสัตว์ประหลาดอยู่แล้ว ไม่ต้องทอยเลย</p>
+
+  <h3 class="beat"><span class="beat__n">6</span>ความลับของแต่ละคน</h3>
+  <p class="say">“ตอนนี้ทุกคนมี Objective คนละสองใบ ใบหนึ่งคือ Corporate ของบริษัท อีกใบคือ Personal ของตัวเราเอง พอสัตว์ประหลาดตัวแรกโผล่บนกระดาน ทุกคนต้องแอบเลือกเก็บใบเดียว แล้วทิ้งอีกใบ บางใบทำให้เราต้องเป็นศัตรูกับคนอื่นนะ”</p>
+  <p class="say">“แล้วทุกคนมีโทเคน Contingency (แผนฉุกเฉินของบริษัท) ด้วย ตอนนี้ยังไม่ต้องสนใจ มันสำคัญตอนจบเกม ถึงตอนนั้นเดี๋ยวอธิบายให้”</p>
+  <p class="why">เกมแรกบอกเพื่อนได้เลยว่าเล่นช่วยกันเป็นหลักก็ได้ เรื่องหักหลังเก็บไว้เกมหน้า</p>
+
+  <h3>รอบแรก ทีละขั้น</h3>
+  <p>เดินตามตัวอย่างนี้บนกระดานจริง ตัวอย่างเป็นของผู้เล่น 1<br>คนอื่นก็ทำแบบเดียวกันในเทิร์นของตัวเอง</p>
+  <ol class="steps">
+    <li><strong>จั่วให้ครบ 5 ใบ</strong> ใครเริ่มใน Isolation Room จั่วให้ครบ <strong>6</strong> ใบ โบนัสของห้องนี้ใช้ได้ตั้งแต่รอบ 1<br>ส่วน First Player token ยังไม่ต้องส่งต่อในรอบ 1</li>
+    <li><strong>ผู้เล่น 1 แอ็กชัน 1: Move</strong> ทิ้งการ์ด 1 ใบ แล้วเดินเข้าห้องคว่ำที่อยู่ติดกัน หงายแผ่นห้อง เปิดโทเคน Exploration ได้ <em>ไอเทม 3 ชิ้น</em> กับ <em>Door (ประตู)</em> หมุนแผ่นห้องให้เลข 3 ตรงกับตัวนับไอเทม แล้ววางประตูปิดในทางเดินที่เพิ่งเดินผ่านมา</li>
+    <li><strong>ทอยเต๋า Noise</strong> ห้องนี้ไม่มีใครอยู่ จึงต้องทอย ได้ 3 ให้วาง Noise ในทางเดินเลข 3 ของห้อง ถ้าทางเดิน 3 มี Noise อยู่แล้ว จะกลายเป็น Encounter แทน</li>
+    <li><strong>ผู้เล่น 1 แอ็กชัน 2: Search</strong> เล่นการ์ด Search (และจ่ายค่าของมัน) ลดตัวนับไอเทมจาก 3 เหลือ 2 จั่วไอเทม 2 ใบตามสีของห้อง เก็บ 1 ใบ อีกใบวางไว้ใต้กอง</li>
+    <li><strong>คนอื่นเล่นเทิร์นของตัวเอง</strong> วนตามเข็มนาฬิกา แล้วกลับมาที่ผู้เล่น 1 ซึ่งเหลือการ์ดแค่ 2 ใบ เลยขอผ่าน ทิ้งการ์ดที่ไม่อยากได้ แล้วพลิกการ์ด Help เป็นด้าน Pass (ผ่าน)</li>
+    <li><strong>เกิด Encounter</strong> ผู้เล่น 3 เข้าห้องที่ไม่มีใครอยู่ ทอยได้ 2 แต่ทางเดิน 2 มี Noise อยู่แล้ว<br>เก็บ Noise ออกจากทางเดินทุกเส้นของห้องนั้น แล้วจั่วโทเคน Intruder (สัตว์ประหลาด) ได้ Adult (ตัวเต็มวัย) มีเลข 2 กับ 3 Section (โซน) นี้มีไฟ จึงใช้เลขน้อยคือ 2<br>ผู้เล่น 3 มีการ์ดในมือ 1 ใบ น้อยกว่า 2 ตัว Adult จึงได้ Surprise Attack (โจมตีทีเผลอ) ให้สอนช่วงที่ 2 · A ตอนนี้เลย</li>
+    <li><strong>ทุกคนผ่านแล้ว → Event Phase</strong> เปิดตัวช่วยในแท็บสรุปย่อ แล้วกดไปทีละขั้นจนครบเจ็ดขั้น: ปล่อย CSS pod, เลื่อน Time token ไปทางขวาหนึ่งช่อง (ดูว่าข้ามจุดไฟดับไหม), เก็บ Noise ในโซนที่มีไฟ, Intruder โจมตี (Adult ของผู้เล่น 3 โจมตี), ความเสียหายจาก Fire, เปิดการ์ด Event หนึ่งใบ (Intruder เดิน แล้วทำตามผลการ์ด) และจั่วจากถุง Intruder หนึ่งครั้ง</li>
+    <li><strong>เริ่มรอบใหม่</strong> จั่วให้ครบ 5 ใบอีกครั้ง แล้วส่ง First Player token ให้คนทางซ้าย</li>
+  </ol>
+
+  <div class="callout">
+    <span class="callout__label">ช่วงที่ 2 · สอนตอนเกิดขึ้นครั้งแรก</span>
+    <p>หยุดเกมแป๊บหนึ่ง อ่านให้ฟัง แล้วเล่นต่อ แต่ละเรื่องใช้ไม่ถึงหนึ่งนาที</p>
+  </div>
+
+  <h3 class="beat"><span class="beat__n">A</span>Encounter ครั้งแรก <span class="h-note">สัตว์ประหลาดโผล่มา</span></h3>
+  <p class="say">“หยุดก่อน สัตว์ประหลาดตัวแรกมาแล้ว ทุกคนแอบทิ้ง Objective หนึ่งใบจากสองใบเดี๋ยวนี้เลย เสร็จแล้วเก็บ Noise รอบห้องนี้ออกให้หมด จั่วโทเคนจากถุง แล้ววางตัวนั้นลงมา ทีนี้เทียบเลขของมันกับการ์ดในมือ ถ้าโซนนี้มีไฟใช้เลขสีน้ำเงิน ถ้ามืดใช้เลขสีแดง ถ้าการ์ดในมือน้อยกว่าเลขนั้น มันโจมตีทันที”</p>
+  <p class="why">ถ้าจั่วได้ Blank (โทเคนเปล่า) แปลว่าไม่มีตัวโผล่มา ให้วาง Noise ในทางเดินทุกเส้นรอบห้องแทน</p>
+
+  <h3 class="beat"><span class="beat__n">B</span>Intruder โจมตีครั้งแรก</h3>
+  <p class="say">“เวลาสัตว์ประหลาดโจมตี ให้จั่วการ์ด Attack ถ้าสัญลักษณ์ตรงกับตัวที่โจมตี เราโดนตามที่การ์ดบอก อาจเป็นแผล เป็น Contamination (ปนเปื้อน) หรือแย่กว่านั้น ถ้าไม่ตรงก็พลาด ถ้าอยู่ในที่มืด บางใบจะแรงขึ้นอีก แล้วถ้าอยู่กันหลายคนในห้อง มันจะเลือกคนที่มีการ์ด Action ในมือน้อยที่สุด”</p>
+  <p class="why">Larva (ตัวอ่อน) ไม่ต้องจั่วการ์ด มันปีนขึ้นมาอยู่บนกระดานตัวละครของคุณ แล้วคุณได้การ์ด Contamination 1 ใบ</p>
+
+  <h3 class="beat"><span class="beat__n">C</span>สู้ครั้งแรก <span class="h-note">และทำไมปกติไม่ควรสู้</span></h3>
+  <p class="say">“จะยิง ต้องจ่าย Ammo (กระสุน) 1 แล้วทอยเต๋า ถ้าโซนนี้มีไฟ ได้ใช้เต๋า Advantage ที่ดีกว่า ถ้าจะสู้ระยะประชิด แค่ลองก็ได้การ์ด Contamination หนึ่งใบแล้ว แถมถ้าพลาดก็ได้ Serious Wound (แผลหนัก) เราไม่มีทางรู้ว่าสัตว์ประหลาดเหลือเลือดเท่าไหร่ ทุกครั้งที่ตีโดน ให้จั่วการ์ดหนึ่งใบ แล้วเอาเลขหยดเลือดมาเทียบกับแผลที่มันโดนไปแล้ว บางทีมันก็หนีไปเฉย ๆ”</p>
+  <p class="say">“เกมนี้ไม่ใช่เกมไล่ฆ่าสัตว์ประหลาดนะ สู้เฉพาะตอนจนมุมก็พอ”</p>
+  <p class="why">ย้ำเรื่องนี้ให้ชัด ไม่งั้นเพื่อนจะยิงจนกระสุนหมดเพราะอยากเคลียร์ห้อง</p>
+
+  <h3 class="beat"><span class="beat__n">D</span>หนีจากการต่อสู้ครั้งแรก</h3>
+  <p class="say">“ถ้าเดินออกจากห้องที่มีสัตว์ประหลาด เรียกว่า Escape (หนี) ก่อนออกไป ทุกตัวในห้องจะโจมตีเราตัวละครั้ง ถ้ายังไม่ตายก็เดินออกไปได้ตามปกติ”</p>
+
+  <h3 class="beat"><span class="beat__n">E</span>เจ็บตัวครั้งแรก</h3>
+  <p class="say">“Light Wound (แผลเบา) นับบนแถบนี้ พอโดนครั้งที่สาม จะกลายเป็นการ์ด Serious Wound ที่มีผลแย่ ๆ ติดตัว เรามี Serious Wound ได้สามใบ ถ้าครบสามแล้วโดนแผลอะไรอีกแม้แต่นิดเดียว ตายเลย ถ้าทำแผลแล้ว ผลแย่ ๆ จะหายไป แต่ยังนับเป็นแผลอยู่”</p>
+
+  <h3 class="beat"><span class="beat__n">F</span>ได้การ์ด Contamination ครั้งแรก</h3>
+  <p class="say">“การ์ด Contamination ใส่ในกองทิ้งของเรา แล้วเดี๋ยวมันก็วนกลับขึ้นมือ เอาไปจ่ายค่าอะไรไม่ได้เลย แต่ตอนสัตว์ประหลาดเทียบจำนวนการ์ดในมือ มันนับด้วยนะ บางใบซ่อนคำว่า INFECTED (ติดเชื้อ) ไว้ ต้องสแกนถึงจะเห็น ถ้าติดเชื้อ แปลว่ามีตัวอ่อนอยู่ในตัวเรา ถ้าติดซ้ำอีกครั้งก็ตาย ตอนจบเกมทุกคนโดนตรวจหมด เพราะฉะนั้นรักษาให้หายก่อนหนีออกไป”</p>
+  <p class="why">ไม่ต้องไล่บอกวิธีรักษาทั้งหมด Decon Room (ห้องล้างสารปนเปื้อน), Surgery (ห้องผ่าตัด) และไอเทมบางชิ้นช่วยได้ เดี๋ยวเพื่อนก็เจอเอง</p>
+
+  <h3 class="beat"><span class="beat__n">G</span>Fire, Malfunction, Slime ครั้งแรก</h3>
+  <p class="say">“Fire (ไฟไหม้): ถ้าจบเทิร์นในห้องที่ไฟไหม้ โดน Light Wound หนึ่งแผล ส่วนสัตว์ประหลาดในห้องนั้นก็โดนไฟทุก Event Phase เหมือนกัน Malfunction (ระบบเสีย): แอ็กชันของห้องกับคอมพิวเตอร์ใช้ไม่ได้ แต่ยังค้นหาได้อยู่ ถ้าไฟไหม้หรือระบบเสียมากเกินไป ทั้งฐานจะระเบิด”</p>
+  <p class="say">“ถ้าโดน Slime (เมือก) ติดตัว ทุกครั้งที่ออก Silence จะกลายเป็น Danger จนกว่าจะล้างออก”</p>
+
+  <h3 class="beat"><span class="beat__n">H</span>ไฟฟ้าและ Darkness (ความมืด) <span class="h-note">ตอนมีคนอยู่ในที่มืดครั้งแรก หรือตอนไฟดับ</span></h3>
+  <p class="say">“ฐานแบ่งเป็น Section หรือโซน แต่ละโซนมีไฟของตัวเอง โซนที่มีไฟ ยิงได้เต๋าที่ดีกว่า ใช้คอมพิวเตอร์ได้ แล้วเสียงในทางเดินก็เงียบลงทุกรอบ ส่วนโซนที่มืด ต้องใช้เลขสีแดงของสัตว์ประหลาดซึ่งสูงกว่า ไฟจะค่อย ๆ ดับเมื่อเวลาผ่านจุดพวกนี้ ห้อง Backup Power Supply (ห้องไฟสำรอง) เปิดไฟกลับมาได้ชั่วคราว”</p>
+  <p class="why">ถ้าเพื่อนเริ่มงง บอกแค่ว่า “มีไฟปลอดภัยกว่า มืดน่ากลัวกว่า แล้วไฟกำลังจะดับไปเรื่อย ๆ” เรื่องคอมพิวเตอร์ค่อยสอนตอนมีคนไปยืนตรงนั้น</p>
+
+  <h3 class="beat"><span class="beat__n">I</span>มีคนตายครั้งแรก</h3>
+  <p class="say">“พอมีคนตายคนแรก Main Gate (ประตูใหญ่) จะเปิด นั่นคือทางไป Bunker โทเคน Contingency ของคนที่ตาย เอาไปไว้กองกลางข้าง Alert Room คนที่ตายแล้วยังนั่งช่วยแนะนำเพื่อนได้อยู่”</p>
+
+  <h3 class="beat"><span class="beat__n">J</span>หนีออกจากฐาน <span class="h-note">ตอนมีคนกำลังไปทางออก</span></h3>
+  <p class="say">“Isolation Room เปิดเมื่อ Time token ถึงช่องสีขาว หรือเมื่อมีคนเริ่ม Alert Procedure (แจ้งเตือนภัย) จะล็อกตัวเองข้างในต้องทอย Noise ถ้าไม่มีอะไรโผล่มาก็ปลอดภัยจากการกวาดล้าง แต่ถ้าฐานระเบิด ก็ไม่รอดนะ”</p>
+  <p class="say">“Cargo Pod ต้องไปที่ห้อง CSS ตอนที่ Time token อยู่บนโทเคน CSS แล้วปีนเข้าไป ทิ้งการ์ดทั้งมือแล้วผ่าน พอถึง Event Phase แคปซูลอาจจะปล่อยตัว ถ้าไม่ปล่อย เราจะโดนดีดกลับออกมาพร้อม Serious Wound”</p>
+  <p class="say">“Bunker ต้องไปที่ Exit Room (ห้องทางออก) โดยที่ Main Gate เปิดอยู่ และไม่มีสัตว์ประหลาดอยู่ด้วย จะขับ Rover (รถสำรวจ) ออกไปก็ได้ หรือใส่ Enviro-Suit (ชุดป้องกัน) แล้วทอย Noise ก่อน ถ้าผ่านก็เดินออกไปได้”</p>
+  <p class="why">ออกไปแล้วหรือตายแล้ว ก็รอจนจบเกม ถ้า Objective ยังไม่สำเร็จแน่ ๆ รีบหนีไปก่อนก็ไม่ชนะ</p>
+
+  <h3 class="beat"><span class="beat__n">K</span>Autodestruction, Alert Procedure</h3>
+  <p class="say">“มีคนเปิด Autodestruction (ระบบระเบิดตัวเอง) แล้ว มันจะนับถอยหลังบนแถบเวลาเป็นสองช่วง ตอนยังเป็นสีเหลือง ไปหยุดได้ที่ Power Generator (ห้องเครื่องปั่นไฟ) แต่พอเป็นสีแดงแล้ว หยุดไม่ได้อีก Main Gate จะเปิด แล้วพอเวลาไปถึงมัน ทุกคนที่ยังอยู่ข้างในตายหมด อยู่ใน Isolation Room ก็ไม่รอด”</p>
+  <p class="say">“ส่วน Alert Procedure ทำให้เกมจบเร็วขึ้น เวลาที่เหลือจะหายไปประมาณครึ่งหนึ่ง แต่ Isolation Room จะเปิดทันที”</p>
+
+  <h3 class="beat"><span class="beat__n">L</span>จบเกม</h3>
+  <p class="say">“ตอนจบเราจะตรวจสามอย่าง ตามลำดับนี้ อย่างแรก เปิด Active Contingency คือแผนฉุกเฉินที่ใช้จริง มันอาจฆ่าคนที่รอดมาแล้วบางคน อย่างที่สอง ตรวจการปนเปื้อน ใครมีการ์ด INFECTED หรือมีตัวอ่อน ให้สับการ์ดทั้งหมดแล้วจั่ว 4 ใบ ถ้ามี Contamination แม้แต่ใบเดียวก็ตาย อย่างที่สาม คนที่ยังรอดเปิด Objective ใครผ่านครบสามอย่าง คนนั้นชนะ”</p>
+  <p class="why">ตอนนี้ค่อยอธิบายว่าโทเคน Contingency สำคัญยังไง ถ้าสืบได้ว่าอันไหนคืออันที่ใช้จริง ก็หาทางป้องกันตัวได้ทัน เรื่องนี้แหละที่ทำให้อยากเล่นเกมที่สอง</p>
+
+  <div class="grid2" style="margin-top:28px">
+    <div class="card">
+      <h3>เคล็ดลับสำหรับเกมแรก</h3>
+      <ul>
+        <li><strong>เล่นสบาย ๆ เอาตัวรอดเป็นหลัก</strong> ให้คุ้นกับเรื่อง Noise การต่อสู้ และ Contamination ก่อน ค่อยคิดเรื่องแกล้งกันจริงจัง</li>
+        <li><strong>ท่องสามข้อนี้ไว้:</strong> <em>เสียงคือศัตรู</em>, <em>ไม่จนตรอก อย่าสู้ระยะประชิด</em>, <em>ใกล้สัตว์ประหลาด ดูจำนวนการ์ดในมือให้ดี</em></li>
+        <li><strong>ไปถึงห้องไหนค่อยอ่านห้องนั้น</strong> Laboratory, Decon Room, Power Generator ไว้อธิบายตอนไปถึง ไม่ต้องบอกตั้งแต่ต้น</li>
+        <li><strong>ตั้งคนหนึ่งเป็นคนดูเวลา</strong> ให้ถือตัวช่วย Event Phase ขั้นที่ลืมกันบ่อยที่สุดคือเลื่อน Time token กับเช็กว่าไฟดับไหม</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>เรื่องที่ยังไม่ต้องสอน</h3>
+      <ul class="pills">
+        <li>Technical Corridors (ทางเดินซ่อมบำรุง)</li>
+        <li>Door (ประตู)</li>
+        <li>โทเคน Exploration ทุกแบบ</li>
+        <li>Knowledge และ Weakness</li>
+        <li>Craft และ Quest Item</li>
+        <li>Nest (รัง) และ Egg (ไข่)</li>
+        <li>Elevator (ลิฟต์)</li>
+        <li>รายการ Computer Action</li>
+        <li>การ์ด Interruption (ขัดจังหวะ)</li>
+        <li>Intruder ถอยหนี (Retreat)</li>
+      </ul>
+      <p class="why" style="margin-bottom:0">ถ้ารอให้เจอบนกระดานก่อน แต่ละเรื่องอธิบายแค่ประโยคเดียวก็จบ ถ้าพูดตอนนี้มีแต่จะงง</p>
+    </div>
+  </div>
+
+</section>
+
+<!-- ================================================================ FAQ -->
+<section class="panel" id="panel-faq" role="tabpanel" aria-labelledby="tab-faq" hidden>
+  <h2>ถามบ่อย</h2>
+  <p>กฎที่คนเล่นเถียงกันบ่อยจริง ๆ พิมพ์คำที่อยากหาได้ทั้งไทยและอังกฤษ ถ้าพิมพ์หลายคำให้เว้นวรรค สลับลำดับได้</p>
+  <div class="faqbar">
+    <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span class="sr-only">ค้นหาในถามบ่อย</span><input id="faqSearch" type="search" placeholder="เช่น โจมตีทีเผลอ, ความมืด, Isolation…" autocomplete="off" enterkeyhint="search"></label>
+    <div class="faqmeta">
+      <span class="faqcount" id="faqCount"></span>
+      <span class="faqmeta__btns"><button class="chip" id="expandAll" type="button">เปิดทั้งหมด</button><button class="chip" id="collapseAll" type="button">ปิดทั้งหมด</button></span>
+    </div>
+    <div class="chips" id="faqChips"></div>
+  </div>
+  <div id="faqResults"></div>
+  <div class="empty" id="faqEmpty">ไม่เจอเลย ลองพิมพ์แค่คำเดียว หรือแตะ <strong>ทั้งหมด</strong> ข้างบน</div>
+</section>
+
+<!-- ================================================================ QUICK REF -->
+<section class="panel" id="panel-ref" role="tabpanel" aria-labelledby="tab-ref" hidden>
+
+  <h2>สรุปย่อ</h2>
+  <nav class="chips jump" aria-label="ไปที่หัวข้อ"><a class="chip" href="#ref-event">Event Phase</a><a class="chip" href="#ref-actions">แอ็กชัน</a><a class="chip" href="#ref-noise">Noise</a><a class="chip" href="#ref-encounter">Encounter</a><a class="chip" href="#ref-attacks">Intruder โจมตี</a><a class="chip" href="#ref-combat">สู้กลับ</a><a class="chip" href="#ref-wounds">แผล</a><a class="chip" href="#ref-bag">ถุง Intruder</a><a class="chip" href="#ref-exits">ทางออก</a><a class="chip" href="#ref-end">จบเกม</a></nav>
+
+  <div class="ticker" id="eventTool">
+    <h3 id="ref-event">ตัวช่วย Event Phase (ช่วงเหตุการณ์)</h3>
+    <p class="tool__hint" style="margin-top:0">ขั้นตอนที่ลืมกันบ่อยที่สุดในเกม ยื่นให้คนดูเวลาของโต๊ะ พอทุกคนผ่านหมดแล้วก็กดไปทีละขั้น</p>
+    <div class="ticker__step" aria-live="polite">
+      <p class="ticker__n" id="tkN">ขั้นที่ 1 จาก 7</p>
+      <p class="ticker__t" id="tkT">ปล่อย CSS pod (แคปซูลขนส่ง)</p>
+      <p class="ticker__d" id="tkD"></p>
+    </div>
+    <div class="ticker__ctrl">
+      <button type="button" id="tkPrev">← ย้อน</button>
+      <button type="button" id="tkNext" class="primary">ถัดไป →</button>
+      <button type="button" id="tkReset">เริ่มใหม่</button>
+    </div>
+  </div>
+
+  <div class="tool" id="roundTool">
+    <h3 id="ref-round">ตัวนับรอบ</h3>
+    <p class="tool__hint" style="margin-top:0">เพิ่มให้เองเมื่อกดตัวช่วยข้างบนจนครบ ไว้เช็กตอนสงสัยว่า “เลื่อน Time token ไปหรือยัง”</p>
+    <div class="stepper">
+      <button type="button" data-dec aria-label="รอบก่อนหน้า">−</button>
+      <output data-out aria-live="polite"></output>
+      <button type="button" data-inc class="primary" aria-label="รอบถัดไป">+</button>
+    </div>
+    <div class="btn-row"><button class="btn btn--ghost" type="button" data-reset>เริ่มเกมใหม่</button></div>
+  </div>
+
+  <h3 id="ref-phase">Player Phase (ช่วงผู้เล่น)</h3>
+  <ol class="steps">
+    <li><strong>จั่วให้ครบ 5 ใบ</strong> (ใน Isolation Room จั่วให้ครบ 6 ใบ) ถ้ากองหมด ให้สับกองทิ้งมาใช้ก่อน</li>
+    <li><strong>ส่ง First Player token</strong> ให้คนทางซ้าย ทำทุกรอบ ยกเว้นรอบแรก</li>
+    <li><strong>เล่นเทิร์นละ 2 แอ็กชัน</strong> วนตามเข็มนาฬิกาจากผู้เล่นคนแรก จนทุกคนผ่านหมด ถ้าทำแอ็กชันเดียว ถือว่าผ่าน ตอนผ่านจะทิ้งการ์ดกี่ใบก็ได้ แล้วพลิกการ์ด Help</li>
+    <li><strong>จบเทิร์นในห้องที่มี Fire (ไฟไหม้)?</strong> โดน 1 Light Wound (แผลเบา) เทิร์นที่ผ่านก็โดนด้วย แต่หลังจากนั้นไม่โดนอีกในรอบนั้น</li>
+  </ol>
+
+  <h3 id="ref-rules">กฎหกข้อที่พลาดแล้วเกมพัง</h3>
+  <div class="card">
+    <ol>
+      <li><strong>เข้าห้องที่มีตัวละครหรือ Intruder (สัตว์ประหลาด) อยู่แล้ว ไม่ต้องทอย Noise (เสียงดัง)</strong> ทอยเฉพาะห้องที่ไม่มีใครอยู่</li>
+      <li><strong>ต้องวาง Noise ตรงที่มี Noise อยู่แล้ว = Encounter (เจอสัตว์ประหลาด)</strong> ห้ามวางอันที่สอง</li>
+      <li><strong>Surprise Attack (โจมตีทีเผลอ) เทียบเลขบนโทเคนกับจำนวนการ์ดในมือ</strong> การ์ด Contamination (ปนเปื้อน) ก็นับ</li>
+      <li><strong>ใน Darkness (ความมืด) ใช้เลขสีแดงซึ่งสูงกว่า</strong> บนโทเคน Night Stalker</li>
+      <li><strong>เดินออกจากห้องที่มี Intruder คือ Escape (หนี)</strong> ทุกตัวในห้องโจมตีคุณก่อน</li>
+      <li><strong>รอดยังไม่ได้แปลว่าชนะ</strong> ต้องตรวจ Contingency แล้ว Contamination แล้ว Objective คุณอาจตายในขั้นสุดท้ายก็ได้</li>
+    </ol>
+  </div>
+
+  <h3 id="ref-actions">แอ็กชันพื้นฐาน</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>แอ็กชัน</th><th>จ่าย</th><th>ทำอะไร</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Move (เดิน)</strong><br><span class="muted">ทำได้ตลอด</span></td><td>1</td><td>ไปห้องที่ติดกัน ผ่านประตูปิดไม่ได้ ถ้าอยู่ใน Combat (ต่อสู้) จะเป็น <strong>Escape</strong></td></tr>
+        <tr><td><strong>Careful Move (เดินเบา ๆ)</strong><br><span class="muted">นอก Combat</span></td><td>2</td><td>เดิน แล้วเลือกทางเดินที่จะวาง Noise เองแทนการทอย ถ้าทุกทางเดินของห้องนั้นมี Noise แล้ว ทำไม่ได้</td></tr>
+        <tr><td><strong>Shoot (ยิง)</strong><br><span class="muted">ใน Combat</span></td><td>1</td><td>ต้องถืออาวุธ ทิ้ง 1 Ammo (กระสุน) แล้วทอย ยิง Egg (ไข่) ที่ไม่มีใครถืออยู่ก็ได้</td></tr>
+        <tr><td><strong>Melee (สู้ระยะประชิด)</strong><br><span class="muted">ใน Combat</span></td><td>1</td><td>รับการ์ด Contamination ก่อน แล้วทอย ถ้าพลาดโดน Serious Wound (แผลหนัก)</td></tr>
+        <tr><td><strong>Pick up (หยิบ)</strong><br><span class="muted">นอก Combat</span></td><td>1</td><td>หยิบ Corpse (ศพ), Carcass (ซากสัตว์ประหลาด) หรือ Egg 1 อันใส่ช่องมือ</td></tr>
+        <tr><td><strong>Trade (แลกของ)</strong><br><span class="muted">นอก Combat</span></td><td>1</td><td>แลก Item (ไอเทม) กับ Object (สิ่งของ) กับใครก็ได้ในห้องเดียวกัน แต่แลก Ammo ไม่ได้</td></tr>
+        <tr><td><strong>Craft (ประกอบ)</strong><br><span class="muted">นอก Combat</span></td><td>1</td><td>ทิ้งไอเทม 2 ชิ้นที่มีสัญลักษณ์สีน้ำเงินตรงตามสูตร แล้วหยิบ Crafted Item ที่มีสัญลักษณ์เดียวกันเป็นสีเทา</td></tr>
+        <tr><td><strong>การ์ด Action</strong><br><span class="muted">ตามที่พิมพ์บนการ์ด</span></td><td>ตามการ์ด</td><td>เล่นการ์ดใบนั้น <em>แล้วทิ้งการ์ดเพิ่ม</em> ตามค่าที่พิมพ์ไว้ Search (ค้นหา) ก็เป็นแบบนี้</td></tr>
+        <tr><td><strong>แอ็กชันของห้อง</strong><br><span class="muted">นอก Combat</span></td><td>ตามแผ่นห้อง</td><td>ห้องที่มี Malfunction (ระบบเสีย) ใช้ไม่ได้</td></tr>
+        <tr><td><strong>Computer (คอมพิวเตอร์)</strong><br><span class="muted">Section (โซน) ที่มีไฟ</span></td><td>ตามการ์ด</td><td>ต้องอยู่ในห้องที่มี Computer เลือกใช้ 1 ใน 3 แอ็กชันบนการ์ดที่หงายอยู่ แล้วเอาใบนั้นไว้ใต้กอง เปิดใบถัดไป</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout callout--flag">
+    <span class="callout__label">ยังไม่ยืนยัน</span>
+    <p>คู่มือพิมพ์ค่าใช้จ่ายเป็นไอคอน ไม่ใช่ตัวหนังสือ<br>Move กับ Shoot (อย่างละ 1) ยืนยันแล้วจากตัวอย่างในคู่มือ ที่เหลืออ้างอิงจาก Nemesis ภาคแรก<br>ให้เทียบกับสัญลักษณ์แอ็กชันบนการ์ด Help ของคุณอีกที</p>
+  </div>
+
+  <h3 id="ref-noise">เข้าห้องและ Noise</h3>
+  <ol class="steps">
+    <li><strong>ห้องยังคว่ำอยู่?</strong> หงายห้อง เปิดโทเคน Exploration (สำรวจ) หมุนแผ่นห้องให้เลขของโทเคนตรงกับตัวนับไอเทม แล้วทำตามโทเคน</li>
+    <li><strong>ห้องไม่มีใครอยู่</strong> (ไม่มีทั้งตัวละครและ Intruder)? ทอยเต๋า Noise ยกเว้นโทเคนที่เปิดได้เป็น Silence (เงียบ) หรือ Danger (อันตราย)</li>
+  </ol>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>ผลเต๋า</th><th>เกิดอะไรขึ้น</th></tr></thead>
+      <tbody>
+        <tr><td><strong>1–4</strong></td><td>วาง Noise ในทางเดินเลขนั้นของห้องนี้<br>มี Noise อยู่แล้ว? <strong>เกิด Encounter</strong><br>เป็นทางเข้า Technical Corridor (ทางเดินซ่อมบำรุง)? วางที่ช่อง Technical Corridors แทน (นับว่ามี Noise ที่ทางเข้าทุกจุด)</td></tr>
+        <tr><td><strong>Danger</strong></td><td>Intruder ทุกตัวในห้องติดกันที่ไม่ได้อยู่ใน Combat เดินเข้ามาห้องนี้<br>ไม่มีสักตัว? วาง Noise ในทางเดินทุกเส้นที่ติดกับห้องและยังไม่มี Noise</td></tr>
+        <tr><td><strong>Silence</strong></td><td>ไม่เกิดอะไร <strong>ถ้าโดน Slime (เมือก) อยู่</strong> ให้นับเป็น Danger</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="ref-encounter">Encounter และ Surprise Attack</h3>
+  <ol class="steps">
+    <li><strong>เก็บ Noise ทั้งหมด</strong>ออกจากทางเดินทุกเส้นที่ติดกับห้อง (รวม Technical Corridors ด้วย)</li>
+    <li><strong>จั่วโทเคน Intruder</strong> เป็น Intruder ตัวแรกของเกม? ทุกคนทิ้ง Objective (เป้าหมายลับ) หนึ่งใบตอนนี้</li>
+    <li><strong>วาง Intruder ตัวนั้น</strong>ในห้อง ถ้าได้ <strong>Blank (โทเคนเปล่า)</strong> ให้วาง Noise ในทางเดินทุกเส้นที่ติดกับห้องแทน แล้วจบ Encounter</li>
+    <li><strong>เทียบเลข</strong>บนโทเคนกับจำนวนการ์ดในมือ นับ Contamination ด้วย <strong>มีไฟใช้เลขสีน้ำเงิน มืดใช้เลขสีแดง</strong><br><strong>การ์ดน้อยกว่าเลข = โดน Surprise Attack</strong></li>
+  </ol>
+
+  <h3 id="ref-attacks">Intruder โจมตี</h3>
+  <div class="card">
+    <ul>
+      <li><strong>เมื่อไหร่:</strong> ตอนเกิด Surprise Attack, ขั้น Intruder โจมตีใน Event Phase หรือตอนมีคน Escape</li>
+      <li><strong>โจมตีใคร:</strong> คนที่มีการ์ด Action ในมือน้อยที่สุด ถ้าเท่ากัน เริ่มจาก First Player แล้วไล่ตามลำดับเทิร์น<br>Surprise Attack → โดนคนที่ทำให้เกิด Encounter<br>Escape → โดนคนที่กำลังหนี</li>
+      <li><strong>จั่วการ์ด Attack 1 ใบ</strong><br>สัญลักษณ์ตรงกับตัวที่โจมตี → ทำตามผลการ์ด (ไม่ต้องสนเลขหยดเลือด) ถ้าโซนนั้นไม่มีไฟ ทำผล Darkness ด้วย<br>สัญลักษณ์ไม่ตรง → พลาด</li>
+      <li><strong>Larva (ตัวอ่อน):</strong> ไม่ต้องจั่วการ์ด เอามันออกจากกระดานมาวางบนกระดานตัวละครของคุณ (ถ้ายังไม่มี) แล้วรับการ์ด Contamination 1 ใบ</li>
+    </ul>
+  </div>
+
+  <h3 id="ref-combat">สู้กลับ</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>หน้าเต๋า</th><th>Shoot</th><th>Melee</th></tr></thead>
+      <tbody>
+        <tr><td>หน้าว่าง</td><td>พลาด</td><td>พลาด + <strong>Serious Wound</strong></td></tr>
+        <tr><td>รูป Larva/Creeper (ตัวคลาน)</td><td>Larva หรือ Creeper โดน 1 Injury (แผลของ Intruder) ตัวอื่นพลาด</td><td>เหมือนกัน แต่ถ้าพลาดโดน <strong>Serious Wound</strong></td></tr>
+        <tr><td>รูป Adult (ตัวเต็มวัย)</td><td>Larva, Creeper หรือ Adult โดน 1 Injury ตัวอื่นพลาด</td><td>เหมือนกัน แต่ถ้าพลาดโดน <strong>Serious Wound</strong></td></tr>
+        <tr><td>โดน 1 ครั้ง</td><td>1 Injury</td><td>1 Injury</td></tr>
+        <tr><td>โดน 2 ครั้ง</td><td>2 Injury</td><td>1 Injury (ใช่ แค่ 1)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>เต๋า Advantage (เต๋าได้เปรียบ)</strong> ใช้เฉพาะตอนยิงในโซนที่มีไฟ มีหน้าพิเศษเพิ่มสองแบบ คือ <em>ทิ้งการ์ด Action ใบหนึ่งเพื่อทำ 1 Injury</em> และ <em>ทำ 1 Injury หรือทิ้งการ์ด Action ใบหนึ่งเพื่อทำ 2</em></p>
+  <div class="card">
+    <ul>
+      <li><strong>Larva, Egg:</strong> โดน Injury แค่ครั้งเดียวก็ตาย</li>
+      <li><strong>Creeper, Adult:</strong> ทุกครั้งที่ตีโดน จั่วการ์ด Attack 1 ใบ ถ้าเลขหยดเลือด ≤ จำนวน Injury บนตัวมัน มันตาย (วาง Carcass ไว้)</li>
+      <li><strong>Breeder (ตัวแม่พันธุ์), Queen (ราชินี):</strong> จั่ว 2 ใบ แล้วเอาเลขหยดเลือดมารวมกัน</li>
+      <li><strong>มีลูกศร Retreat (ถอยหนี)</strong> บนใบไหนก็ตามที่จั่ว: เปิดการ์ด Event ใบใหม่ มันหนีไปทางเดินตามเลขบนการ์ดนั้น</li>
+      <li><strong>Escape:</strong> ใช้ Move ออกจากห้องที่มี Intruder ทุกตัวโจมตีคุณก่อน</li>
+    </ul>
+  </div>
+
+  <h3 id="ref-wounds">แผลและ Contamination</h3>
+  <div class="card">
+    <ul>
+      <li>Light Wound ครั้งที่ 1 → วางตัวนับที่ช่องบน<br>ครั้งที่ 2 → เลื่อนลงช่องล่าง<br>ครั้งที่ 3 → เอาตัวนับออก แล้วจั่วการ์ด <strong>Serious Wound</strong></li>
+      <li>มี <strong>3 Serious Wound</strong> แล้วโดนแผลอะไรอีกก็ตาม <strong>คุณตาย</strong></li>
+      <li><strong>Dress (ทำแผล):</strong> พลิกการ์ด Serious Wound ผลแย่ ๆ หายไป แต่ยังนับเป็นแผล<br><strong>Heal (รักษา):</strong> เอา Light Wound ออก หรือทิ้ง Serious Wound ที่ทำแผลแล้ว</li>
+      <li><strong>Contamination</strong> วางบนสุดของกองทิ้งของคุณ ใช้จ่ายค่าแอ็กชันไม่ได้ แต่นับเป็นการ์ดในมือ</li>
+      <li>สแกนเจอการ์ด <strong>INFECTED (ติดเชื้อ)</strong> → วาง Larva บนกระดานตัวละคร (เก็บการ์ดไว้)<br>สแกนเจออีกใบตอนมี Larva อยู่แล้ว → <strong>คุณตาย</strong> และมี Creeper โผล่ตรงที่คุณตาย</li>
+    </ul>
+  </div>
+
+  <h3 id="ref-bag">จั่วถุง Intruder ท้ายรอบ <span class="h-note">Event Phase ขั้นที่ 7</span></h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>โทเคนที่จั่วได้</th><th>เกิดอะไรขึ้น</th></tr></thead>
+      <tbody>
+        <tr><td>Larva</td><td>เอาออกจากถุง ใส่โทเคน Adult 1 อันแทน</td></tr>
+        <tr><td>Creeper</td><td>เอาออกจากถุง ใส่โทเคน Breeder 1 อันแทน</td></tr>
+        <tr><td>Adult / Breeder</td><td>ทุกคนทอย Noise ตามลำดับเทิร์น ยกเว้นคนที่อยู่ใน Combat แล้วใส่โทเคนคืนถุง</td></tr>
+        <tr class="hl"><td>Queen</td><td><strong>กฎที่แก้ไขแล้ว (errata):</strong> มีตัวละครอยู่ใน Nest (รัง)? วาง Queen ที่นั่นแล้วทำ Encounter<br><em>ถ้าไม่มี</em> หรือยังไม่เจอ Nest ให้เพิ่ม Egg 1 อันบนกระดาน Laboratory แล้วใส่โทเคนคืนถุง</td></tr>
+        <tr><td>Blank</td><td>ใส่โทเคน Adult เพิ่มในถุง 1 อัน ถ้ายังมีเหลือ แล้วใส่ Blank คืนถุง</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="ref-exits">ทางออกสามทาง</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>ทางออก</th><th>ต้องมีอะไร</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Isolation Room (ห้องกักตัว)</strong></td><td>เปิดเมื่อ Time token ถึงช่องสีขาว (ช่องเลข 8) หรือเริ่ม Alert Procedure (แจ้งเตือนภัย) แล้ว<br>ใช้แอ็กชันของห้องแล้วทอย Noise ถ้าไม่มี Intruder โผล่ → ล็อกตัวเองข้างในสำเร็จ เข้าได้หลายคน<br>รอดจากการกวาดล้างตอนหมดเวลา แต่<strong>ไม่รอด</strong>ถ้าฐานระเบิด</td></tr>
+        <tr><td><strong>CSS Cargo Pod (แคปซูลขนส่ง)</strong></td><td>ต้องอยู่ในห้อง Cargo Sending System ตอนที่ Time token อยู่ช่องที่มีโทเคน CSS และแคปซูลนั้นยังว่าง<br>ทิ้งการ์ดทั้งหมดแล้วผ่าน<br>ใน Event Phase โทเคน CSS จะบอกว่าแคปซูลปล่อยตัว หรือคุณต้องกลับมาที่ห้องพร้อม Serious Wound</td></tr>
+        <tr><td><strong>Bunker (หลุมหลบภัย)</strong></td><td>ต้องอยู่ใน Exit Room (002) โดย Main Gate (ประตูใหญ่) เปิดอยู่ และไม่มี Intruder ในห้อง<br>แล้วต้องมี Rover (รถสำรวจ) จอดอยู่ (ไปได้คนเดียว) <em>หรือ</em>มี Enviro-Suit (ชุดป้องกัน) และทอย Noise แล้วไม่มี Intruder โผล่</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="ref-end">เกมจบยังไง</h3>
+  <ol class="steps dim">
+    <li><strong>หมดเวลา</strong> (ช่องแดงช่องสุดท้าย) — ทุกคนที่อยู่นอก Isolation Room ตาย ส่วน Intruder รอด</li>
+    <li><strong>ฐานระเบิด</strong> — เวลาไปถึงโทเคน Autodestruction (ระเบิดตัวเอง) สีแดง หรือต้องวาง Fire อันที่ 13 หรือ Malfunction อันที่ 11 ทุกคนข้างในตายหมด คนใน Isolation Room กับ Queen ก็ไม่รอด</li>
+    <li><strong>ไม่เหลือใครข้างใน</strong> — ตัวละครสุดท้ายหนีไป ล็อกตัวเอง หรือตาย ให้เลื่อน Time token ไปที่ Autodestruction / Alert (ถ้าเปิดอยู่) หรือช่องสุดท้าย แล้วทำตามผล</li>
+  </ol>
+  <h3 id="ref-victory">Victory Check (ตรวจผู้ชนะ)</h3>
+  <ol class="steps">
+    <li><strong>Contingency (แผนฉุกเฉิน):</strong> เปิดโทเคน Active แล้วใช้ผลกับทุกคนที่รอด</li>
+    <li><strong>Contamination:</strong> สแกนการ์ด Contamination ทุกใบที่มี<br>ถ้าเจอ INFECTED (หรือมี Larva บนกระดานตัวละคร) → สับการ์ดทั้งหมดของคุณ จั่ว 4 ใบ ถ้ามี Contamination แม้แต่ใบเดียว คุณตาย</li>
+    <li><strong>Objective:</strong> คนที่รอดเปิด Objective ทำสำเร็จไหม? ถ้าสำเร็จ คุณชนะ ชนะพร้อมกันหลายคนได้</li>
+  </ol>
+
+</section>
+
+<footer class="sitefoot">
+  <p><strong>ตัวช่วยเล่น Nemesis: Lockdown ฉบับไม่เป็นทางการ ทำโดยผู้เล่น</strong> (ค่าย Awaken Realms ออกแบบโดย Adam Kwapiński)</p>
+  <p>ข้อมูลมาจากคู่มือภาษาอังกฤษฉบับทางการ และ FAQ ทางการของ Lockdown (25 มีนาคม 2022) ถ้าข้อมูลไม่ตรงกัน ให้ยึดคู่มือทางการ <a href="index.html">← เกมทั้งหมด</a></p>
+</footer>
+
+</div>
+</main>
+
+<button class="iconbtn totop" id="toTop" type="button" aria-label="กลับขึ้นบนสุด"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
+<script src="assets/app.js"></script>
+<script src="data/nemesis-lockdown-th.js"></script>
+<script>
+/* Nemesis: Lockdown — round counter + Event Phase caller */
+(function () {
+  var round = TableAids.stepper('roundTool', {
+    min: 1, max: 99, value: 1, key: 'nl-round',
+    render: function (n) { return 'รอบที่ ' + n + '<small>' + (n === 1 ? 'รอบแรก' : 'เลื่อน Time token แล้ว ' + (n - 1) + ' ครั้ง') + '</small>'; }
+  });
+
+  var STEPS = [
+    { t: 'ปล่อย CSS pod (แคปซูลขนส่ง)', d: 'ใต้ Time token มีโทเคน CSS ไหม? ถ้ามี เปิดดูว่าแคปซูลไหนปล่อยตัว ใครอยู่ในแคปซูลที่ไม่ปล่อย กลับไปห้อง CSS ของแคปซูลนั้น แล้วรับ 1 Serious Wound (แผลหนัก)' },
+    { t: 'เลื่อน Time token (ตัวนับเวลา)', d: 'เลื่อนไปทางขวา 1 ช่อง เช็ก Autodestruction (ระเบิดตัวเอง) กับ Alert Procedure (แจ้งเตือนภัย) ถ้าข้ามจุดไฟดับที่ทำงานอยู่ ให้พลิก Power token ที่ยังมีไฟและเลขสูงสุดเป็นด้านแดง' },
+    { t: 'เก็บ Noise (เสียงดัง)', d: 'เฉพาะ Section (โซน) ที่มีไฟ: เก็บ Noise ออกจากทางเดินที่ไม่ได้ติดกับห้องที่มีตัวละคร ห้ามเก็บจากช่อง Technical Corridors' },
+    { t: 'Intruder (สัตว์ประหลาด) โจมตี', d: 'Intruder ทุกตัวที่อยู่ห้องเดียวกับตัวละครโจมตี เลือกคนที่มีการ์ด Action ในมือน้อยที่สุด ถ้าเท่ากัน เริ่มจาก First Player แล้วไล่ตามลำดับเทิร์น' },
+    { t: 'ความเสียหายจาก Fire (ไฟไหม้)', d: 'Intruder ทุกตัวในห้องที่มี Fire โดน 1 Injury (แผล) ส่วนห้องที่มี Fire และมี Egg (ไข่) ที่ไม่มีใครถืออยู่ เสีย Egg 1 อัน' },
+    { t: 'เปิดการ์ด Event (เหตุการณ์)', d: 'จั่ว 1 ใบ อย่างแรก Intruder ที่ตรงกับการ์ดและไม่ได้อยู่ห้องเดียวกับตัวละคร เดินไปตามทางเดินเลขบนการ์ด (เจอประตูปิด: ประตูพัง ตัวมันอยู่ที่เดิม · เจอ Technical Corridor: กลับลงถุง) จากนั้นทำตามผลการ์ด ถ้ามีผลพิเศษสำหรับโซนที่ไม่มีไฟ ก็ทำด้วย' },
+    { t: 'จั่วถุง Intruder ท้ายรอบ', d: 'จั่ว 1 โทเคน · Larva → เปลี่ยนเป็น Adult · Creeper → เปลี่ยนเป็น Breeder · Adult หรือ Breeder → ทุกคนที่ไม่อยู่ใน Combat (ต่อสู้) ทอย Noise แล้วใส่โทเคนคืนถุง · Queen → ดูตารางข้างล่าง · Blank → เพิ่ม Adult แล้วใส่ Blank คืนถุง' }
+  ];
+  var KEY = 'nl-event-step';
+  var i = Math.max(0, Math.min(STEPS.length - 1, TableAids.store.get(KEY, 0) || 0));
+  var elN = document.getElementById('tkN'), elT = document.getElementById('tkT'), elD = document.getElementById('tkD');
+  var next = document.getElementById('tkNext'), prev = document.getElementById('tkPrev');
+  function draw() {
+    elN.textContent = 'ขั้นที่ ' + (i + 1) + ' จาก ' + STEPS.length;
+    elT.textContent = STEPS[i].t;
+    elD.textContent = STEPS[i].d;
+    prev.disabled = i === 0;
+    next.textContent = i === STEPS.length - 1 ? 'จบรอบ ✓' : 'ถัดไป →';
+    TableAids.store.set(KEY, i);
+  }
+  next.addEventListener('click', function () {
+    if (i < STEPS.length - 1) { i++; }
+    else { i = 0; if (round) round.set(round.get() + 1); TableAids.toast('เริ่มรอบใหม่ จั่วให้ครบ 5 ใบ แล้วส่ง First Player token ให้คนทางซ้าย'); }
+    draw();
+  });
+  prev.addEventListener('click', function () { if (i > 0) { i--; draw(); } });
+  document.getElementById('tkReset').addEventListener('click', function () { i = 0; draw(); });
+  draw();
+})();
+</script>
+</body>
+</html>

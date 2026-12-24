@@ -26,6 +26,27 @@
   TA.faqs = TA.faqs || {};
   TA.faq = function (slug, data) { TA.faqs[slug] = data; if (TA._onFaq) TA._onFaq(slug, data); };
 
+  /* ---------- interface text: English / Thai (pages set <html lang="th">) ---------- */
+  var TH = root.lang === 'th';
+  var T = TH ? {
+    light: 'สว่าง', dark: 'มืด', toLight: 'เปลี่ยนเป็นธีมสว่าง', toDark: 'เปลี่ยนเป็นธีมมืด',
+    wakeOff: 'เปิดหน้าจอค้างไว้', wakeOn: 'หน้าจอจะไม่ดับ แตะเพื่อปิด', willStay: 'หน้าจอจะไม่ดับ', canSleep: 'หน้าจอดับได้ตามปกติแล้ว',
+    reset: 'เริ่มใหม่', allDone: 'เสร็จครบแล้ว ✓', done: function (n, m) { return 'เสร็จ ' + n + ' จาก ' + m; },
+    all: 'ทั้งหมด', questions: function (n) { return n + ' คำถาม'; }, match: function (n, m) { return 'พบ ' + n + ' จาก ' + m; },
+    offline: 'บันทึกไว้ใช้แบบออฟไลน์แล้ว ✓'
+  } : {
+    light: 'Light', dark: 'Dark', toLight: 'Switch to light theme', toDark: 'Switch to dark theme',
+    wakeOff: 'Keep the screen on', wakeOn: 'Screen stays on — tap to allow sleep', willStay: 'Screen will stay on', canSleep: 'Screen can sleep again',
+    reset: 'Reset', allDone: 'All done ✓', done: function (n, m) { return n + ' of ' + m + ' done'; },
+    all: 'All', questions: function (n) { return n + ' questions'; }, match: function (n, m) { return n + ' of ' + m + ' match'; },
+    offline: 'Saved for offline use ✓'
+  };
+
+  /* language button: <a class="iconbtn" data-lang-link href="skull-th.html">ไทย</a>. Keeps the open tab. */
+  $$('[data-lang-link]').forEach(function (a) {
+    a.addEventListener('click', function () { a.href = a.getAttribute('href').split('#')[0] + location.hash; });
+  });
+
   /* ---------- toast ---------- */
   var toastEl, toastT;
   TA.toast = function (text) {
@@ -48,8 +69,8 @@
       var bg = getComputedStyle(body).backgroundColor;
       $$('meta[name="theme-color"]').forEach(function (m) { m.setAttribute('content', bg); m.removeAttribute('media'); });
       if (btn) {
-        btn.setAttribute('aria-label', 'Switch to ' + (t === 'dark' ? 'light' : 'dark') + ' theme');
-        var l = $('.lbl', btn); if (l) l.textContent = t === 'dark' ? 'Light' : 'Dark';
+        btn.setAttribute('aria-label', t === 'dark' ? T.toLight : T.toDark);
+        var l = $('.lbl', btn); if (l) l.textContent = t === 'dark' ? T.light : T.dark;
       }
     }
     apply(t);
@@ -69,18 +90,18 @@
     var lock = null, want = store.get('wake', false);
     function draw() {
       btn.setAttribute('aria-pressed', lock ? 'true' : 'false');
-      btn.setAttribute('aria-label', lock ? 'Screen stays on — tap to allow sleep' : 'Keep the screen on');
-      btn.title = lock ? 'Screen stays on' : 'Keep screen on';
+      btn.setAttribute('aria-label', lock ? T.wakeOn : T.wakeOff);
+      btn.title = lock ? T.wakeOn : T.wakeOff;
     }
     function acquire(announce) {
       return navigator.wakeLock.request('screen').then(function (l) {
         lock = l; draw();
-        if (announce) TA.toast('Screen will stay on');
+        if (announce) TA.toast(T.willStay);
         l.addEventListener('release', function () { lock = null; draw(); });
       }).catch(function () { lock = null; draw(); });
     }
     btn.addEventListener('click', function () {
-      if (lock) { want = false; store.set('wake', false); lock.release(); lock = null; draw(); TA.toast('Screen can sleep again'); }
+      if (lock) { want = false; store.set('wake', false); lock.release(); lock = null; draw(); TA.toast(T.canSleep); }
       else { want = true; store.set('wake', true); acquire(true); }
     });
     doc.addEventListener('visibilitychange', function () { if (want && !lock && doc.visibilityState === 'visible') acquire(false); });
@@ -109,7 +130,7 @@
         });
       };
       if (opts.animate && doc.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) doc.startViewTransition(swap); else swap();
-      if (slug) store.set('last', { slug: slug, title: title.trim(), tab: id, tabName: tab.textContent.trim().replace(/\s+/g, ' '), t: Date.now() });
+      if (slug) store.set('last', { slug: slug, file: slug + (TH ? '-th' : '') + '.html', title: title.trim(), tab: id, tabName: tab.textContent.trim().replace(/\s+/g, ' '), t: Date.now() });
       if (opts.scroll) {
         var narrow = matchMedia('(max-width: 699px)').matches;
         var anchor = narrow ? $('.panel:not([hidden])') : bar;
@@ -168,11 +189,11 @@
     var items = Array.prototype.slice.call(list.children);
     var bar = doc.createElement('div');
     bar.className = 'checkbar';
-    bar.innerHTML = '<span class="checkbar__n"></span><span class="checkbar__meter" aria-hidden="true"><i></i></span><button type="button">Reset</button>';
+    bar.innerHTML = '<span class="checkbar__n"></span><span class="checkbar__meter" aria-hidden="true"><i></i></span><button type="button">' + T.reset + '</button>';
     list.parentNode.insertBefore(bar, list.nextSibling);
     function count() {
       var n = items.filter(function (li) { return li.classList.contains('done'); }).length;
-      $('.checkbar__n', bar).textContent = n === items.length ? 'All done ✓' : n + ' of ' + items.length + ' done';
+      $('.checkbar__n', bar).textContent = n === items.length ? T.allDone : T.done(n, items.length);
       $('i', bar).style.width = (100 * n / items.length) + '%';
       $('button', bar).hidden = n === 0;
     }
@@ -201,12 +222,13 @@
   // every term must appear at the START of a word, in any order ("own" finds "own", not "down")
   var reCache = {};
   function reEsc(t) { return t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
-  function wordRe(t) { return reCache[t] || (reCache[t] = new RegExp('(?:^|[^a-z0-9])' + reEsc(t))); }
+  function wordRe(t) { return reCache[t] || (reCache[t] = new RegExp((isThai(t) ? '' : '(?:^|[^a-z0-9])') + reEsc(t))); }
+  function isThai(t) { return /[\u0e00-\u0e7f]/.test(t); }
   function matches(hay, ts) { for (var i = 0; i < ts.length; i++) if (!wordRe(ts[i]).test(hay)) return false; return true; }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function reFor(ts) {
-    var parts = ts.filter(function (t) { return t.length > 1; }).map(reEsc);
-    return parts.length ? new RegExp('\\b(' + parts.join('|') + ')', 'ig') : null;
+    var parts = ts.filter(function (t) { return t.length > 1; }).map(function (t) { return (isThai(t) ? '' : '\\b') + reEsc(t); });
+    return parts.length ? new RegExp('(' + parts.join('|') + ')', 'ig') : null;
   }
   // highlight inside text nodes only, so HTML in answers is never broken
   function highlight(el, re) {
@@ -221,6 +243,19 @@
       node.parentNode.replaceChild(span, node);
     });
   }
+  // Thai pages: browsers may split loanwords across lines; keep these whole
+  var LOAN = /(แอ็กชัน|โทเคน|อัปเกรด|คอมพิวเตอร์|แคมเปญ)/g;
+  function keepWords(el) {
+    if (!TH) return;
+    var walker = doc.createTreeWalker(el, NodeFilter.SHOW_TEXT, null), nodes = [], n;
+    while ((n = walker.nextNode())) if (n.nodeValue.search(LOAN) !== -1 && !/^(SCRIPT|STYLE|OPTION|TITLE)$/.test(n.parentNode.tagName)) nodes.push(n);
+    nodes.forEach(function (node) {
+      var span = doc.createElement('span');
+      span.innerHTML = esc(node.nodeValue).replace(LOAN, '<span class="nb">$1</span>');
+      node.parentNode.replaceChild(span, node);
+    });
+  }
+  if (TH) $$('.panel, .hero').forEach(keepWords);
   TA._search = { norm: norm, strip: strip, terms: terms, matches: matches, esc: esc, reFor: reFor, highlight: highlight };
 
   /* ---------- game FAQ ---------- */
@@ -241,7 +276,7 @@
       c.addEventListener('click', function () { $$('.chip', chipsEl).forEach(function (x) { x.setAttribute('aria-pressed', 'false'); }); c.setAttribute('aria-pressed', 'true'); fn(); render(); });
       chipsEl.appendChild(c);
     }
-    chip('All', total, true, function () { active = null; });
+    chip(T.all, total, true, function () { active = null; });
     data.forEach(function (sec) { chip(sec.c, sec.items.length, false, function () { active = sec.c; }); });
 
     function render() {
@@ -257,11 +292,12 @@
           var d = doc.createElement('details'); d.className = 'qcard';
           if (ts.length && q.length > 1) d.open = true;
           d.innerHTML = '<summary><span>' + esc(it.q) + '</span></summary><div class="qbody"><p class="ruling">' + esc(it.r) + '</p>' + it.a + '</div>';
+          keepWords(d);
           highlight(d, re);
           resEl.appendChild(d);
         });
       });
-      countEl.textContent = shown === total && !q ? total + ' questions' : shown + ' of ' + total + ' match';
+      countEl.textContent = shown === total && !q ? T.questions(total) : T.match(shown, total);
       emptyEl.classList.toggle('show', shown === 0);
     }
     var deb;
@@ -340,7 +376,7 @@
       var shown = 0;
       cards.forEach(function (c) {
         var lo = +c.getAttribute('data-min'), hi = +c.getAttribute('data-max'), mins = +c.getAttribute('data-time');
-        var ok = (!players || (players >= lo && players <= hi)) &&
+        var ok = (!players || (players >= lo && players <= hi && c.getAttribute('data-not') !== String(players))) &&
                  (time === 'any' || (time === 'short' && mins <= 45) || (time === 'mid' && mins > 45 && mins <= 90) || (time === 'long' && mins > 90));
         c.hidden = !ok; if (ok) shown++;
       });
@@ -367,7 +403,7 @@
     // pick up where you left off
     var last = store.get('last', null), resume = $('#resume');
     if (resume && last && last.slug && Date.now() - last.t < 1000 * 60 * 60 * 18) {
-      resume.href = last.slug + '.html#' + last.tab;
+      resume.href = (last.file || last.slug + '.html') + '#' + last.tab;
       $('.resume__t', resume).textContent = last.title + ' — ' + last.tabName;
       $('img', resume).src = 'assets/art/' + last.slug + '.svg';
       resume.hidden = false;
@@ -439,7 +475,7 @@
         reg.addEventListener('updatefound', function () {
           var w = reg.installing; if (!w) return;
           w.addEventListener('statechange', function () {
-            if (w.state === 'activated' && !hadController) TA.toast('Saved for offline use ✓');
+            if (w.state === 'activated' && !hadController) TA.toast(T.offline);
           });
         });
       }).catch(function () {});

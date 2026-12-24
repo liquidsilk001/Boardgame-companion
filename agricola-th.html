@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agricola: Special Edition — จัดเกม วิธีเล่น และถามบ่อย · Table Aids</title>
+<meta name="description" content="ตัวช่วยข้างโต๊ะ (ไม่เป็นทางการ) สำหรับ Agricola: Special Edition ตามกติกา Revised Edition: จัดเกมตามจำนวนผู้เล่น บทสอนที่เน้นช่วงเก็บเกี่ยว คำถามกติกาที่ค้นหาได้ ตัวนับรอบกับช่วงเก็บเกี่ยว และเครื่องคิดแต้มจบเกม">
+<meta name="theme-color" content="#16140f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Table Aids">
+<link rel="stylesheet" href="assets/app.css">
+<style>:root{--hue:70;--accent-d:#6aa4e0;--accent-l:#2b64a3}</style>
+<script>try{var t=(localStorage.getItem('tableaids-theme')||'').replace(/"/g,'');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}</script>
+</head>
+<body data-game="agricola">
+<a class="skip" href="#main">ข้ามไปเนื้อหา</a>
+
+<!-- ============ top bar (identical on every game page except the title) ============ -->
+<header class="topbar">
+  <div class="topbar__in">
+    <a class="iconbtn" href="index.html" aria-label="เกมทั้งหมด"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg><span class="lbl">เกมทั้งหมด</span></a>
+    <p class="topbar__title">Agricola</p>
+    <span class="topbar__spacer"></span>
+    <a class="iconbtn" data-lang-link href="agricola.html" lang="en" hreflang="en">English</a>
+    <button class="iconbtn" id="wakeBtn" type="button" aria-pressed="false" aria-label="เปิดหน้าจอค้างไว้" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/><path d="M6 2v2M10 2v2M14 2v2"/></svg><span class="lbl">จอไม่ดับ</span></button>
+    <button class="iconbtn" id="themeBtn" type="button" aria-label="เปลี่ยนธีม"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span class="lbl">สว่าง</span></button>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap" style="padding-bottom:0">
+  <section class="hero">
+    <img class="hero__art" src="assets/art/agricola.svg" alt="ฟาร์มเล็กๆ ยามเช้ามืด มีกระท่อมไม้หลังคามุงจาก แปลงที่ไถแล้ว ทุ่งข้าวสาลี และแกะหลังรั้วไม้" width="800" height="300">
+    <div class="hero__body">
+      <p class="eyebrow">ตัวช่วยข้างโต๊ะ · ไม่เป็นทางการ</p>
+      <h1>Agricola: Special Edition</h1>
+      <p class="lede">มีเวลา 14 รอบ เปลี่ยนกระท่อม 2 ห้องให้เป็นฟาร์มเต็มตัว ระหว่างทางมีช่วงเก็บเกี่ยว 6 ครั้งที่ต้องหาอาหารมาเลี้ยงคนในบ้าน และอาหารก็ไม่เคยพอ ช่องไหนที่เราลงไปแล้ว คนอื่นจะใช้ไม่ได้</p>
+      <ul class="meta">
+        <li><b>1–4</b> คน</li>
+        <li><b>30–120</b> นาที</li>
+        <li>สอน <b>~20 นาที</b></li>
+        <li>กติกา Revised Edition (2016)</li>
+        <li>Lookout Games · Awaken Realms</li>
+        <li>ผู้ออกแบบ <b>Uwe Rosenberg</b></li>
+      </ul>
+    </div>
+  </section>
+</div>
+
+<!-- ============ tabs (identical on every game page) ============ -->
+<nav class="tabs" aria-label="หัวข้อ">
+  <div class="tabs__in">
+    <div class="tabs__track" role="tablist">
+      <button class="tab" role="tab" id="tab-setup" aria-controls="panel-setup" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg><span>จัดเกม</span></button>
+      <button class="tab" role="tab" id="tab-play" aria-controls="panel-play" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span class="tab__long">วิธีเล่น</span><span class="tab__short">วิธีเล่น</span></button>
+      <button class="tab" role="tab" id="tab-faq" aria-controls="panel-faq" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M9.2 9.2a3 3 0 0 1 5.6 1.3c0 2-2.8 2.5-2.8 4"/><circle cx="12" cy="17.6" r=".6" fill="currentColor"/></svg><span>ถามบ่อย</span></button>
+      <button class="tab" role="tab" id="tab-ref" aria-controls="panel-ref" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><span class="tab__long">สรุปย่อ</span><span class="tab__short">สรุปย่อ</span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<!-- ================================================================ SETUP -->
+<section class="panel" id="panel-setup" role="tabpanel" aria-labelledby="tab-setup">
+
+  <h2>จัดเกม <span class="h-note">· ประมาณ 10 นาที</span></h2>
+  <p>หน้านี้ใช้กติกา <strong>Revised Edition ปี 2016</strong> ซึ่งเป็นฐานของ Special Edition ครอบคลุมเฉพาะเกมหลัก 1–4 คน</p>
+
+  <ul class="checklist" data-checklist="ag-board">
+    <li><button type="button"><span class="box">✓</span><span class="txt"><strong>วางกระดานหลักไว้กลางโต๊ะ</strong> แล้วต่อส่วนขยายกระดานให้ตรงกับจำนวนผู้เล่น (ดูตารางด้านล่าง)</span></button></li>
+    <li><button type="button"><span class="box">✓</span><span class="txt"><strong>เรียงการ์ดรอบตาม Stage (ช่วงของเกม)</strong> แยกการ์ดช่องแอ็กชัน 14 ใบตามเลข Stage ที่หลังการ์ด สับแยกทีละ Stage แล้วซ้อนเป็นกองเดียว ให้ Stage 6 อยู่ล่างสุด Stage 1 อยู่บนสุด</span></button></li>
+    <li><button type="button"><span class="box">✓</span><span class="txt"><strong>Major Improvement (ของอัปเกรดใหญ่) ทั้ง 10 ใบ</strong> วางหงายบนกระดานกองกลาง ในนั้นมี Fireplace (เตาผิง) 2 ใบ ราคา 2 และ 3 Clay (ดินเหนียว) กับ Cooking Hearth (เตาทำอาหาร) 2 ใบ ราคา 4 และ 5 Clay</span></button></li>
+    <li><button type="button"><span class="box">✓</span><span class="txt"><strong>ไทล์:</strong> วางกองไทล์ห้อง Clay/Stone (หิน) ไว้ข้างกระดาน ส่วนกองไทล์ Wood (ไม้) แบ่งครึ่ง ครึ่งหนึ่งหงายด้านห้อง Wood อีกครึ่งหงายด้านแปลงไร่ (Field)</span></button></li>
+    <li><button type="button"><span class="box">✓</span><span class="txt"><strong>กองกลาง:</strong> วางสัตว์ ทรัพยากรก่อสร้าง Grain (ข้าว) Vegetable (ผัก) และ Food (อาหาร) ให้ทุกคนหยิบถึง ส่วนการ์ด Begging (ขอทาน) วางแยกไว้ หวังว่าจะไม่ต้องใช้</span></button></li>
+  </ul>
+
+  <div class="lanes">
+    <div class="lane">
+      <div class="lane__head"><span class="lane__n">ทุกคน</span><span class="lane__title">ฟาร์มของเรา</span></div>
+      <p class="lane__who">ผู้เล่นทุกคน</p>
+      <p>หยิบ <strong>กระดานฟาร์ม</strong> 1 แผ่น กับชิ้นส่วนสีของตัวเอง <strong>คน 5 ตัว โรงนา (Stable) 4 หลัง และรั้ว (Fence) 15 ชิ้น</strong> วาง <strong>คนห้องละ 1 ตัว</strong> ในห้อง Wood คนอีก 3 ตัว รั้ว และโรงนา เก็บไว้ในกองตัวเองก่อน</p>
+    </div>
+    <div class="lane">
+      <div class="lane__head"><span class="lane__n">ทุกคน</span><span class="lane__title">การ์ดในมือ</span></div>
+      <p class="lane__who">ผู้เล่นทุกคน</p>
+      <p>แจก <strong>Minor Improvement (ของอัปเกรดเล็ก) 7 ใบ</strong> และ <strong>Occupation (อาชีพ) 7 ใบ</strong> ก่อนแจก ให้เอา Occupation ที่ต้องใช้คนมากกว่าจำนวนผู้เล่นออก: <strong>1+</strong> ใช้ได้เสมอ, <strong>3+</strong> ใช้เมื่อเล่น 3–4 คน, <strong>4</strong> ใช้เมื่อเล่น 4 คน</p>
+    </div>
+    <div class="lane">
+      <div class="lane__head"><span class="lane__n">เริ่ม</span><span class="lane__title">ผู้เล่นคนแรก</span></div>
+      <p class="lane__who">สุ่มเลือก</p>
+      <p>ผู้เล่นคนแรกได้ <strong>2 Food</strong> คนอื่นได้คนละ <strong>3 Food</strong> โทเคนผู้เล่นคนแรกจะย้ายก็ต่อเมื่อมีคนไปลงช่อง <strong>Meeting Place (ที่นัดพบ)</strong> เท่านั้น</p>
+    </div>
+    <div class="lane">
+      <div class="lane__head"><span class="lane__n">ตัวเลือก</span><span class="lane__title">ดราฟต์แทนการแจก</span></div>
+      <p class="lane__who">กติกาเสริมจากภาคผนวก</p>
+      <p>แจก 7 + 7 ใบ เก็บไว้ประเภทละ 1 ใบ แล้วส่งที่เหลือให้คนทางซ้าย ทำซ้ำจนการ์ดครบมือ ถ้าอยากให้เร็วขึ้น เก็บ 3 + 3 ใบ ส่งต่อ แล้วเก็บอีก 2 + 2 ใบจากชุดที่ได้รับมา</p>
+    </div>
+  </div>
+
+  <h3>จำนวนผู้เล่น</h3>
+  <p>สิ่งที่เปลี่ยนมีแค่กระดานส่วนขยาย ซึ่งเพิ่มช่องแอ็กชันให้ รวมถึงช่อง Lessons (เรียนอาชีพ) ช่องที่ 2 ที่แพงกว่าเดิม</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>ผู้เล่น</th><th>ช่องแอ็กชันที่เพิ่ม</th><th>เรื่องอื่น</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>ไม่มี</td><td>เริ่มด้วย <strong>0 Food</strong> ผู้ใหญ่กินคนละ <strong>3</strong> ตอนจ่ายอาหาร (เด็กเกิดใหม่ 1) ช่อง Forest (ป่า) เติมรอบละ 2 Wood ไม่ใช่ 3</td></tr>
+        <tr><td>2</td><td>ไม่มี</td><td>—</td></tr>
+        <tr><td>3</td><td>Grove (ป่าละเมาะ: +2 Wood), Hollow (แอ่งดิน: +1 Clay), Resource Market (ตลาดทรัพยากร: 1 Reed (ต้นอ้อ) หรือ Stone + 1 Food), Lessons</td><td>Lessons ช่องเสริม: <strong>2 Food</strong> ต่อ Occupation 1 ใบ</td></tr>
+        <tr class="hl"><td>4</td><td>Copse (ดงไม้เล็ก: +1 Wood), Grove (+2 Wood), Hollow (+2 Clay), Resource Market (1 Reed + 1 Stone + 1 Food), Lessons, Traveling Players (คณะละครเร่: +1 Food)</td><td>Lessons ช่องเสริม: Occupation 2 ใบแรก ใบละ <strong>1 Food</strong> หลังจากนั้นใบละ <strong>2 Food</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>การ์ดรอบมีอะไรบ้าง <span class="h-note">· ลำดับใน Stage เดียวกันเป็นแบบสุ่ม</span></h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Stage</th><th>รอบ</th><th>การ์ด</th><th>เก็บเกี่ยว</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>1–4</td><td>Sheep Market (ตลาดแกะ), Fencing (ล้อมรั้ว), Grain Utilization (หว่านหรืออบขนมปัง), Major Improvement</td><td>จบรอบ 4</td></tr>
+        <tr><td>2</td><td>5–7</td><td>Basic Wish for Children (อยากมีลูก), House Redevelopment (ปรับปรุงบ้าน), Western Quarry (เหมืองหินตะวันตก)</td><td>จบรอบ 7</td></tr>
+        <tr><td>3</td><td>8–9</td><td>Vegetable Seeds (เมล็ดผัก), Pig Market (ตลาดหมูป่า)</td><td>จบรอบ 9</td></tr>
+        <tr><td>4</td><td>10–11</td><td>Cattle Market (ตลาดวัว), Eastern Quarry (เหมืองหินตะวันออก)</td><td>จบรอบ 11</td></tr>
+        <tr><td>5</td><td>12–13</td><td>Urgent Wish for Children (อยากมีลูกด่วน), Cultivation (ไถและหว่าน)</td><td>จบรอบ 13</td></tr>
+        <tr class="hl"><td>6</td><td>14</td><td>Farm Redevelopment (ปรับปรุงฟาร์ม)</td><td>จบรอบ 14</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout callout--flag">
+    <span class="callout__label">ยังไม่ยืนยัน</span>
+    <p><strong>ของในกล่อง Special Edition</strong> กล่องนี้รวมเด็คและภาคเสริมเก่าของ Agricola ไว้เป็นกองการ์ดเดียว และเพิ่มภาคเสริมใหม่ชื่อ <strong>Irrigations (ชลประทาน)</strong> แต่เรายังไม่ได้ยืนยันว่าแต่ละเกมต้องสับเด็คไหนบ้าง การ์ดมีกี่ใบแน่ และ Special Edition ปรับกติกาตรงไหน เรื่องพวกนี้ให้ยึดคู่มือในกล่อง ส่วนการเล่น 5–6 คนต้องใช้ภาคเสริมแยก หน้านี้ไม่ได้พูดถึง</p>
+  </div>
+
+</section>
+
+<!-- ================================================================ TEACH -->
+<section class="panel" id="panel-play" role="tabpanel" aria-labelledby="tab-play" hidden>
+
+  <h2>วิธีเล่น</h2>
+  <p class="teachmeta"><span>⏱ ประมาณ 20 นาที</span><span>✋ วางกระดานฟาร์มของคุณไว้ตรงหน้า แล้วชี้ให้ดูไปด้วยตอนสอน</span></p>
+
+  <ul class="overview" aria-label="รู้จักเกมใน 60 วินาที">
+    <li><span class="overview__k">เป้าหมาย</span>สร้าง <strong>ฟาร์มที่ครบเครื่องที่สุด</strong> เกือบทุกอย่างได้แต้ม และหมวดไหนที่ข้ามไปจะเสียแต้ม</li>
+    <li><span class="overview__k">ใน 1 รอบ</span>เปิดแอ็กชันใหม่ 1 ใบ แล้วผลัดกันส่ง <strong>คนทีละ 1 ตัว</strong> ไปลงช่องแอ็กชันที่ว่าง และทำแอ็กชันนั้น</li>
+    <li><span class="overview__k">จบเกม</span>หลัง <strong>เก็บเกี่ยวของรอบ 14</strong> คิดแต้มฟาร์ม ใครแต้มมากสุดชนะ</li>
+  </ul>
+
+  <p>กล่องคำพูดตัวหนา เขียนไว้ให้อ่านออกเสียงได้เลย ส่วนบรรทัดตัวเล็กเป็นโน้ตสำหรับคนสอน</p>
+
+  <h3 class="beat"><span class="beat__n">0</span>เปิดเรื่อง <span class="h-note">30 วินาที</span></h3>
+  <p class="say">"ปี 1670 เราเป็นสามีภรรยาชาวไร่ อยู่กระท่อมไม้ 2 ห้อง ตลอด 14 รอบ เราจะไถดิน หว่านเมล็ด ล้อมรั้ว เลี้ยงสัตว์ ต่อห้องเพิ่ม แล้วก็มีลูก แต่ปัญหาคือเรื่องกิน ทั้งเกมจะมี 6 ครั้งที่ทุกคนในบ้านต้องได้กิน"</p>
+  <p class="why">ให้ทุกคนรู้สึกถึงแรงกดดันตั้งแต่ต้น: จะสร้างฟาร์ม หรือจะหาอาหาร ทุกอย่างในเกมโยงกับเรื่องนี้</p>
+
+  <h3 class="beat"><span class="beat__n">1</span>เทิร์นของเรา</h3>
+  <p class="say">"คน 1 ตัว ทำได้ 1 แอ็กชันต่อรอบ เริ่มจากผู้เล่นคนแรก ผลัดกันส่งคนทีละ 1 ตัวไปลงช่องแอ็กชันที่ว่าง แล้วทำแอ็กชันนั้นทันที ช่องไหนมีคนลงแล้ว คนอื่นใช้ไม่ได้จนกว่าจะขึ้นรอบใหม่"</p>
+  <p class="say">"ช่องที่มีลูกศร ของจะเพิ่มขึ้นทุกรอบ ถ้ารอบนี้ไม่มีใครเอา Wood (ไม้) รอบหน้าก็จะมี Wood เยอะขึ้นอีก"</p>
+  <p class="why">ชี้ช่อง Forest (ป่า), Clay Pit (บ่อดินเหนียว) และ Reed Bank (ดงต้นอ้อ) แล้ววางการ์ดรอบให้ดู 1 ใบ บอกว่าทุกรอบจะมีแอ็กชันใหม่เพิ่ม 1 ช่อง</p>
+
+  <h3 class="beat"><span class="beat__n">2</span>ช่วงเก็บเกี่ยว (Harvest) <span class="h-note">ตรงนี้สอนให้ละเอียด</span></h3>
+  <p class="say">"พอจบรอบ 4, 7, 9, 11, 13 และ 14 จะมีช่วงเก็บเกี่ยว ทำ 3 ขั้น ขั้นแรก เก็บพืช หยิบพืชออกจากแปลงที่ปลูกไว้แปลงละ 1 ชิ้น ขั้นที่ 2 จ่ายอาหาร ทุกคนกินคนละ 2 Food (อาหาร) ส่วนเด็กที่เกิดรอบนี้กินแค่ 1 Food ขั้นที่ 3 สัตว์ออกลูก สัตว์ชนิดไหนมีตั้งแต่ 2 ตัวขึ้นไป ได้ลูกเพิ่ม 1 ตัว ถ้ามีที่ให้อยู่"</p>
+  <p class="why">ชี้สัญลักษณ์เก็บเกี่ยวบนกระดาน เก็บเกี่ยวหลังจบรอบ 4, 7, 9, 11, 13 และ 14 ยิ่งเล่นยิ่งมาถี่ขึ้น</p>
+
+  <h3 class="beat"><span class="beat__n">3</span>หาอาหารไม่ทันต้องขอทาน <span class="h-note">จุดที่มือใหม่เจ็บตัว</span></h3>
+  <p class="say">"ถ้าจ่าย Food ไม่ครบ ขาดไปกี่ Food ก็ต้องหยิบการ์ด Begging (ขอทาน) เท่านั้นใบ แต่ละใบติดลบ 3 แต้มตอนจบ และไม่มีทางเอาออกได้เลย"</p>
+  <p class="say">"Grain (ข้าว) กับ Vegetable (ผัก) ดิบ กินได้เลย อันละ 1 Food แต่สัตว์กินไม่ได้ จนกว่าจะมี Fireplace (เตาผิง) หรือ Cooking Hearth (เตาทำอาหาร) ไว้ทำให้สุก"</p>
+  <p class="why">บอกตรงๆ ว่าเก็บเกี่ยวครั้งแรกคือท้ายรอบ 4 ตอนเริ่มมีแค่ 2–3 Food แต่คน 2 ตัวต้องกิน 4 Food ก่อนถึงตอนนั้นควรมีคนไปลง Day Laborer (รับจ้างรายวัน) หรือ Fishing (ตกปลา) หรือซื้อ Fireplace</p>
+
+  <h3 class="beat"><span class="beat__n">4</span>เพิ่มคนในบ้าน</h3>
+  <p class="say">"คนเยอะขึ้น ก็ทำแอ็กชันได้มากขึ้น แต่ก็มีปากท้องให้เลี้ยงมากขึ้นด้วย จะมีลูกได้ ต้องมีห้องมากกว่าจำนวนคน เพราะฉะนั้นต่อห้องก่อน ใช้ 5 Wood กับ 2 Reed (ต้นอ้อ) การ์ด 'Wish for Children' (อยากมีลูก) จะโผล่มาช่วงรอบ 5 ถึง 7 ส่วนท้ายเกมจะมี 'Urgent Wish for Children' (อยากมีลูกด่วน) ใบนี้มีลูกได้เลย ไม่ต้องมีห้องว่าง"</p>
+  <p class="why">เด็กที่เกิดรอบนี้ เริ่มทำแอ็กชันได้รอบหน้า แต่ต้องกินตั้งแต่ช่วงเก็บเกี่ยวครั้งถัดไป</p>
+
+  <h3 class="beat"><span class="beat__n">5</span>แปลงไร่ (Field) และพืช</h3>
+  <p class="say">"ไถแปลงก่อน แล้วค่อยหว่าน หว่าน 1 Grain จะกลายเป็น 3 ในแปลง หว่าน 1 Vegetable จะกลายเป็น 2 พอเก็บเกี่ยวแต่ละครั้ง ก็หยิบออกแปลงละ 1 ชิ้น ส่วนแปลงใหม่ต้องติดกับแปลงที่มีอยู่แล้ว"</p>
+
+  <h3 class="beat"><span class="beat__n">6</span>สัตว์</h3>
+  <p class="say">"สัตว์ต้องมีที่อยู่ รั้วชิ้นละ 1 Wood ต้องล้อมให้ปิดสนิทเป็นคอก (Pasture) คอกเลี้ยงสัตว์ได้ช่องละ 2 ตัว และต้องเป็นชนิดเดียวกันทั้งคอก วางโรงนา (Stable) ในคอก จะเลี้ยงได้เพิ่มเป็น 2 เท่า หรือวางโรงนาเดี่ยวๆ ก็เลี้ยงได้ 1 ตัว แล้วก็เลี้ยงสัตว์ไว้ในบ้านได้อีก 1 ตัว"</p>
+  <p class="why">สัตว์ที่ไม่มีที่อยู่ ต้องเอาไปทำอาหารหรือคืนกองกลาง ส่วนการย้ายสัตว์ไปมาทำได้ฟรีทุกเมื่อ</p>
+
+  <h3 class="beat"><span class="beat__n">7</span>การ์ดและของอัปเกรด</h3>
+  <p class="say">"ในมือเรามี Occupation (อาชีพ) 7 ใบ กับ Minor Improvement (ของอัปเกรดเล็ก) 7 ใบ ซึ่งมีแค่เราที่เล่นได้ Occupation เล่นที่ช่อง Lessons (เรียนอาชีพ) ใบแรกฟรี ส่วน Minor Improvement เล่นได้เมื่อแอ็กชันบอกให้เล่น แล้วก็มี Major Improvement (ของอัปเกรดใหญ่) 10 ใบบนกระดานข้างๆ ใครจะซื้อก็ได้ พวกนี้แหละที่ใช้ทำอาหารกับอบขนมปัง"</p>
+  <p class="why">ให้ทุกคนอ่านการ์ดในมือระหว่างที่สอน ยังไม่ต้องอธิบายการ์ดทีละใบ</p>
+
+  <h3 class="beat"><span class="beat__n">8</span>คิดแต้ม</h3>
+  <p class="say">"ตอนจบ เราได้แต้มจากแปลงไร่ คอก Grain, Vegetable สัตว์แต่ละชนิด โรงนาที่อยู่ในคอก ห้อง Clay (ดินเหนียว) หรือห้อง Stone (หิน) คนตัวละ 3 แต้ม และแต้มบนการ์ด หมวดไหนไม่มีเลย เสีย 1 แต้ม ช่องในฟาร์มที่ไม่ได้ใช้ เสียช่องละ 1 แต้ม และการ์ด Begging เสียใบละ 3 แต้ม"</p>
+  <p class="why">เปิดตารางแต้มบนกระดานส่วนขยายให้ดู "มีทุกอย่างอย่างละนิด" ดีกว่า "มีอย่างเดียวเยอะๆ"</p>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>เคล็ดลับเกมแรก</h3>
+      <ul>
+        <li><strong>วางแผนอาหารของรอบ 4 ตั้งแต่รอบ 1</strong> ก่อนเก็บเกี่ยวทุกครั้ง นับจำนวนคน × 2</li>
+        <li><strong>รีบหาเตามาไว้</strong> Fireplace เปลี่ยนสัตว์กับ Vegetable เป็น Food ได้ทุกเมื่อ</li>
+        <li><strong>มีลูกได้เมื่อไหร่ก็มีเลย</strong> คนเยอะขึ้นก็ทำแอ็กชันได้มากขึ้น ยิ่งเกิดเร็วยิ่งได้ใช้หลายรอบ</li>
+        <li><strong>มีให้ครบทุกหมวด</strong> สัตว์ชนิดหนึ่งแค่ 1 ตัว ก็เปลี่ยนจาก −1 เป็น +1 ต่างกันถึง 2 แต้ม</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>ยังไม่ต้องสอน</h3>
+      <ul class="pills">
+        <li>ข้อความบนการ์ดแต่ละใบ</li>
+        <li>Clay Oven (เตาอบดิน) / Stone Oven (เตาอบหิน)</li>
+        <li>โบนัสของ Joinery (โรงไม้), Pottery (โรงปั้นหม้อ) และ Basketmaker (โรงสานตะกร้า)</li>
+        <li>ต้องมีกี่ชิ้นถึงได้กี่แต้ม</li>
+        <li>การปรับปรุงบ้านเป็น Stone</li>
+        <li>การดราฟต์การ์ด</li>
+      </ul>
+      <p class="why" style="margin-bottom:0">ทั้งหมดนี้รอให้เจอในเกมก่อนค่อยอธิบายก็ได้</p>
+    </div>
+  </div>
+
+</section>
+
+<!-- ================================================================ FAQ -->
+<section class="panel" id="panel-faq" role="tabpanel" aria-labelledby="tab-faq" hidden>
+  <h2>ถามบ่อย</h2>
+  <p>กติกาที่คนเถียงกันบ่อยบนโต๊ะ พิมพ์แค่ไม่กี่คำ เว้นวรรคระหว่างคำ สลับลำดับได้</p>
+  <div class="faqbar">
+    <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span class="sr-only">ค้นหาในถามบ่อย</span><input id="faqSearch" type="search" placeholder="เช่น สัตว์เลี้ยง, renovate, ขอทาน…" autocomplete="off" enterkeyhint="search"></label>
+    <div class="faqmeta">
+      <span class="faqcount" id="faqCount"></span>
+      <span class="faqmeta__btns"><button class="chip" id="expandAll" type="button">เปิดทั้งหมด</button><button class="chip" id="collapseAll" type="button">ปิดทั้งหมด</button></span>
+    </div>
+    <div class="chips" id="faqChips"></div>
+  </div>
+  <div id="faqResults"></div>
+  <div class="empty" id="faqEmpty">ไม่พบคำตอบ ลองพิมพ์แค่คำเดียว หรือแตะ <strong>ทั้งหมด</strong> ด้านบน</div>
+</section>
+
+<!-- ================================================================ QUICK REF -->
+<section class="panel" id="panel-ref" role="tabpanel" aria-labelledby="tab-ref" hidden>
+
+  <h2>สรุปย่อ</h2>
+
+  <div class="tool" id="roundTool">
+    <h3>ตัวนับรอบและช่วงเก็บเกี่ยว</h3>
+    <p class="tool__hint" style="margin-top:0">แตะ + ทุกครั้งที่เปิดการ์ดรอบใบใหม่ ทั้งเกมมี 14 รอบ เก็บเกี่ยว 6 ครั้ง</p>
+    <div class="stepper">
+      <button type="button" data-dec aria-label="รอบก่อนหน้า">−</button>
+      <output data-out aria-live="polite"></output>
+      <button type="button" data-inc class="primary" aria-label="รอบถัดไป">+</button>
+    </div>
+    <div class="btn-row"><span class="dots" aria-hidden="true" data-dots><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></div>
+    <div class="ticker__step">
+      <p class="ticker__n" data-stage></p>
+      <p class="ticker__t" data-next></p>
+      <p class="ticker__d" data-todo></p>
+    </div>
+    <div class="btn-row"><button class="btn btn--ghost" type="button" data-reset>เริ่มเกมใหม่</button></div>
+  </div>
+
+  <div class="tool" id="scoreTool">
+    <h3>เครื่องคิดแต้ม</h3>
+    <p class="tool__hint" style="margin-top:0">คิดทีละฟาร์ม · Grain กับ Vegetable ให้นับทั้งในกองของคุณ <strong>และ</strong> ในแปลง <strong>แต้มการ์ด</strong> = แต้มที่พิมพ์บนการ์ด Improvement บวกแต้มโบนัส ตัวเลขจะจำไว้ในเครื่องนี้จนกว่าจะกดล้าง</p>
+    <div class="calc__out" id="scoreTotal" aria-live="polite">รวม: 0 แต้ม</div>
+    <div class="grid2" id="scoreRows"></div>
+    <div id="scoreBig"></div>
+    <div class="btn-row"><button class="btn btn--ghost" type="button" id="scoreReset">ล้างเพื่อคิดฟาร์มถัดไป</button></div>
+  </div>
+
+  <h3>ตารางแต้ม <span class="h-note">· Revised Edition</span></h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>หมวด</th><th>−1</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead>
+      <tbody>
+        <tr><td>แปลงไร่ (Field)</td><td>0&#8288;–&#8288;1</td><td>2</td><td>3</td><td>4</td><td>5+</td></tr>
+        <tr><td>คอก (Pasture)</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4+</td></tr>
+        <tr><td>Grain</td><td>0</td><td>1&#8288;–&#8288;3</td><td>4&#8288;–&#8288;5</td><td>6&#8288;–&#8288;7</td><td>8+</td></tr>
+        <tr><td>Vegetable</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4+</td></tr>
+        <tr><td>Sheep (แกะ)</td><td>0</td><td>1&#8288;–&#8288;3</td><td>4&#8288;–&#8288;5</td><td>6&#8288;–&#8288;7</td><td>8+</td></tr>
+        <tr><td>Wild boar (หมูป่า)</td><td>0</td><td>1&#8288;–&#8288;2</td><td>3&#8288;–&#8288;4</td><td>5&#8288;–&#8288;6</td><td>7+</td></tr>
+        <tr><td>Cattle (วัว)</td><td>0</td><td>1</td><td>2&#8288;–&#8288;3</td><td>4&#8288;–&#8288;5</td><td>6+</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card">
+    <ul>
+      <li><strong>ช่องในฟาร์มที่ไม่ได้ใช้:</strong> −1 ต่อช่อง</li>
+      <li><strong>โรงนาที่อยู่ในรั้ว:</strong> หลังละ 1 (สูงสุด 4) โรงนานอกรั้วไม่ได้แต้ม</li>
+      <li><strong>ห้อง:</strong> Clay (ดินเหนียว) ห้องละ 1, Stone (หิน) ห้องละ 2, Wood (ไม้) ได้ 0</li>
+      <li><strong>คน:</strong> ตัวละ 3 (สูงสุด 15)</li>
+      <li><strong>การ์ด:</strong> แต้มที่พิมพ์บน Improvement บวกแต้มโบนัสจากข้อความบนการ์ด</li>
+      <li><strong>การ์ด Begging (ขอทาน):</strong> −3 ต่อใบ</li>
+      <li><strong>แต้มเท่ากัน:</strong> ใครเหลือทรัพยากรก่อสร้างมากสุดชนะ ถ้ายังเท่ากันอีก ให้ครองอันดับร่วมกัน</li>
+    </ul>
+  </div>
+
+  <h3>1 รอบใน 5 ข้อ</h3>
+  <ol class="steps">
+    <li><strong>เปิดการ์ดรอบ</strong> ใบบนสุด วางลงช่องของรอบนี้ ถ้าการ์ดของใครเคยวางของรอไว้ในช่องนี้ ให้เจ้าของหยิบไป</li>
+    <li><strong>เติมของ</strong> ในช่องสะสม (ช่องที่มีลูกศร) ทุกช่อง ช่องที่ยังมีของค้างอยู่ก็เติมด้วย</li>
+    <li>เริ่มจากผู้เล่นคนแรก <strong>ผลัดกันส่งคนทีละ 1 ตัว</strong> ไปลงช่องที่ว่าง แล้วทำแอ็กชันของช่องนั้น</li>
+    <li>ทุกคนส่งคนครบแล้ว <strong>พาทุกคนกลับบ้าน</strong> เด็กเกิดใหม่ย้ายเข้าห้องของตัวเอง</li>
+    <li>จบรอบ 4, 7, 9, 11, 13, 14: <strong>เก็บเกี่ยว (Harvest)</strong> ทำตามลำดับ เก็บพืช จ่ายอาหาร สัตว์ออกลูก</li>
+  </ol>
+
+  <h3>กติกาที่ผิดแล้วเกมพัง</h3>
+  <div class="card">
+    <ol>
+      <li><strong>เก็บเกี่ยวแต่ละครั้ง จ่ายคนละ 2 Food</strong> (เด็กที่เกิดรอบนั้นจ่าย 1) ถ้าขาด โดน <strong>−3 ต่อการ์ด Begging 1 ใบ</strong> ติดตัวไปจนจบ</li>
+      <li><strong>สัตว์ไม่ใช่อาหาร</strong> ถ้าไม่มี Fireplace (เตาผิง), Cooking Hearth (เตาทำอาหาร) หรือการ์ดที่ทำอาหารได้</li>
+      <li><strong>Wish for Children (อยากมีลูก) ต้องมีห้องมากกว่าคน</strong> คนที่ออกไปอยู่บนช่องแอ็กชันก็ต้องนับ</li>
+      <li><strong>คอก (Pasture) เลี้ยงได้ช่องละ 2 ตัว ชนิดเดียวกันทั้งคอก</strong> โรงนาในคอกแต่ละหลังเพิ่มความจุเป็น 2 เท่า และเลี้ยงสัตว์ในบ้านได้ 1 ตัว</li>
+      <li><strong>ปรับปรุงบ้านต้องทำทั้งหลังพร้อมกัน</strong> Wood → Clay → Stone และต่อห้องใหม่ได้เฉพาะวัสดุเดียวกับบ้านตอนนั้น</li>
+      <li><strong>ไม่มีคอกเลย โดน −1 พืชหรือสัตว์ชนิดไหนไม่มีเลย ก็โดนชนิดละ −1</strong> มีแปลงไร่ไม่ถึง 2 แปลงก็โดน −1 และช่องในฟาร์มที่ไม่ได้ใช้ โดนช่องละ −1</li>
+      <li><strong>ไม่มีการจั่วการ์ดเพิ่ม:</strong> การ์ด 7 + 7 ใบตอนเริ่ม คือทั้งหมดที่ได้</li>
+    </ol>
+  </div>
+
+</section>
+
+<footer class="sitefoot">
+  <p><strong>ตัวช่วยข้างโต๊ะที่ผู้เล่นทำเอง ไม่เป็นทางการ สำหรับ Agricola: Special Edition</strong> (Lookout Games ร่วมกับ Awaken Realms ผู้ออกแบบ Uwe Rosenberg) เกมหลัก 1–4 คน ใช้กติกา Revised Edition ปี 2016</p>
+  <p>ที่มา: คู่มือและภาคผนวก Revised Edition ภาษาอังกฤษของ Lookout Games (2016) และประกาศแคมเปญ Special Edition ของ Awaken Realms</p>
+  <p>ถ้าข้อมูลไม่ตรงกัน ให้ยึดคู่มือทางการ <a href="index.html">← เกมทั้งหมด</a></p>
+</footer>
+
+</div>
+</main>
+
+<button class="iconbtn totop" id="toTop" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
+<script src="assets/app.js"></script>
+<script src="data/agricola-th.js"></script>
+<script>
+/* Agricola: round & harvest tracker */
+(function () {
+  var HARVESTS = [4, 7, 9, 11, 13, 14];
+  var STAGES = [
+    { s: 1, from: 1, to: 4, cards: 'Sheep Market, Fencing, Grain Utilization, Major Improvement' },
+    { s: 2, from: 5, to: 7, cards: 'Basic Wish for Children, House Redevelopment, Western Quarry' },
+    { s: 3, from: 8, to: 9, cards: 'Vegetable Seeds, Pig Market' },
+    { s: 4, from: 10, to: 11, cards: 'Cattle Market, Eastern Quarry' },
+    { s: 5, from: 12, to: 13, cards: 'Urgent Wish for Children, Cultivation' },
+    { s: 6, from: 14, to: 14, cards: 'Farm Redevelopment' }
+  ];
+  TableAids.stepper('roundTool', {
+    min: 1, max: 14, value: 1, key: 'agricola-round',
+    render: function (n) {
+      var h = HARVESTS.indexOf(n) > -1;
+      return 'รอบ ' + n + '<small>' + (n === 14 ? 'รอบสุดท้าย + เก็บเกี่ยว' : h ? 'รอบนี้มีเก็บเกี่ยว' : 'ไม่มีเก็บเกี่ยว') + '</small>';
+    },
+    change: function (n, el) {
+      var next = HARVESTS.filter(function (r) { return r >= n; })[0];
+      var st = STAGES.filter(function (x) { return n >= x.from && n <= x.to; })[0];
+      el.querySelectorAll('[data-dots] .dot').forEach(function (d, i) { d.classList.toggle('lit', HARVESTS[i] < n); });
+      el.querySelector('[data-stage]').textContent = 'Stage ' + st.s + ' · รอบ ' + st.from + (st.to > st.from ? '–' + st.to : '') + ' · ' + st.cards;
+      var left = next - n;
+      el.querySelector('[data-next]').textContent = left === 0
+        ? (n === 14 ? 'เก็บเกี่ยวครั้งสุดท้ายตอนจบรอบนี้ แล้วคิดแต้ม' : 'เก็บเกี่ยวท้ายรอบนี้')
+        : 'เก็บเกี่ยวครั้งต่อไป: ท้ายรอบ ' + next + ' (อีก ' + left + ' รอบหลังจากรอบนี้)';
+      el.querySelector('[data-todo]').innerHTML = left === 0
+        ? '<strong>1 เก็บพืช:</strong> หยิบพืช 1 ชิ้นจากทุกแปลงที่ปลูกไว้ <strong>2 จ่ายอาหาร:</strong> คนละ 2 Food (อาหาร) เด็กที่เกิดรอบนี้ 1 Food ขาดกี่ Food หยิบการ์ด Begging (ขอทาน) เท่านั้นใบ (ใบละ −3) <strong>3 สัตว์ออกลูก:</strong> ชนิดไหนมี 2 ตัวขึ้นไป ได้ลูก 1 ตัว ถ้ามีที่อยู่'
+        : 'นับ Food (อาหาร) ไว้เลย: <strong>คนละ 2</strong> ส่วนเด็กที่เกิดในรอบเก็บเกี่ยวกิน 1 Food · Grain (ข้าว) กับ Vegetable (ผัก) ดิบใช้แทนได้อันละ 1 Food แต่สัตว์ต้องมี Improvement (ของอัปเกรด) ที่ทำอาหารได้ก่อน';
+    }
+  });
+})();
+
+/* Agricola: end-game scoring calculator (Revised Edition scoring chart) */
+(function () {
+  function tier(n, steps) { /* steps = minimum counts for 1,2,3,4 points; 0 of the thing = -1 */
+    if (n === 0) return -1;
+    var p = 0; steps.forEach(function (s) { if (n >= s) p++; }); return p;
+  }
+  var CATS = [
+    { k: 'fields',   label: 'แปลงไร่ (Field)',     max: 15, pts: function (n) { return n <= 1 ? -1 : Math.min(n - 1, 4); } },
+    { k: 'pastures', label: 'คอก (Pasture)',        max: 15, pts: function (n) { return n === 0 ? -1 : Math.min(n, 4); } },
+    { k: 'grain',    label: 'Grain (ข้าว)',           max: 60, pts: function (n) { return tier(n, [1, 4, 6, 8]); } },
+    { k: 'veg',      label: 'Vegetable (ผัก)',      max: 40, pts: function (n) { return n === 0 ? -1 : Math.min(n, 4); } },
+    { k: 'sheep',    label: 'Sheep (แกะ)',           max: 60, pts: function (n) { return tier(n, [1, 4, 6, 8]); } },
+    { k: 'boar',     label: 'Wild boar (หมูป่า)',       max: 60, pts: function (n) { return tier(n, [1, 3, 5, 7]); } },
+    { k: 'cattle',   label: 'Cattle (วัว)',          max: 60, pts: function (n) { return tier(n, [1, 2, 4, 6]); } },
+    { k: 'unused',   label: 'ช่องที่ไม่ได้ใช้',   max: 13, pts: function (n) { return -n; } },
+    { k: 'stables',  label: 'โรงนาในรั้ว (Stable)',  max: 4,  pts: function (n) { return n; } },
+    { k: 'clay',     label: 'ห้อง Clay (ดินเหนียว)',      max: 15, pts: function (n) { return n; } },
+    { k: 'stone',    label: 'ห้อง Stone (หิน)',     max: 15, pts: function (n) { return n * 2; } },
+    { k: 'people',   label: 'คนในบ้าน',  min: 2, value: 2, max: 5, pts: function (n) { return n * 3; } },
+    { k: 'begging',  label: 'การ์ด Begging (ขอทาน)',   max: 40, pts: function (n) { return n * -3; } },
+    { k: 'penalty',  label: 'แต้มติดลบจากการ์ด',  max: 40, pts: function (n) { return -n; } },
+    { k: 'cards',    label: 'แต้มการ์ด', max: 99, big: true, pts: function (n) { return n; } }
+  ];
+  var rows = document.getElementById('scoreRows');
+  var big = document.getElementById('scoreBig');
+  var totalEl = document.getElementById('scoreTotal');
+  var vals = {}, ctrls = [];
+
+  function fmt(p) { return (p > 0 ? '+' : p < 0 ? '−' : '') + Math.abs(p); }
+  function total() {
+    var t = 0; CATS.forEach(function (c) { t += c.pts(vals[c.k]); });
+    totalEl.innerHTML = 'รวม: ' + (t < 0 ? '−' + Math.abs(t) : t) + ' แต้ม';
+  }
+
+  CATS.forEach(function (c) {
+    var box = document.createElement('div');
+    box.innerHTML =
+      '<div class="stepper">' +
+      '<button type="button" data-dec aria-label="' + c.label + ': ลด 1">−</button>' +
+      '<output data-out aria-live="polite"></output>' +
+      '<button type="button" data-inc class="primary" aria-label="' + c.label + ': เพิ่ม 1">+</button>' +
+      '</div>' +
+      (c.big ? '<div class="btn-row" style="margin-top:8px"><button class="btn btn--ghost" type="button" data-dec="5">−5</button><button class="btn btn--ghost" type="button" data-inc="5">+5</button></div>' : '');
+    (c.big ? big : rows).appendChild(box);
+    ctrls.push({ c: c, s: TableAids.stepper(box, {
+      min: c.min || 0, max: c.max, value: c.value, key: 'agricola-score-' + c.k,
+      render: function (n) { return n + '<small>' + c.label + ' · ' + fmt(c.pts(n)) + '</small>'; },
+      change: function (n) { vals[c.k] = n; total(); }
+    }) });
+  });
+
+  document.getElementById('scoreReset').addEventListener('click', function () {
+    ctrls.forEach(function (x) { x.s.set(x.c.value || x.c.min || 0); });
+    TableAids.toast('ล้างแต้มแล้ว');
+  });
+})();
+</script>
+</body>
+</html>

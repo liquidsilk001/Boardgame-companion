@@ -10,13 +10,15 @@
 - **FAQ search:** type a few words in any order, filter by topic, and see matches highlighted. Press `/` to search. Searches from the landing page open with the box pre-filled.
 - **Saved state:** setup checklists, with progress and reset, and each game's Quick ref tool are now kept on the device until you reset them.
 - **Consistent pages:** each game has a 60-second overview, a teach script with a time pill, parallel setup lanes, and dashed **Unverified** boxes for unconfirmed claims. There are dark and light themes and a bottom tab bar on phones.
-- **New game:** Agricola: Special Edition, with a round and harvest tracker and an end-game scoring calculator.
+- **New games:** Agricola: Special Edition, Unfathomable, and Dune: Imperium – Uprising.
+- **Thai pages:** Agricola, Unfathomable, Nemesis: Lockdown and Dune: Imperium – Uprising have a ไทย button.
+- **Setup pictures:** Unfathomable and Dune show the finished table and each setup step as simple drawings.
 - **Nemesis: Lockdown deep revision:** a two-stage teach with a worked first round, FAQ grown from 55 to 68 entries, a reorganised Quick ref, and a new round counter.
 
 ### How to read the rules sections
 **Corrected** means the page wording changed. Each item gives the new wording, the old wording in brackets, and the auditor's confidence. **Please verify** items were left unchanged or flagged Unverified and are worth checking against your rulebook.
 
-Sources: World Wonders, Magical Athlete and Long Shot were checked against third-party transcriptions, plus a review for Long Shot, not publisher PDFs. Nemesis: Lockdown was checked against third-party copies of the publisher's rulebook and FAQ. King of Tokyo and Agricola were checked against publisher PDFs. Forest Shuffle, Heat, Skull, Faraway and Sub Terra II name no external source.
+Sources: World Wonders, Magical Athlete and Long Shot were checked against third-party transcriptions, plus a review for Long Shot, not publisher PDFs. Nemesis: Lockdown was checked against third-party copies of the publisher's rulebook and FAQ. King of Tokyo, Agricola, Unfathomable and Dune: Imperium – Uprising were checked against publisher PDFs. Forest Shuffle, Heat, Skull, Faraway and Sub Terra II name no external source.
 
 ### Forest Shuffle
 Source checked: no external source named; the corrections are reasoned from the rules. The footer cites the Lookout rulebook (rev. 260209) and the publisher FAQ.
@@ -235,3 +237,30 @@ Source checked: Lookout Games' English Revised Edition (2016) rulebook and appen
 - Feeding: the page doesn't say you must convert crops before begging, because the Revised rulebook doesn't spell it out.
 
 **Also changed:** a teach in 9 beats that covers harvest and feeding first, and an FAQ of 32 entries in 6 categories. New tools: a round and harvest tracker (rounds 1–14) and a 15-row scoring calculator, both saved.
+
+### Unfathomable
+Source checked: Fantasy Flight Games' Learn to Play and Rules Reference PDFs (v5), from the publisher's site. No official FAQ or errata was found.
+
+**New page**
+- 3–6 players. Setup starts with a numbered picture of the finished table and 9 step-by-step pictures, all drawn for this site, plus a link to the real photos in the official rulebook.
+- Quick ref has a resource tracker and a skill-check calculator. The FAQ has 68 entries.
+
+**Please verify**
+- "The old Captain does not get the title back" is implied by Rules Reference 49.3–49.4, not stated.
+- Character starting spaces, items and feats are not in the PDFs, so the page tells you to read the cards.
+- The yellow warning levels, the first-game tips and the 15-minute teach time are ours, not rules.
+
+### Dune: Imperium – Uprising
+Source checked: Dire Wolf's main rulebook and Rules Supplements PDFs (12 October 2023) and the official FAQ (13 January 2025).
+
+**New page**
+- Written around the 6-player team game, with a numbered picture of the finished table, 9 step-by-step pictures and close-ups of an Ally's and a Commander's area.
+- Quick ref has a team score tracker and a combat strength calculator. The FAQ has 56 entries.
+
+**Please verify**
+- Read from photos, not the rules text: the level-4 bonuses for Great Houses (2 troops), Spacing Guild (3 Solari) and Fringe Worlds (1 Spy), the 6-player board space list, and the Commanders' own boards. These are marked Unverified on the page.
+- The leaders suggested as easy are our own pick, not from the rulebook.
+- "Teammates are not opponents" is our reading of the updated Japanese 6-player page.
+- Sandworm cards that don't mention Maker Hooks, for Shaddam's team: the rules don't cover this. Agree before you play.
+- 5 players: no official rules were found, so the page says 1–4 or 6.
+- Playing time (60–120 min) comes from retailer listings.
