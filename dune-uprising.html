@@ -796,7 +796,7 @@
     if (!units) { out.innerHTML = 'Strength: 0<br><span class="tool__hint">You need at least 1 troop or sandworm in the Conflict.</span>'; return; }
     out.innerHTML = 'Strength: ' + total + '<br><span class="tool__hint">' +
       (v.troops * 2) + ' from troops, ' + (v.worms * 3) + ' from sandworms, ' + (v.swords + v.master * 2) + ' from swords.' +
-      (total > 20 ? ' Turn the marker to the +20 side, on space ' + (total - 20) + '.' : '') +
+      (total > 40 ? ' That is more than the marker can show (40). Remember the number.' : total > 20 ? ' Turn the marker to the +20 side, on space ' + (total - 20) + '.' : '') +
       (v.worms ? ' With a sandworm, any prize you take is doubled.' : '') + '</span>';
   }
   [['troops', 'stTroops', 'Troops × 2', 12], ['worms', 'stWorms', 'Sandworms × 3', null], ['swords', 'stSwords', 'Swords × 1', null], ['master', 'stMaster', 'Bonus tokens × 2', 2]].forEach(function (f) {

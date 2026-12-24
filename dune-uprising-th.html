@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dune: Imperium – Uprising — จัดเกม วิธีเล่น และถามบ่อย · Table Aids</title>
+<meta name="description" content="ตัวช่วยเล่น Dune: Imperium – Uprising ภาษาไทย ฉบับไม่เป็นทางการ ทำมาสำหรับเกมทีม 6 คน: รูปจัดเกมทีละขั้น บทสอนเกมแบบง่าย ค้นหาคำถามเรื่องกฎ ตัวนับแต้มทีม และตัวช่วยคิดพลังรบ">
+<meta name="theme-color" content="#130f0b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Table Aids">
+<link rel="stylesheet" href="assets/app.css">
+<style>:root{--hue:60;--accent-d:#f0a04b;--accent-l:#a3560f}</style>
+<script>try{var t=(localStorage.getItem('tableaids-theme')||'').replace(/"/g,'');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}</script>
+</head>
+<body data-game="dune-uprising">
+<a class="skip" href="#main">ข้ามไปที่เนื้อหา</a>
+
+<!-- ============ top bar (identical on every game page except the title) ============ -->
+<header class="topbar">
+  <div class="topbar__in">
+    <a class="iconbtn" href="index.html" aria-label="เกมทั้งหมด"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg><span class="lbl">เกมทั้งหมด</span></a>
+    <p class="topbar__title">Dune: Uprising</p>
+    <span class="topbar__spacer"></span>
+    <a class="iconbtn" data-lang-link href="dune-uprising.html" lang="en" hreflang="en">English</a>
+    <button class="iconbtn" id="wakeBtn" type="button" aria-pressed="false" aria-label="เปิดหน้าจอค้างไว้" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/><path d="M6 2v2M10 2v2M14 2v2"/></svg><span class="lbl">จอไม่ดับ</span></button>
+    <button class="iconbtn" id="themeBtn" type="button" aria-label="เปลี่ยนธีม"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span class="lbl">สว่าง</span></button>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap" style="padding-bottom:0">
+  <section class="hero">
+    <img class="hero__art" src="assets/art/dune-uprising.svg" alt="เนินทะเลทรายยามเย็นใต้ดวงจันทร์สองดวง มีหนอนทรายยักษ์โผล่โค้งขึ้นมาจากทราย" width="800" height="300">
+    <div class="hero__body">
+      <p class="eyebrow">ตัวช่วยข้างโต๊ะ · ไม่เป็นทางการ</p>
+      <h1>Dune: Imperium – Uprising</h1>
+      <p class="lede">ส่ง Agent (คนงาน) ออกไป ซื้อการ์ดที่ดีขึ้น แล้วสู้แย่งดาวทะเลทราย หน้านี้ทำมาสำหรับ<strong>เล่น 6 คน แบ่งสองทีม ทีมละสามคน</strong></p>
+      <ul class="meta">
+        <li><b>1–4 หรือ 6</b> คน</li>
+        <li><b>60–120</b> นาที</li>
+        <li>สอนเกม <b>~15 นาที</b></li>
+        <li>Dire Wolf Digital</li>
+        <li>ผู้ออกแบบ <b>Paul Dennen</b></li>
+      </ul>
+    </div>
+  </section>
+</div>
+
+<!-- ============ tabs (identical on every game page) ============ -->
+<nav class="tabs" aria-label="หมวด">
+  <div class="tabs__in">
+    <div class="tabs__track" role="tablist">
+      <button class="tab" role="tab" id="tab-setup" aria-controls="panel-setup" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg><span>จัดเกม</span></button>
+      <button class="tab" role="tab" id="tab-play" aria-controls="panel-play" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span class="tab__long">วิธีเล่น</span><span class="tab__short">วิธีเล่น</span></button>
+      <button class="tab" role="tab" id="tab-faq" aria-controls="panel-faq" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M9.2 9.2a3 3 0 0 1 5.6 1.3c0 2-2.8 2.5-2.8 4"/><circle cx="12" cy="17.6" r=".6" fill="currentColor"/></svg><span>ถามบ่อย</span></button>
+      <button class="tab" role="tab" id="tab-ref" aria-controls="panel-ref" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><span class="tab__long">สรุปย่อ</span><span class="tab__short">สรุปย่อ</span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<!-- ================================================================ SETUP -->
+<section class="panel" id="panel-setup" role="tabpanel" aria-labelledby="tab-setup">
+
+  <h2>จัดเกมสำหรับ 6 คน <span class="h-note">· ครั้งแรกใช้เวลา 15–20 นาที</span></h2>
+  <p>เกมนี้เล่นเป็น<strong>ทีม 3 ต่อ 3</strong> แต่ละทีมมี <strong>Commander (หัวหน้าทีม) 1 คน</strong> และ <strong>Ally (ลูกทีมสายรบ) 2 คน</strong><br>ในรูป <strong>สีฟ้า</strong>คือทีม Muad’Dib <strong>สีทอง</strong>คือทีม Shaddam ชิ้นส่วนจริงในกล่องเป็นสีอื่น</p>
+
+  <h3>โต๊ะที่จัดเสร็จแล้ว</h3>
+  <p>จัดเสร็จแล้ว โต๊ะจะหน้าตาแบบนี้ แตะที่รูปเพื่อขยาย</p>
+  <figure class="bigpic">
+    <a href="assets/art/dune-uprising-setup-6p.svg"><img src="assets/art/dune-uprising-setup-6p.svg" width="700" height="1016" alt="ภาพโต๊ะทั้งหมดจากด้านบน พร้อมเริ่มเล่น กระดานอยู่ตรงกลาง พื้นที่ของ Shaddam อยู่ด้านบน พื้นที่ของ Muad’Dib อยู่ด้านล่าง Ally นั่งซ้าย 2 คน ขวา 2 คน กองการ์ดอยู่เหนือกระดาน กองกลางอยู่ใต้กระดาน เลข 1 ถึง 20 ตรงกับรายการใต้รูป"></a>
+    <figcaption>กองการ์ดกับกองกลางจะวางด้านไหนของกระดานก็ได้ที่ยังว่าง แต่ที่นั่งต้องเรียงตามรูปเท่านั้น</figcaption>
+  </figure>
+  <p><a class="btn" href="https://d19y2ttatozxjp.cloudfront.net/pdfs/DUNE_IMPERIUM_UPRISING_Rules_Supplements_23-10-12.pdf#page=8" target="_blank" rel="noopener">ดูรูปถ่ายของจริง แบบ 6 คน: กติกาเสริมทางการ หน้า 8 (PDF ภาษาอังกฤษ)</a></p>
+  <p><a class="btn" href="https://d19y2ttatozxjp.cloudfront.net/pdfs/DUNE_IMPERIUM_UPRISING_Main_Rulebook_23-10-12.pdf#page=4" target="_blank" rel="noopener">ดูรูปถ่ายของจริง การจัดเกมหลัก: คู่มือทางการ หน้า 4–5 (PDF ภาษาอังกฤษ)</a></p>
+  <div class="grid2">
+    <div class="card">
+      <ol>
+        <li><strong>กระดาน</strong> ใช้ด้านสำหรับ 6 คน</li>
+        <li><strong>Shield Wall (กำแพงหินกันหนอนทราย)</strong> วางใต้ช่อง Spice Refinery (โรงกลั่น)</li>
+        <li><strong>โทเคน Alliance (พันธมิตร)</strong> วางบนสุดของแทร็กละ 1 อัน</li>
+        <li><strong>กอง Conflict (การ์ดศึก บอกรางวัล)</strong> 9 ใบ คว่ำหน้า</li>
+        <li><strong>กอง Imperium (การ์ดที่ซื้อได้)</strong> สับแล้ววางคว่ำหน้า</li>
+        <li><strong>Imperium Row (แถวการ์ดที่วางขาย)</strong> 5 ใบ หงายหน้า</li>
+        <li><strong>Reserve (การ์ดขายประจำ)</strong> 2 กอง หงายหน้า</li>
+        <li><strong>กอง Intrigue (การ์ดแผนลับ)</strong> สับแล้ววางคว่ำหน้า</li>
+        <li><strong>Contract (ภารกิจเล็ก ๆ)</strong> วางหงายบนกระดาน 2 อัน</li>
+        <li><strong>กองกลาง</strong> มีเงิน, spice (สไปซ์), water (น้ำ), หนอนทราย และ Maker Hooks (ตะขอเรียกหนอนทราย)</li>
+      </ol>
+    </div>
+    <div class="card">
+      <ol start="11">
+        <li><strong>Swordmaster (ครูดาบ คือคนงานตัวพิเศษ)</strong> กับโทเคนโบนัส 6 อัน</li>
+        <li><strong>พื้นที่ของ Ally</strong> มีทั้งหมด 4 ที่</li>
+        <li><strong>ลูกบาศก์บนแทร็ก</strong> Ally ทุกคนวางแทร็กละ 1 ลูก</li>
+        <li><strong>Garrison (ค่ายทหาร)</strong> ใส่ทหารให้ Ally คนละ 3 ลูก</li>
+        <li><strong>แผ่นนับแต้ม</strong> Ally อยู่ที่ 1 ส่วน Commander อยู่ที่ 4</li>
+        <li><strong>Combat marker (ตัวนับพลังรบ)</strong> ทั้ง 4 อันอยู่ที่ช่องเริ่ม</li>
+        <li><strong>พื้นที่ของ Commander</strong> มีทั้งหมด 2 ที่</li>
+        <li><strong>บอร์ดส่วนตัวของ Commander</strong></li>
+        <li><strong>การ์ด Objective (เป้าหมาย)</strong> ให้ Ally คนละ 1 ใบ</li>
+        <li><strong>Throne Row (แถวการ์ดของทีม Shaddam)</strong> การ์ด 1 ใบใกล้ Shaddam</li>
+      </ol>
+    </div>
+  </div>
+
+  <h3>ทำทีละขั้น</h3>
+  <p><strong>สีสด</strong> = วางตอนนี้ สีเทา = วางไปแล้ว<br>ช่วยกันทำจะเร็วขึ้น: คนหนึ่งทำขั้น 2–3, อีกคนทำขั้น 4–5, คนที่เป็น Ally ทำขั้น 6–7, คนที่เป็น Commander ทำขั้น 8</p>
+  <ol class="picsteps">
+    <li><img src="assets/art/dune-uprising-setup-1.svg" width="600" height="560" alt="ที่นั่ง 6 ที่รอบกระดาน Commander ที่มีมงกุฎนั่งด้านบนกับด้านล่าง สีสลับกันทุกที่นั่ง: ทอง ฟ้า ทอง ฟ้า ทอง ฟ้า ลูกศรวนตามเข็มนาฬิกา"><div><strong>แบ่งทีมแล้วนั่งประจำที่</strong>
+      <ul>
+        <li>มงกุฎ = Commander<br>คนเล่น Shaddam นั่งด้านบนของกระดาน ใกล้พื้นที่สีเขียว<br>คนเล่น Muad’Dib นั่งด้านล่าง</li>
+        <li>คนที่นั่งติดกับคุณต้องเป็น<strong>ศัตรู</strong>เสมอ</li>
+        <li>ลูกศรคือลำดับเทิร์น วนตามเข็มนาฬิกา</li>
+        <li>ตัวละครที่เล่นง่ายสำหรับเกมแรก: <br>ทีม Muad’Dib: Gurney Halleck กับ Lady Amber<br>ทีม Shaddam: Feyd-Rautha กับ Lady Margot</li>
+      </ul></div></li>
+    <li><img src="assets/art/dune-uprising-setup-2.svg" width="550" height="526" alt="กระดานเกม ลูกศรชี้ไปที่โทเคนกลม 4 อันบนสุดของแทร็กทั้ง 4 ทางซ้าย และชี้ไปที่ชิ้น Shield Wall ในทะเลทราย"><div><strong>กระดาน</strong>
+      <ul>
+        <li>ใช้ด้านที่มีคำว่า “Great Houses” (ตระกูลใหญ่) และ “Fringe Worlds” (ดาวชายขอบ)</li>
+        <li>วาง<strong>โทเคน Alliance</strong> อันกลม ๆ แทร็กละ 1 อัน ให้ครบ 4 แทร็ก</li>
+        <li>วาง <strong>Shield Wall</strong> ใต้ช่อง Spice Refinery</li>
+      </ul></div></li>
+    <li><img src="assets/art/dune-uprising-setup-3.svg" width="400" height="240" alt="การ์ด Conflict II 5 ใบ วางทับบนการ์ด Conflict III 4 ใบ ลูกศรชี้ไปที่ช่องวางกอง Conflict บนกระดาน"><div><strong>กอง Conflict</strong>
+      <ul>
+        <li>สับการ์ดที่มีเลข <strong>III</strong> ทั้ง <strong>4</strong> ใบ วางคว่ำหน้า</li>
+        <li>สับการ์ดที่มีเลข <strong>II</strong> แล้วหยิบ <strong>5</strong> ใบวางทับข้างบน คว่ำหน้า</li>
+        <li><strong>ไม่ใช้</strong>การ์ดที่มีเลข I<br>การ์ดที่ไม่ได้ใช้ให้เก็บลงกล่อง</li>
+      </ul></div></li>
+    <li><img src="assets/art/dune-uprising-setup-4.svg" width="510" height="290" alt="การ์ดเรียงเป็นแถวเหนือกระดาน จากซ้ายไปขวา: กอง Intrigue กอง Imperium การ์ดหงาย 5 ใบ และกอง Reserve 2 กอง"><div><strong>การ์ด</strong> (จากซ้ายไปขวา)
+      <ul>
+        <li>ก่อนอื่น ใส่การ์ดที่มีวงแหวนสีแดง (<strong>CHOAM</strong> บริษัทการค้า) เข้าไปด้วย เล่น 6 คนต้องใช้เสมอ</li>
+        <li><strong>กอง Intrigue:</strong> สับแล้วคว่ำหน้า</li>
+        <li><strong>กอง Imperium:</strong> สับแล้วคว่ำหน้า จากนั้นเปิดหงาย <strong>5</strong> ใบไว้ข้าง ๆ</li>
+        <li><strong>Reserve:</strong> การ์ด Prepare the Way 1 กอง และการ์ด The Spice Must Flow 1 กอง</li>
+      </ul></div></li>
+    <li><img src="assets/art/dune-uprising-setup-5.svg" width="480" height="526" alt="ลูกศรชี้ไปที่ Contract หงาย 2 อันบนกระดาน กอง Contract ใต้กระดาน กองกลางที่มีเงิน spice water หนอนทราย และตะขอ กับโทเคนโบนัส 6 อัน"><div><strong>Contract และกองกลาง</strong>
+      <ul>
+        <li>ให้ <strong>Contract ของ Sardaukar (ทหารองครักษ์จักรพรรดิ) 2 อัน</strong>กับ Shaddam</li>
+        <li>สับ Contract ที่เหลือ วาง<strong>หงาย 2 อัน</strong>บนกระดาน นอกนั้นคว่ำไว้ที่กองกลาง</li>
+        <li>จัดกองกลาง: <strong>Solari</strong> (เงิน), <strong>spice</strong> (สีส้ม), <strong>water</strong>, หนอนทราย และ <strong>Maker Hooks</strong> 4 อัน</li>
+        <li>วางโทเคน <strong>Swordmaster Bonus</strong> 6 อันไว้ข้างกระดาน</li>
+      </ul></div></li>
+    <li><img src="assets/art/dune-uprising-setup-6.svg" width="700" height="656" alt="ลูกศรชี้ไปที่พื้นที่ของ Ally 4 คน ซ้าย 2 คน ขวา 2 คน มีอีกลูกศรชี้ไปที่ Agent ตัวพิเศษ 4 ตัวใต้กระดาน"><div><strong>Ally 4 คน: จัดพื้นที่ของตัวเอง</strong>
+      <ul>
+        <li>หยิบการ์ดตัวละคร กองการ์ดเริ่มต้น 10 ใบ และชิ้นส่วนทั้งหมดของสีตัวเอง</li>
+        <li>วาง <strong>Agent (คนงาน) 2 ตัว</strong>บนการ์ดตัวละคร</li>
+        <li>วาง <strong>Agent ตัวที่ 3</strong> (คือ Swordmaster) ไว้ข้างกระดาน</li>
+        <li>หยิบ <strong>1 water</strong> ดูตำแหน่งทั้งหมดที่ “พื้นที่ของ Ally” ด้านล่าง</li>
+        <li>เฉพาะ Feyd-Rautha: บนการ์ดของเขามีแทร็กเล็ก ๆ ให้วางโทเคน Feyd ที่ช่องแรก</li>
+      </ul></div></li>
+    <li><img src="assets/art/dune-uprising-setup-7.svg" width="530" height="516" alt="ลูกศรชี้ไปที่ลูกบาศก์ของ Ally คนละ 1 ลูกที่ล่างสุดของแทร็กทั้ง 4 ลูกบาศก์ 3 ลูกใน Garrison วงกลมทั้ง 4 วง แผ่นนับแต้ม 4 แผ่นที่ช่องแต้ม 1 และ Combat marker 4 อันที่ช่องเริ่ม"><div><strong>Ally 4 คน: วางชิ้นส่วนบนกระดาน</strong>
+      <ul>
+        <li>วาง<strong>ลูกบาศก์ 1 ลูก</strong>ที่ล่างสุดของทุกแทร็ก (รวม 4 ลูก)</li>
+        <li>วาง<strong>ลูกบาศก์ 3 ลูก</strong>ใน Garrison วงกลมที่ใกล้คุณที่สุด นี่คือทหารของคุณ</li>
+        <li>วางแผ่นนับแต้มที่ <strong>1</strong> (มีตัว “A”)</li>
+        <li>วาง Combat marker ที่ช่องเริ่ม ด้านล่างกระดาน</li>
+      </ul></div></li>
+    <li><img src="assets/art/dune-uprising-setup-8.svg" width="700" height="1016" alt="ลูกศรชี้ไปที่พื้นที่ของ Shaddam ด้านบน พื้นที่ของ Muad’Dib ด้านล่าง แผ่นนับแต้มของ Commander 2 แผ่นที่ช่องแต้ม 4 และโทเคน Swordmaster 2 อันใต้กระดาน"><div><strong>Commander 2 คน</strong>
+      <ul>
+        <li>หยิบกอง 10 ใบ<strong>ของตัวเอง</strong> กองนี้ไม่เหมือนกองเริ่มต้นปกติ</li>
+        <li>วางบอร์ดส่วนตัวข้างการ์ดตัวละคร: Muad’Dib ใช้บอร์ด <strong>Fremen</strong> (ชาวทะเลทราย) ส่วน Shaddam ใช้บอร์ด <strong>Emperor</strong> (จักรพรรดิ) ดู “พื้นที่ของ Commander” ด้านล่าง</li>
+        <li>วางโทเคน Agent แบบ<strong>ลูกศร 1 ทาง</strong> 2 อันบนการ์ดตัวละคร</li>
+        <li>วางโทเคนแบบ<strong>ลูกศร 2 ทาง</strong>ไว้ข้างกระดาน</li>
+        <li>วางแผ่นนับแต้มที่ <strong>4</strong> (มีตัว “C”) แล้วหยิบ 1 water</li>
+      </ul></div></li>
+    <li><img src="assets/art/dune-uprising-setup-9.svg" width="700" height="640" alt="ลูกศรชี้ไปที่การ์ด Objective 1 ใบในพื้นที่ของ Ally ทุกคน ลูกศรโค้งแสดงการย้ายการ์ด 1 ใบจาก Imperium Row ไปที่ Throne Row ใกล้ Shaddam"><div><strong>การ์ดชุดสุดท้าย</strong>
+      <ul>
+        <li>เอาการ์ด Objective ที่เขียนว่า “1–3P” ออก แล้วให้ <strong>Ally</strong> หยิบคนละ 1 ใบ วางหงาย</li>
+        <li>แต่ละทีมต้องมี<strong>รูปหนู 1 ใบ และรูปมีด 1 ใบ</strong> ถ้าทีมเดียวได้หนูทั้งคู่ ให้ Ally ที่ถือหนูใบที่เขียนว่า “4/6P” แลกกับ Ally ฝั่งศัตรูที่นั่งติดกัน</li>
+        <li>Ally ที่การ์ดมีรูปตัวบอก <strong>First Player</strong> (ผู้เล่นคนแรก) หยิบตัวบอกนั้นไป</li>
+        <li>Shaddam เลือกการ์ดที่<strong>ไม่ใช่ Fremen</strong> 1 ใบจาก Imperium Row ย้ายไปเริ่มแถวใหม่ชื่อ <strong>Throne Row</strong> แล้วเติม Imperium Row ให้ครบ 5 ใบ</li>
+      </ul></div></li>
+  </ol>
+
+  <h3>พื้นที่ของ Ally <span class="h-note">4 คน</span></h3>
+  <figure class="bigpic"><img src="assets/art/dune-uprising-setup-ally.svg" width="696" height="366" alt="พื้นที่ของ Ally มองจากที่นั่งของเขา ตรงกลางคือการ์ดตัวละครที่มี Agent 2 ตัว กองการ์ดอยู่ซ้าย ที่ทิ้งการ์ดอยู่ขวา ชิ้นส่วนอื่นอยู่ด้านบน เลข 1 ถึง 10 ตรงกับรายการ"></figure>
+  <ol>
+    <li><strong>การ์ดตัวละคร (Leader)</strong></li>
+    <li><strong>Agent 2 ตัว</strong> วางบนการ์ดตัวละคร</li>
+    <li><strong>กองการ์ดของคุณ:</strong> 10 ใบ สับแล้วคว่ำหน้า อยู่ทางซ้าย</li>
+    <li><strong>กองทิ้ง:</strong> ตอนนี้ยังว่าง อยู่ทางขวา</li>
+    <li><strong>การ์ด Objective</strong> หงายหน้า</li>
+    <li><strong>ลูกบาศก์ 9 ลูก:</strong> ทหารที่จะได้ใช้ทีหลัง ตรงนี้เรียกว่า <strong>Supply (คลังส่วนตัว)</strong></li>
+    <li><strong>Spy (สายลับ) 3 ตัว</strong></li>
+    <li><strong>แผ่นกลม 1 อัน</strong> ไว้ใช้กับ High Council (สภาสูง)</li>
+    <li><strong>ธง Control (ธงยึดพื้นที่) 3 อัน</strong></li>
+    <li><strong>1 water</strong></li>
+  </ol>
+
+  <h3>พื้นที่ของ Commander <span class="h-note">2 คน</span></h3>
+  <figure class="bigpic"><img src="assets/art/dune-uprising-setup-commander.svg" width="696" height="234" alt="พื้นที่ของ Commander มองจากที่นั่งของเขา การ์ดตัวละครที่มีโทเคนลูกศร 2 อันอยู่ซ้าย กองการ์ดอยู่ข้างกัน บอร์ดส่วนตัวอยู่ขวา เลข 1 ถึง 11 ตรงกับรายการ"></figure>
+  <ol>
+    <li><strong>การ์ดตัวละคร (Leader)</strong></li>
+    <li><strong>โทเคน Agent 2 อัน:</strong> ลูกศรซ้าย 1 อัน ลูกศรขวา 1 อัน</li>
+    <li><strong>กองการ์ดของตัวเอง:</strong> 10 ใบ สับแล้วคว่ำหน้า</li>
+    <li><strong>กองทิ้ง:</strong> ตอนนี้ยังว่าง</li>
+    <li><strong>Spy 3 ตัว</strong></li>
+    <li><strong>แผ่นกลม 1 อัน</strong> ไว้ใช้กับ High Council</li>
+    <li><strong>1 water</strong></li>
+    <li><strong>Contract ของ Sardaukar 2 อัน:</strong> มีเฉพาะ Shaddam เขาหยิบได้ทีหลังในเกม ตอนนี้ยังไม่ใช่ของเขา</li>
+    <li><strong>บอร์ดส่วนตัว</strong> มีช่องให้ลง 2 ช่อง</li>
+    <li><strong>โทเคน Alliance</strong> วางบนสุดของแทร็กตัวเอง</li>
+    <li><strong>ลูกบาศก์ 1 ลูก</strong> วางล่างสุดของแทร็กตัวเอง</li>
+  </ol>
+  <p>Commander <strong>ไม่มีทหาร ไม่มี Combat marker ไม่มีธง และไม่มีการ์ด Objective</strong></p>
+
+  <h3>พร้อมหรือยัง? เช็กเร็ว ๆ</h3>
+  <ul class="checklist" data-checklist="du-check">
+    <li><button type="button"><span class="box">✓</span><span class="txt">รอบโต๊ะนั่งสลับทีมกันหมด คนข้าง ๆ เป็นศัตรูทุกคน</span></button></li>
+    <li><button type="button"><span class="box">✓</span><span class="txt">กอง Conflict มี <strong>9 ใบ</strong>: เลข II จำนวน 5 ใบอยู่บน เลข III จำนวน 4 ใบอยู่ล่าง</span></button></li>
+    <li><button type="button"><span class="box">✓</span><span class="txt">แต้ม: Ally อยู่ที่ <strong>1</strong> ส่วน Commander อยู่ที่ <strong>4</strong></span></button></li>
+    <li><button type="button"><span class="box">✓</span><span class="txt">Ally มี<strong>ทหาร 3 ลูก</strong>ใน Garrison ทุกคน และทุกคนในโต๊ะมี <strong>1 water</strong></span></button></li>
+    <li><button type="button"><span class="box">✓</span><span class="txt">มี Contract บนกระดาน 2 อัน การ์ดใน Imperium Row 5 ใบ และใน Throne Row 1 ใบ</span></button></li>
+  </ul>
+
+  <h3>ถ้าเล่น 1–4 คน</h3>
+  <p>ไม่มีทีม และไม่มี Commander ให้ใช้กระดานอีกด้าน กติกาทางการ<strong>เล่น 5 คนไม่ได้</strong></p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>ผู้เล่น</th><th>แต้มเริ่ม</th><th>ต่างกันตรงไหน</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>0</td><td>เพิ่ม Rival (คู่แข่งที่เล่นด้วยการ์ด) 2 ตัว ดูกติกา Rivals ในกล่อง</td></tr>
+        <tr><td>2</td><td>0</td><td>เพิ่ม Rival 1 ตัว</td></tr>
+        <tr><td>3</td><td>0</td><td>เกมปกติ ส่วนใหญ่อันดับ 3 ในศึกจะไม่ได้รางวัล</td></tr>
+        <tr><td>4</td><td>1</td><td>เกมปกติ ใช้การ์ด Objective ที่เขียนว่า “4/6P”</td></tr>
+        <tr class="hl"><td>6</td><td>1 หรือ 4</td><td>เล่นเป็นทีม กอง Conflict มี 9 ใบ ต้องใช้ CHOAM เสมอ</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>แต้มเริ่ม</strong> คือแต้มที่มีตั้งแต่ต้นเกม<br><strong>เล่น 1–4 คน กอง Conflict มี 10 ใบ:</strong> เลข I จำนวน 1 ใบอยู่บนสุด ถัดลงมาคือเลข II จำนวน 5 ใบ แล้วเลข III จำนวน 4 ใบ<br>เล่น 1–4 คน จะใช้ CHOAM หรือไม่ก็ได้ คู่มือบอกว่าเกมแรกยังไม่ต้องใช้</p>
+
+  <div class="callout">
+    <span class="callout__label">เก็บเกมแบบนี้</span>
+    <p>แยกถุง Ally สีละถุง ส่วน Commander ให้เก็บกองการ์ด โทเคน และบอร์ดของแต่ละคนไว้ถุงเดียวกัน ครั้งหน้าจัดเกมเร็วขึ้นเยอะ</p>
+  </div>
+
+</section>
+
+<!-- ================================================================ TEACH -->
+<section class="panel" id="panel-play" role="tabpanel" aria-labelledby="tab-play" hidden>
+
+  <h2>วิธีเล่น</h2>
+  <p class="teachmeta"><span>⏱ สอนประมาณ 15 นาทีก่อนเริ่มรอบ 1</span><span>✋ อ่านไป ชี้ของจริงไป</span></p>
+
+  <ul class="overview" aria-label="เข้าใจเกมใน 60 วินาที">
+    <li><span class="overview__k">เป้าหมาย</span>ทีมคุณมีแต้มของ 3 คน <strong>เอามารวมกัน</strong> ทีมที่แต้มมากกว่าชนะ</li>
+    <li><span class="overview__k">หนึ่งรอบ</span><strong>ส่ง Agent (คนงาน)</strong> ลงกระดาน แล้ว<strong>เปิดการ์ดที่เหลือ</strong>เพื่อซื้อของและสู้ จบด้วย<strong>ศึกหนึ่งครั้ง</strong></li>
+    <li><span class="overview__k">เกมจบ</span>ตอนจบรอบ ถ้า<strong>มีใครคนหนึ่งถึง 10 แต้ม</strong> หรือจบ<strong>รอบ 9</strong> แล้ว</li>
+  </ul>
+
+  <p>ข้อความในกรอบคำพูดมีไว้อ่านออกเสียง ส่วนตัวหนังสือสีเทาเป็นโน้ตให้คนสอน</p>
+
+  <div class="callout">
+    <span class="callout__label">ส่วนที่ 1 · ก่อนเริ่มรอบ 1</span>
+    <p>สอนแค่เรื่องที่ต้องรู้เพื่อเล่นเทิร์นแรก</p>
+  </div>
+
+  <h3 class="beat"><span class="beat__n">1</span>เนื้อเรื่อง <span class="h-note">20 วินาที</span></h3>
+  <p class="say">“ที่นี่คือ Dune ดาวทะเลทราย ใคร ๆ ก็อยากได้ spice (สไปซ์) Muad’Dib เป็นผู้นำฝ่ายกบฏ ส่วน Shaddam คือจักรพรรดิ เราแบ่งเป็นสองทีม ทีมละสามคน”</p>
+
+  <h3 class="beat"><span class="beat__n">2</span>แต้มมาจากไหน</h3>
+  <p class="say">“ทุกคนมีแต้มของตัวเอง ได้แต้มก็เลื่อนของตัวเองไป จบเกมค่อยเอาแต้มของสามคนในทีมมารวมกัน”</p>
+  <ul>
+    <li><strong>ผูกมิตร</strong> 4 กลุ่มทางซ้ายคือ Faction (กลุ่มอำนาจ) ขึ้นแทร็กของกลุ่มไหนถึง 2 ได้ 1 แต้ม</li>
+    <li><strong>เป็นเพื่อนซี้</strong> ใครขึ้นถึง 4 บนแทร็กเป็นคนแรก ได้โทเคน Alliance (พันธมิตร) มีค่า 1 แต้ม</li>
+    <li><strong>ชนะศึก</strong> รางวัลบางใบเป็นแต้ม และถ้าได้รูปเหมือนกันสองรูปก็ได้อีก 1 แต้ม</li>
+    <li><strong>ซื้อเอา</strong> ซื้อการ์ด The Spice Must Flow แล้วได้ 1 แต้มทันที</li>
+  </ul>
+  <figure class="bigpic"><img src="assets/art/dune-uprising-influence.svg" width="600" height="208" alt="แทร็กของ Faction มีช่อง 0 ถึง 5 ช่อง 2 ให้ 1 แต้ม ช่อง 4 ให้โบนัส และคนแรกที่ไปถึงได้อีก 1 แต้ม"><figcaption><strong>ช่อง 2:</strong> ได้ 1 แต้ม<br><strong>ช่อง 4:</strong> รับโบนัสที่พิมพ์ไว้ตรงนั้น (?) คนแรกที่ถึง 4 ได้โทเคน Alliance ด้วย คืออีก 1 แต้ม</figcaption></figure>
+  <p class="why">ตำแหน่งของคุณบนแทร็กเรียกว่า Influence (ความสนิทกับกลุ่มนั้น) ถ้าตกลงมาต่ำกว่า 2 จะเสียแต้มนั้นไป</p>
+
+  <h3 class="beat"><span class="beat__n">3</span>เทิร์นของคุณ <span class="h-note">ตรงนี้สำคัญที่สุด</span></h3>
+  <p class="say">“เริ่มรอบ ทุกคนจั่ว 5 ใบ พอถึงเทิร์นเรา ก็เล่นการ์ดใบหนึ่ง แล้วส่ง Agent ตัวหนึ่ง Agent ก็คือคนงานของเรา วนกันไปเรื่อย ๆ จนใช้ Agent หมดทุกตัว จากนั้นเรามีเทิร์นสุดท้ายอีกเทิร์น คือเปิดการ์ดที่เหลือในมือให้ทุกคนดู”</p>
+  <figure class="bigpic"><img src="assets/art/dune-uprising-turn.svg" width="708" height="390" alt="รูปเล็ก 7 รูป รูปสีส้ม 1 ถึง 4 คือเทิร์น Agent รูปสีฟ้า 5 ถึง 7 คือเทิร์น Reveal รายการด้านล่างอธิบายทีละรูป"></figure>
+  <div class="grid2">
+    <div class="card">
+      <h3>เทิร์น Agent (สีส้ม)</h3>
+      <ol>
+        <li><strong>เล่นการ์ด 1 ใบ</strong>จากมือ</li>
+        <li><strong>ส่ง Agent 1 ตัว</strong>ไปช่องที่ว่าง ไอคอนของช่องต้องตรงกับไอคอนบนการ์ด แล้วจ่ายตามที่ช่องบอก</li>
+        <li><strong>รับของจากช่องนั้น</strong> และใช้ความสามารถส่วนบนของการ์ด</li>
+        <li><strong>ช่องมีรูปดาบไขว้?</strong> ส่งทหารไปรบได้ ส่งทหารใหม่ได้ทุกตัว บวกทหารจาก Garrison (ค่ายทหาร) อีกไม่เกิน 2</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>เทิร์น Reveal (เปิดการ์ด สีฟ้า)</h3>
+      <ol start="5">
+        <li><strong>เปิดการ์ดทุกใบ</strong>ที่เหลือในมือ</li>
+        <li><strong>ใช้ส่วนล่างของการ์ด</strong> ใช้เลขสีน้ำเงินซื้อการ์ด แล้วรวมพลังรบ</li>
+        <li><strong>ทิ้งการ์ดทั้งหมด</strong> รอบนี้คุณเล่นเสร็จแล้ว</li>
+      </ol>
+    </div>
+  </div>
+  <p class="say">“การ์ดทุกใบมีสองส่วน ส่วนบนใช้ตอนส่ง Agent ส่วนล่างใช้ตอนเปิดการ์ดท้ายรอบ การ์ดใบเดียวใช้ทั้งสองส่วนในรอบเดียวกันไม่ได้”</p>
+  <p class="why">ยกการ์ดขึ้นมาใบหนึ่ง ชี้ไอคอน ชี้กรอบ Agent แล้วชี้กรอบ Reveal สีน้ำเงิน</p>
+
+  <h3 class="beat"><span class="beat__n">4</span>ของที่ต้องเก็บ</h3>
+  <ul>
+    <li><strong>Solari</strong> คือเงิน, <strong>spice</strong> ใช้แลกของแรง ๆ, <strong>water (น้ำ)</strong> ใช้เข้าทะเลทราย</li>
+    <li><strong>Intrigue (แผนลับ)</strong> คือการ์ดลับ บนการ์ดบอกไว้ว่าเล่นได้ตอนไหน</li>
+    <li><strong>Persuasion (แต้มซื้อการ์ด)</strong> คือเลขสีน้ำเงินด้านล่างของการ์ด ใช้ซื้อการ์ดใหม่ เก็บไว้ใช้รอบหน้าไม่ได้</li>
+  </ul>
+  <p class="say">“การ์ดที่ซื้อมาใหม่ ให้ใส่กองทิ้งก่อน เดี๋ยวพอสับกองใหม่ ก็จะได้จั่วมันขึ้นมา”</p>
+
+  <h3 class="beat"><span class="beat__n">5</span>ทหารกับศึก</h3>
+  <p class="say">“ลูกบาศก์คือทหาร ได้ทหารใหม่มาก็ไปอยู่ใน Garrison คือค่ายทหารของเรา อยู่ในค่ายเฉย ๆ ไม่ช่วยอะไรนะ อยากให้รบ ต้องส่งไปที่ Conflict คือสนามรบตรงกลาง”</p>
+  <p class="say">“จะส่งทหารเข้า Conflict ได้ ก็ต่อเมื่อ Agent ลงช่อง Combat ดูรูปดาบไขว้ไว้ ทหารที่เพิ่งได้เทิร์นนี้ส่งได้หมดเลย แล้วส่งจาก Garrison เพิ่มได้อีกไม่เกิน 2”</p>
+
+  <h3 class="beat"><span class="beat__n">6</span>Commander กับ Ally <span class="h-note">เฉพาะเกม 6 คน</span></h3>
+  <p class="say">“Commander คือหัวหน้าทีม ไม่มีทหารของตัวเอง เวลา Commander ส่ง Agent ให้ดูลูกศรบนตัวมัน ลูกศรจะชี้ไปหา Ally หรือลูกทีมคนหนึ่ง เราเรียกว่า Ally คนนั้นถูก <em>activate</em> คือถูกเลือกในเทิร์นนี้ ทหารกับการขึ้นแทร็กจะเป็นของ Ally คนนั้น”</p>
+  <figure class="bigpic"><img src="assets/art/dune-uprising-arrows.svg" width="600" height="262" alt="ที่นั่ง 5 ที่เรียงกัน Commander อยู่ตรงกลาง ลูกศรซ้ายข้ามศัตรูทางซ้ายไปถึง Ally ลูกศรขวาก็ทำแบบเดียวกันทางขวา"><figcaption>ลูกศรข้ามศัตรูที่นั่งติดกับ Commander ไปชี้คนถัดไป ซึ่งเป็น Ally ทีมเดียวกัน</figcaption></figure>
+  <p class="say">“อย่างอื่น Commander เก็บเองหมด ทั้งเงิน, spice, water และการ์ด ส่วนตอนเทิร์น Reveal Commander เลือกเองว่าจะให้ดาบกับ Ally คนไหน”</p>
+  <p class="say">“Ally ทีมเดียวกันก็รบแยกกันนะ ไม่เอากองทัพมารวมกัน”</p>
+  <p class="why">ใช้โทเคนลูกศรของจริงทำให้ดูสักตัวอย่าง คนเล่นใหม่พลาดกฎข้อนี้บ่อยที่สุด</p>
+
+  <h3>หน้าที่ของคุณ <span class="h-note">แต่ละคนอ่านกรอบของตัวเอง</span></h3>
+  <div class="grid2">
+    <div class="card">
+      <h3>Muad’Dib · Commander</h3>
+      <ul>
+        <li>ช่วยให้ Ally รบได้ดี คิดก่อนเลือกลูกศร</li>
+        <li>ใช้<strong>บอร์ด Fremen (ชาวทะเลทราย)</strong> ของคุณ มีแค่คุณที่ลงได้</li>
+        <li>ขึ้นขั้นแรกบนบอร์ดนี้ ทุกคนในทีมได้ 1 spice</li>
+        <li>ช่วยให้ Ally สักคนได้ <strong>Maker Hooks (ตะขอเรียกหนอนทราย)</strong> แล้ว Ally ทั้งสองคนจะได้เหมือนกัน</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Shaddam · Commander</h3>
+      <ul>
+        <li>หาทหารกับเงินให้ Ally</li>
+        <li>ใช้<strong>บอร์ด Emperor (จักรพรรดิ)</strong> ของคุณ มีแค่คุณที่ลงได้</li>
+        <li>ขึ้นขั้นแรกบนบอร์ดนี้ ทุกคนในทีมได้ 1 Solari</li>
+        <li>ย้ายการ์ดดี ๆ ไปที่ <strong>Throne Row (แถวการ์ดของทีมคุณ)</strong> มีแค่ทีมคุณที่ซื้อได้</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Ally ของ Muad’Dib</h3>
+      <ul>
+        <li>รบใน Conflict มีแค่ Ally ที่ชิงรางวัลได้</li>
+        <li>ขึ้นแทร็กทั้ง 4 พยายามให้ถึง 2 ทุกแทร็ก</li>
+        <li>ขึ้น <strong>Fringe Worlds (ดาวชายขอบ) ให้ถึง 2</strong> แล้วจะลงช่อง Sietch Tabr ได้ ที่นั่นมี Maker Hooks</li>
+        <li>มี Maker Hooks แล้ว จะเรียก<strong>หนอนทราย</strong>ได้</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Ally ของ Shaddam</h3>
+      <ul>
+        <li>รบใน Conflict มีแค่ Ally ที่ชิงรางวัลได้</li>
+        <li>ขึ้นแทร็กทั้ง 4 พยายามให้ถึง 2 ทุกแทร็ก</li>
+        <li>ทีมคุณ<strong>เอา Maker Hooks ไม่ได้</strong> ต้องชนะด้วยทหารเยอะ ๆ</li>
+        <li>ตอนซื้อการ์ด อย่าลืมดู Throne Row</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>ตัวอย่างหนึ่งรอบ <span class="h-note">รอบ 1 เล่น 6 คน</span></h3>
+  <p>ที่นั่งตามเข็มนาฬิกา: <strong>Muad’Dib → Feyd → Gurney → Shaddam → Amber → Margot</strong><br>Gurney กับ Amber อยู่ทีม Muad’Dib และ Gurney ถือตัวบอก First Player (ผู้เล่นคนแรก)</p>
+  <ol class="steps">
+    <li><strong>เริ่มรอบ</strong> เปิดการ์ด Conflict 1 ใบ นี่คือรางวัลของรอบนี้ ทุกคนจั่ว 5 ใบ</li>
+    <li><strong>Gurney</strong> (Ally) ส่ง Agent ไป <strong>Imperial Basin (แอ่งจักรพรรดิ)</strong> ได้ 1 spice ช่องนี้เป็นช่อง Combat เขาเลยส่งทหาร 2 ตัวจาก Garrison เข้า Conflict</li>
+    <li><strong>Shaddam</strong> (Commander) ใช้ Agent ลูกศรซ้าย เท่ากับ activate <strong>Margot</strong> เขาไปที่ <strong>Arrakeen (เมืองหลวง)</strong> Shaddam จั่วการ์ด 1 ใบ Margot ได้ทหารใหม่ 1 ตัว เธอส่งทหารใหม่เข้า Conflict พร้อมทหารอีก 2 ตัวจาก Garrison</li>
+    <li><strong>Amber</strong> (Ally) ไปที่ <strong>Secrets (ความลับ)</strong> ขึ้น 1 ขั้นบนแทร็ก Bene Gesserit (กลุ่มแม่ชี) และจั่ว Intrigue 1 ใบ ช่องนี้ไม่ใช่ช่อง Combat เธอเลยส่งทหารไม่ได้</li>
+    <li><strong>Margot</strong> (Ally) ไปที่ <strong>Gather Support (รวมกำลังหนุน)</strong> ไม่จ่ายอะไร ได้ทหาร 2 ตัว ทหารอยู่ใน Garrison</li>
+    <li><strong>Muad’Dib</strong> (Commander) ใช้ Agent ลูกศรขวา เท่ากับ activate <strong>Amber</strong> เขาจ่าย 1 water ลงช่อง <strong>Hardy Warriors (นักรบทรหด)</strong> บนบอร์ดของตัวเอง แล้วขึ้นไปที่ 1 ทุกคนในทีมเลยได้ 1 spice ส่วน Amber ได้ทหาร 2 ตัว และส่งเข้า Conflict ทั้งคู่</li>
+    <li><strong>Feyd</strong> (Ally) ไปที่ <strong>Deliver Supplies (ส่งเสบียง)</strong> ขึ้น 1 ขั้นกับ Spacing Guild (สมาคมเดินอวกาศ) และได้ 1 water</li>
+    <li><strong>วนอีกรอบโต๊ะ</strong> ทุกคนส่ง Agent ตัวที่สอง ในตัวอย่างนี้ไม่มีใครส่งทหารเพิ่ม</li>
+    <li><strong>เทิร์น Reveal</strong> แต่ละคนเปิดการ์ดที่เหลือ ซื้อการ์ด แล้วนับพลังรบ ทหารตัวละ 2 ดาบเล่มละ 1<br>Gurney: ทหาร 2 ตัว + ดาบ 1 เล่ม = <strong>5</strong><br>Margot: ทหาร 3 ตัว + ดาบ 1 เล่ม = <strong>7</strong><br>Amber: ทหาร 2 ตัว = <strong>4</strong></li>
+    <li><strong>ตัดสินศึก</strong> Margot ได้ที่ 1, Gurney ได้ที่ 2, Amber ได้ที่ 3 แต่ละคนรับรางวัลของตัวเอง Margot เก็บการ์ด Conflict ไปด้วย ทหารที่ไปรบทั้งหมดกลับไปที่ Supply (คลังส่วนตัว) ของเจ้าของ <strong>ไม่ใช่</strong> Garrison</li>
+    <li><strong>spice งอก</strong> ดูช่อง Maker (ทุ่ง spice) ทั้ง 4 ช่อง ช่องไหนว่างให้เพิ่ม spice โบนัส 1 อัน Agent ของ Gurney อยู่ที่ Imperial Basin ช่องนั้นเลยไม่ได้เพิ่ม</li>
+    <li><strong>จบรอบ</strong> มีใครถึง 10 แต้มไหม? ยังไม่มี เก็บ Agent ทุกตัวกลับ ส่งตัวบอก First Player ไปทางซ้าย คือให้ Shaddam แล้วเริ่มรอบ 2</li>
+  </ol>
+
+  <div class="callout">
+    <span class="callout__label">ส่วนที่ 2 · ค่อยสอนตอนเจอครั้งแรก</span>
+    <p>หยุดเกมแป๊บหนึ่ง อ่านให้ฟัง แล้วเล่นต่อ</p>
+  </div>
+
+  <h3 class="beat"><span class="beat__n">A</span>ศึกแรก</h3>
+  <p class="say">“ก่อนแจกรางวัล ใครมี Intrigue แบบ Combat เล่นได้ตอนนี้ เราวนไปเรื่อย ๆ จนทุกคนผ่าน จากนั้นคนที่พลังรบมากที่สุดได้รางวัลที่ 1 คนรองลงมาได้รางวัลที่ 2 คนต่อไปได้รางวัลที่ 3”</p>
+  <p class="why">เสมอกันที่ 1: ทั้งคู่ได้รางวัลที่ 2 และไม่มีใครได้การ์ด แต่ถ้าสองคนนั้นเป็น Ally ทีมเดียวกัน คนหนึ่งยอมให้อีกคนชนะได้</p>
+
+  <h3 class="beat"><span class="beat__n">B</span>ได้รูปเหมือนกันครั้งแรก</h3>
+  <p class="say">“การ์ด Conflict ที่ชนะมามีรูปอยู่ ลองดูว่ามีการ์ดหงายใบอื่นที่รูปเหมือนกันไหม ถ้ามี คว่ำทั้งสองใบ แล้วรับ 1 แต้ม”</p>
+  <p class="why">การ์ด Objective (เป้าหมาย) ที่ได้ตอนจัดเกมก็มีรูปเหมือนกัน ชนะศึกครั้งแรกก็อาจจับคู่ได้เลย</p>
+
+  <h3 class="beat"><span class="beat__n">C</span>Spy (สายลับ) ตัวแรก</h3>
+  <p class="say">“วาง Spy บนวงกลมรูปตาที่ยังว่างบนกระดาน จะมีเส้นโยงไปหาช่องต่าง ๆ ทีหลังเราเก็บ Spy กลับมา เพื่อลงช่องที่โยงกันอยู่ได้ ถึงช่องนั้นจะมีคนแล้วก็ตาม หรือจะเก็บกลับมาเพื่อจั่วการ์ด 1 ใบตอนไปช่องนั้นก็ได้”</p>
+
+  <h3 class="beat"><span class="beat__n">D</span>หนอนทรายตัวแรก</h3>
+  <p class="say">“หนอนทรายลง Conflict ทันที มีพลังรบ 3 ถ้าเราได้รางวัลตอนที่มีหนอนทรายอยู่ในศึก ก็รับรางวัลนั้นสองครั้งเลย”</p>
+  <p class="why">ต้องมี Maker Hooks ก่อน และเรียกหนอนทรายไม่ได้ถ้า Shield Wall (กำแพงหิน) ยังกันศึกนี้อยู่ คือศึกที่ Arrakeen, Spice Refinery (โรงกลั่น) หรือ Imperial Basin</p>
+
+  <h3 class="beat"><span class="beat__n">E</span>Contract (ภารกิจ) อันแรก</h3>
+  <p class="say">“Contract คือภารกิจเล็ก ๆ เลือกหยิบ 1 อันจาก 2 อันบนกระดาน เทิร์นหลัง ๆ ทำตามที่มันบอกได้เมื่อไหร่ ก็รับรางวัล”</p>
+
+  <h3 class="beat"><span class="beat__n">F</span>Alliance แรก</h3>
+  <p class="say">“เราถึง 4 ก่อนใครบนแทร็กนี้ รับโบนัสกับโทเคน Alliance ไปเลย มีค่า 1 แต้ม แต่ถ้าศัตรูขึ้นสูงกว่าเรา เขาจะเอาทั้งโทเคนทั้งแต้มไป”</p>
+
+  <h3 class="beat"><span class="beat__n">G</span>Swordmaster (ครูดาบ) คนแรก</h3>
+  <p class="say">“เราได้ Agent ตัวที่สาม แต่ในเกม 6 คน ใช้มันได้แค่ครั้งเดียวทั้งเกม แล้วยังได้โทเคนโบนัสด้วย ได้ดาบเพิ่ม 2 เล่มทุกเทิร์น Reveal ไปจนจบเกม”</p>
+
+  <h3 class="beat"><span class="beat__n">H</span>มีคนถึง 10 แต้ม</h3>
+  <p class="say">“เล่นรอบนี้ให้จบก่อน แล้วเกมถึงจบ ใครมี Intrigue แบบ Endgame เล่นเลย แล้วรวมแต้มสามคนในทีม ทีมไหนมากกว่า ทีมนั้นชนะ”</p>
+  <p class="why">คนที่ถึง 10 แต้มก็ยังแพ้ได้ เพราะนับแต้มรวมของทีมเท่านั้น</p>
+
+  <div class="grid2" style="margin-top:28px">
+    <div class="card">
+      <h3>เคล็ดลับเกมแรก</h3>
+      <ul>
+        <li><strong>คุยกับทีม</strong> ตกลงกันว่ารอบนี้ใครจะรบ</li>
+        <li><strong>เก็บทหารไว้บ้าง</strong> ทหารที่ส่งไป จบศึกแล้วหายหมด</li>
+        <li><strong>รีบหา water</strong> ช่องในทะเลทรายต้องใช้</li>
+        <li><strong>รางวัลที่ 2 กับที่ 3 ก็คุ้ม</strong> ถ้าลงแรงไม่มาก</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>เรื่องที่ยังไม่ต้องสอน</h3>
+      <ul class="pills">
+        <li>กฎตอนเสมอ</li>
+        <li>Shield Wall</li>
+        <li>ธง Control (ธงยึดพื้นที่)</li>
+        <li>Trade (แลกของ)</li>
+        <li>Trash (ทิ้งการ์ดออกจากเกม)</li>
+        <li>การเสีย Influence</li>
+        <li>ช่องทุกช่องบนกระดาน</li>
+      </ul>
+      <p class="why" style="margin-bottom:0">เจอเมื่อไหร่ค่อยอธิบาย คำตอบอยู่ในแท็บถามบ่อย</p>
+    </div>
+  </div>
+
+</section>
+
+<!-- ================================================================ FAQ -->
+<section class="panel" id="panel-faq" role="tabpanel" aria-labelledby="tab-faq" hidden>
+  <h2>ถามบ่อย</h2>
+  <p>คำตอบสั้น ๆ ของเรื่องที่คนถามบ่อย พิมพ์คำที่อยากหาได้ทั้งไทยและอังกฤษ ถ้าพิมพ์สองคำให้เว้นวรรค สลับลำดับได้</p>
+  <div class="faqbar">
+    <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span class="sr-only">ค้นหาในถามบ่อย</span><input id="faqSearch" type="search" placeholder="เช่น หนอนทราย, เสมอ, Commander…" autocomplete="off" enterkeyhint="search"></label>
+    <div class="faqmeta">
+      <span class="faqcount" id="faqCount"></span>
+      <span class="faqmeta__btns"><button class="chip" id="expandAll" type="button">เปิดทั้งหมด</button><button class="chip" id="collapseAll" type="button">ปิดทั้งหมด</button></span>
+    </div>
+    <div class="chips" id="faqChips"></div>
+  </div>
+  <div id="faqResults"></div>
+  <div class="empty" id="faqEmpty">ไม่เจอเลย ลองพิมพ์แค่คำเดียว หรือแตะ <strong>ทั้งหมด</strong> ข้างบน</div>
+</section>
+
+<!-- ================================================================ QUICK REF -->
+<section class="panel" id="panel-ref" role="tabpanel" aria-labelledby="tab-ref" hidden>
+
+  <h2>สรุปย่อ</h2>
+  <nav class="chips jump" aria-label="ไปที่หัวข้อ"><a class="chip" href="#ref-score">แต้มทีม</a><a class="chip" href="#ref-strength">พลังรบ</a><a class="chip" href="#ref-turn">เทิร์นของคุณ</a><a class="chip" href="#ref-round">หนึ่งรอบ</a><a class="chip" href="#ref-rules">อย่าลืม</a><a class="chip" href="#ref-team">ทีม</a><a class="chip" href="#ref-tracks">แทร็ก</a><a class="chip" href="#ref-combat">ศึก</a><a class="chip" href="#ref-spies">Spy</a><a class="chip" href="#ref-worms">หนอนทราย</a><a class="chip" href="#ref-spaces">ช่องบนกระดาน</a><a class="chip" href="#ref-words">คำศัพท์</a><a class="chip" href="#ref-end">จบเกม</a></nav>
+
+  <div class="tool" id="scoreTool">
+    <h3 id="ref-score">แต้มทีม <span class="h-note">6 คน</span></h3>
+    <p class="tool__hint" style="margin-top:0">Commander (หัวหน้าทีม) เริ่มที่ 4 ส่วน Ally (ลูกทีมสายรบ) เริ่มที่ 1<br>แต้มเปลี่ยนเมื่อไหร่ แตะ + หรือ − ซ้ายกับขวานับจากที่นั่งของ Commander</p>
+    <div class="grid2">
+      <div>
+        <h4>ทีม Muad’Dib</h4>
+        <div id="scoreM"></div>
+        <div class="calc__out" id="totalM" aria-live="polite"></div>
+      </div>
+      <div>
+        <h4>ทีม Shaddam</h4>
+        <div id="scoreS"></div>
+        <div class="calc__out" id="totalS" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="gameover gameover--accent" id="scoreEnd" role="status"></div>
+    <div class="btn-row"><button class="btn btn--ghost" type="button" id="scoreReset">เริ่มเกมใหม่</button></div>
+  </div>
+
+  <div class="tool" id="strengthTool">
+    <h3 id="ref-strength">พลังรบ</h3>
+    <p class="tool__hint" style="margin-top:0">คิดทีละ Ally นับเฉพาะตัวที่อยู่ใน Conflict (สนามรบ) ไม่นับตัวใน Garrison (ค่ายทหาร)</p>
+    <div class="grid2">
+      <div id="stTroops"></div>
+      <div id="stWorms"></div>
+      <div id="stSwords"></div>
+      <div id="stMaster"></div>
+    </div>
+    <div class="calc__out" id="stOut" aria-live="polite"></div>
+    <p class="tool__hint">ดาบ: รวมดาบของตัวเองกับดาบที่ Commander ให้<br>Swordmaster Bonus (โบนัสครูดาบ): ถ้าคุณมีโทเคนนี้ นับ 1 อัน ถ้า Commander มีด้วย และเลือกคุณในเทิร์น Reveal (เปิดการ์ด) ของเขา นับเพิ่มอีก 1 อัน</p>
+    <div class="btn-row"><button class="btn btn--ghost" type="button" id="stReset">ล้าง</button></div>
+  </div>
+
+  <h3 id="ref-turn">เทิร์นของคุณ</h3>
+  <figure class="bigpic"><img src="assets/art/dune-uprising-turn.svg" width="708" height="390" alt="รูปเล็ก 7 รูป รูปสีส้ม 1 ถึง 4 คือเทิร์น Agent รูปสีฟ้า 5 ถึง 7 คือเทิร์น Reveal รายการด้านล่างอธิบายทีละรูป"></figure>
+  <div class="grid2">
+    <div class="card">
+      <h4 style="margin-top:0">เทิร์น Agent (ส่งคนงาน สีส้ม)</h4>
+      <ol>
+        <li><strong>เล่นการ์ด 1 ใบ</strong>จากมือ</li>
+        <li><strong>ส่ง Agent 1 ตัว</strong>ไปช่องที่ว่าง ไอคอนของช่องต้องตรงกับไอคอนบนการ์ด แล้วจ่ายตามที่ช่องบอก</li>
+        <li><strong>รับของจากช่องนั้น</strong> และใช้ความสามารถส่วนบนของการ์ด</li>
+        <li><strong>ช่องมีรูปดาบไขว้?</strong> ส่งทหารไปรบได้ ส่งทหารใหม่ได้ทุกตัว บวกทหารจาก Garrison อีกไม่เกิน 2</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h4 style="margin-top:0">เทิร์น Reveal (สีฟ้า)</h4>
+      <ol start="5">
+        <li><strong>เปิดการ์ดทุกใบ</strong>ที่เหลือในมือ</li>
+        <li><strong>ใช้ส่วนล่างของการ์ด</strong> ใช้เลขสีน้ำเงินซื้อการ์ด แล้วรวมพลังรบ</li>
+        <li><strong>ทิ้งการ์ดทั้งหมด</strong> รอบนี้คุณเล่นเสร็จแล้ว</li>
+      </ol>
+    </div>
+  </div>
+
+  <h3 id="ref-round">หนึ่งรอบมี 5 ขั้น</h3>
+  <ol class="steps">
+    <li><strong>เริ่มรอบ</strong> เปิดการ์ด Conflict 1 ใบ ทุกคนจั่ว 5 ใบ</li>
+    <li><strong>เล่นเทิร์น</strong> วนตามเข็มนาฬิกา คนละเทิร์น เล่นเทิร์น Agent ก่อน แล้วปิดด้วยเทิร์น Reveal หนึ่งครั้ง หยุดเมื่อทุกคน Reveal แล้ว</li>
+    <li><strong>ตัดสินศึก</strong> เล่น Intrigue (แผนลับ) แบบ Combat แล้วแจกรางวัล ทหารกลับ Supply (คลังส่วนตัว) หนอนทรายกลับกองกลาง</li>
+    <li><strong>spice (สไปซ์) งอก</strong> เพิ่ม +1 spice บนช่อง Maker (ทุ่ง spice) ทุกช่องที่ว่าง: Deep Desert, Hagga Basin, Imperial Basin, Habbanya Erg</li>
+    <li><strong>จบรอบ</strong> มีใครถึง 10 แต้ม หรือการ์ด Conflict หมดกองไหม? ถ้าใช่ เกมจบ ถ้ายัง ให้เก็บ Agent กลับ แล้วส่งตัวบอก First Player (ผู้เล่นคนแรก) ไปทางซ้าย Swordmaster ที่ใช้แล้วเก็บลงกล่อง</li>
+  </ol>
+
+  <h3 id="ref-rules">อย่าลืม</h3>
+  <div class="card">
+    <ol>
+      <li><strong>รวมแต้มทั้ง 3 คน</strong> คนแรกที่ถึง 10 แค่ทำให้เกมจบ ไม่ได้แปลว่าชนะ</li>
+      <li><strong>ไม่มีตัวใน Conflict = พลังรบ 0</strong> มีแต่ดาบอย่างเดียวไม่นับ</li>
+      <li><strong>ส่งทหารจาก Garrison ได้ไม่เกิน 2 ตัว</strong>ต่อครั้ง บวกกับทหารที่เพิ่งได้</li>
+      <li><strong>จบศึก ทหารกลับไปที่ Supply</strong> ไม่ใช่ Garrison</li>
+      <li><strong>Ally รบแยกกัน</strong> ถึงจะอยู่ทีมเดียวกัน</li>
+      <li><strong>Agent ของเพื่อนร่วมทีมก็ขวางช่องคุณเหมือนกัน</strong></li>
+      <li><strong>ให้ของเพื่อนร่วมทีมเฉย ๆ ไม่ได้</strong> ต้องมีไอคอน Trade (แลกของ) หรือการ์ดที่บอกว่าทำได้</li>
+    </ol>
+  </div>
+
+  <h3 id="ref-team">ของใคร Commander หรือ Ally? <span class="h-note">ในเทิร์นของ Commander ใครได้อะไร</span></h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>สิ่งที่ได้</th><th>ใครรับ</th></tr></thead>
+      <tbody>
+        <tr><td>Solari (เงิน), spice, water (น้ำ)</td><td>Commander</td></tr>
+        <tr><td>การ์ด, Intrigue, Contract (ภารกิจ), Spy (สายลับ)</td><td>Commander</td></tr>
+        <tr><td>ทหาร, หนอนทราย</td><td>Ally ที่ถูกเลือก (activate)</td></tr>
+        <tr><td>Influence (ความสนิท) บนกระดานหลัก</td><td>Ally ที่ถูกเลือก</td></tr>
+        <tr><td>Influence บนบอร์ดส่วนตัว</td><td>Commander</td></tr>
+        <tr><td>ดาบ</td><td>Ally ที่ถูกเลือก</td></tr>
+        <tr><td>สิทธิ์ตัดสินใจว่าจะส่งทหารเข้า Conflict ไหม</td><td>Ally ที่ถูกเลือก</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h4>วิธีช่วยทีม</h4>
+  <ul>
+    <li><strong>Trade</strong> (ช่อง Economic Support): เลือกเพื่อนร่วมทีม 1 คน ทั้งสองคนให้ของกันได้คนละ<strong>ชนิดเดียว</strong> กี่อันก็ได้: Intrigue, spice, water หรือ Solari</li>
+    <li><strong>Reinforce (เสริมทัพ)</strong> (ช่อง Military Support): ได้ทหาร 3 ตัว แบ่งให้ Ally 2 คนยังไงก็ได้ ส่งเข้า Conflict ตอนนี้เลยก็ได้</li>
+    <li><strong>รางวัลทั้งทีม:</strong> Commander ขึ้นถึงขั้น 1 และขั้น 3 บนแทร็กส่วนตัว (ดูด้านล่าง)</li>
+  </ul>
+  <h4>ไอคอนไหนไปที่ไหน</h4>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>ไอคอน</th><th>คนทั่วไป</th><th>พิเศษ</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Emperor (จักรพรรดิ)</strong></td><td>Great Houses (ตระกูลใหญ่)</td><td>Shaddam เลือกได้: Great Houses หรือบอร์ด Emperor ของเขา</td></tr>
+        <tr><td><strong>Fremen (ชาวทะเลทราย)</strong></td><td>Fringe Worlds (ดาวชายขอบ)</td><td>Muad’Dib เลือกได้: Fringe Worlds หรือบอร์ด Fremen ของเขา</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="ref-tracks">แทร็ก Influence</h3>
+  <figure class="bigpic"><img src="assets/art/dune-uprising-influence.svg" width="600" height="208" alt="แทร็กของ Faction มีช่อง 0 ถึง 5 ช่อง 2 ให้ 1 แต้ม ช่อง 4 ให้โบนัส และคนแรกที่ไปถึงได้อีก 1 แต้ม"><figcaption><strong>ช่อง 2:</strong> ได้ 1 แต้ม<br><strong>ช่อง 4:</strong> รับโบนัสที่พิมพ์ไว้ตรงนั้น (?) คนแรกที่ถึง 4 ได้โทเคน Alliance (พันธมิตร) ด้วย คืออีก 1 แต้ม</figcaption></figure>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>แทร็กบนกระดานหลัก</th><th>โบนัสที่ 4</th></tr></thead>
+      <tbody>
+        <tr><td>Great Houses</td><td>ทหาร 2 ตัว</td></tr>
+        <tr><td>Spacing Guild (สมาคมเดินอวกาศ)</td><td>3 Solari</td></tr>
+        <tr><td>Bene Gesserit (กลุ่มแม่ชี)</td><td>Intrigue 1 ใบ</td></tr>
+        <tr><td>Fringe Worlds</td><td>วาง Spy 1 ตัว</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>ขั้น</th><th>Muad’Dib</th><th>Shaddam</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>ทั้งทีม: ได้คนละ 1 spice</td><td>ทั้งทีม: ได้คนละ 1 Solari</td></tr>
+        <tr><td>2</td><td>1 แต้ม</td><td>1 แต้ม</td></tr>
+        <tr><td>3</td><td>ทั้งทีม: ได้คนละ 1 water</td><td>ทั้งทีม: วาง Spy คนละ 1 ตัว</td></tr>
+        <tr><td>4</td><td>Alliance: 1 แต้ม</td><td>Alliance: 1 แต้ม</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout callout--flag">
+    <span class="callout__label">ยังไม่ยืนยัน</span>
+    <p>ตาราง “โบนัสที่ 4” กับขั้นของ Commander เราอ่านจากรูปถ่าย ไม่ได้มาจากตัวกติกา ถ้ากระดานของคุณเขียนไม่ตรงกัน ให้ยึดกระดาน</p>
+  </div>
+
+  <h3 id="ref-combat">ศึก</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>สิ่งที่อยู่ใน Conflict</th><th>พลังรบ</th></tr></thead>
+      <tbody>
+        <tr><td>ทหาร (ลูกบาศก์)</td><td>2</td></tr>
+        <tr><td>หนอนทราย</td><td>3</td></tr>
+        <tr><td>ดาบ (บนการ์ด)</td><td>1</td></tr>
+        <tr><td>โทเคน Swordmaster Bonus</td><td>2 ทุกเทิร์น Reveal</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card">
+    <h3>พลังรบเสมอกัน (เล่น 6 คน)</h3>
+    <ul>
+      <li><strong>เสมอที่ 1 จำนวน 2 คน:</strong> ทั้งคู่ได้รางวัลที่ 2 ไม่มีใครได้การ์ด คนที่เหลือชิงรางวัลที่ 3</li>
+      <li><strong>เสมอที่ 1 จำนวน 3 หรือ 4 คน:</strong> ทุกคนที่เสมอได้รางวัลที่ 2 ไม่มีรางวัลอื่นแล้ว</li>
+      <li><strong>เสมอที่ 2:</strong> ทุกคนที่เสมอได้รางวัลที่ 3</li>
+      <li><strong>เสมอที่ 3:</strong> ไม่ได้อะไร</li>
+      <li><strong>Ally 2 คนทีมเดียวกันเสมอกัน:</strong> คนหนึ่งยอมถอยได้ อีกคนรับรางวัลที่ดีกว่า</li>
+    </ul>
+  </div>
+
+  <h3 id="ref-spies">Spy <span class="h-note">มีคนละ 3 ตัว</span></h3>
+  <div class="card">
+    <ul>
+      <li><strong>วาง:</strong> วาง Spy บนวงกลมรูปตาที่<strong>ว่าง</strong> ถ้า Spy หมด ให้เก็บกลับมาตัวหนึ่งก่อน</li>
+      <li><strong>ลงช่องที่มีคนแล้ว</strong> (Infiltrate แทรกซึม): เก็บ Spy ที่โยงกับช่องนั้นกลับมา แล้วลงได้เลย ไม่ต้องสน Agent ของคนอื่น</li>
+      <li><strong>จั่วการ์ด 1 ใบ</strong> (Gather Intelligence สืบข่าว): เก็บ Spy ที่โยงกับช่องนั้นกลับมา ทำทันทีหลังส่ง Agent ลงช่อง</li>
+      <li><strong>การ์ดมีไอคอน Spy:</strong> ไปช่องไหนก็ได้ที่โยงกับ Spy ของคุณ Spy อยู่ที่เดิม ไม่ต้องเก็บ</li>
+      <li>Spy ตัวเดียวทำสองอย่างนี้พร้อมกันไม่ได้</li>
+    </ul>
+  </div>
+
+  <h3 id="ref-worms">หนอนทราย</h3>
+  <ol class="steps">
+    <li><strong>ขึ้น Influence ให้ถึง 2</strong> กับ Fringe Worlds (Muad’Dib ใช้ 2 บนแทร็ก Fremen ของตัวเองแทนได้)</li>
+    <li><strong>ไปที่ Sietch Tabr (ถ้ำที่มั่น)</strong> หยิบ Maker Hooks (ตะขอเรียกหนอนทราย) Ally 2 คนของ Muad’Dib ได้ทั้งคู่ ทีม Shaddam เอาไม่ได้</li>
+    <li><strong>ดูการ์ด Conflict</strong> เป็น Arrakeen, Spice Refinery หรือ Imperial Basin ไหม? ถ้าใช่ ต้องเอา Shield Wall (กำแพงหิน) ออกก่อน ช่อง Sietch Tabr มีตัวเลือกให้เอาออกได้</li>
+    <li><strong>ไปทะเลทราย</strong><br>Hagga Basin: หนอนทราย 1 ตัว<br>Deep Desert: หนอนทราย 2 ตัว<br>เลือกหนอนทราย<em>หรือ</em> spice พื้นฐาน เอาทั้งคู่ไม่ได้ ส่วน spice โบนัสที่กองอยู่บนช่องได้เสมอ</li>
+  </ol>
+
+  <h3 id="ref-spaces">ช่องบนกระดาน <span class="h-note">ด้านสำหรับ 6 คน</span></h3>
+  <p>⚔ = ช่อง Combat (ส่งทหารไปรบได้) ส่วน “+1” = ขึ้น 1 ขั้นบนแทร็กของ Faction (กลุ่มอำนาจ) นั้น</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>ช่อง</th><th>จ่าย</th><th>ได้อะไร</th></tr></thead>
+      <tbody>
+        <tr class="hl"><td colspan="3">ไอคอน Emperor · Great Houses</td></tr>
+        <tr><td>Military Support (หนุนทัพ)</td><td>2 spice</td><td>+1 แล้ว Reinforce: ทหาร 3 ตัวให้ Ally ในทีม</td></tr>
+        <tr><td>Economic Support (หนุนทุน)</td><td>–</td><td>+1 ได้ 1 spice แล้ว Trade กับเพื่อนร่วมทีม</td></tr>
+        <tr class="hl"><td colspan="3">ไอคอน Emperor · เฉพาะ Shaddam</td></tr>
+        <tr><td>Sardaukar (ทหารองครักษ์)</td><td>3 spice</td><td>+1 ได้ Intrigue 1 ใบ ทหาร 4 ตัว</td></tr>
+        <tr><td>Vast Wealth (มั่งคั่ง)</td><td>–</td><td>+1 ได้ 3 Solari</td></tr>
+        <tr class="hl"><td colspan="3">ไอคอน Spacing Guild</td></tr>
+        <tr><td>Heighliner (ยานขนส่งยักษ์) ⚔</td><td>5 spice</td><td>+1 ได้ทหาร 5 ตัว</td></tr>
+        <tr><td>Deliver Supplies (ส่งเสบียง)</td><td>–</td><td>+1 ได้ 1 water</td></tr>
+        <tr class="hl"><td colspan="3">ไอคอน Bene Gesserit</td></tr>
+        <tr><td>Espionage (จารกรรม)</td><td>1 spice</td><td>+1 จั่วการ์ด 1 ใบ วาง Spy 1 ตัว</td></tr>
+        <tr><td>Secrets (ความลับ)</td><td>–</td><td>+1 ได้ Intrigue 1 ใบ ศัตรูทุกคนที่มี Intrigue 4 ใบขึ้นไป ต้องให้คุณคนละ 1 ใบแบบสุ่ม</td></tr>
+        <tr class="hl"><td colspan="3">ไอคอน Fremen · Fringe Worlds</td></tr>
+        <tr><td>Controversial Technology (เทคโนโลยีต้องห้าม)</td><td>2 spice</td><td>+1 ได้ Intrigue 1 ใบ จั่วการ์ด 1 ใบ แล้ว Trash (ทิ้งออกจากเกม) 1 ใบ</td></tr>
+        <tr><td>Expedition (ออกสำรวจ)</td><td>–</td><td>+1 หยิบ Contract 1 อัน</td></tr>
+        <tr class="hl"><td colspan="3">ไอคอน Fremen · เฉพาะ Muad’Dib</td></tr>
+        <tr><td>Hardy Warriors (นักรบทรหด) ⚔</td><td>1 water</td><td>+1 ได้ทหาร 2 ตัว</td></tr>
+        <tr><td>Desert Mastery (เจ้าทะเลทราย) ⚔</td><td>–</td><td>+1 จั่วการ์ด 1 ใบ ได้ 1 spice</td></tr>
+        <tr class="hl"><td colspan="3">ไอคอน Landsraad (สภาขุนนาง สีเขียว)</td></tr>
+        <tr><td>High Council (สภาสูง)</td><td>5 Solari</td><td>ไปครั้งแรก: ได้ที่นั่งในสภา ได้ 2 Persuasion (แต้มซื้อการ์ด) ทุกเทิร์น Reveal<br>ไปครั้งต่อ ๆ ไป: ได้ 2 spice, Intrigue 1 ใบ, ทหาร 3 ตัว</td></tr>
+        <tr><td>Imperial Privilege (อภิสิทธิ์จักรพรรดิ)</td><td>3 Solari</td><td>ต้องมี Influence 2 (ไอคอน Emperor)<br>เก็บ Agent ตัวอื่นกลับมา 1 ตัว จั่วการ์ด 1 ใบ จะเอา Intrigue 1 ใบแลกใบใหม่ก็ได้</td></tr>
+        <tr><td>Swordmaster (ครูดาบ)</td><td>8 Solari หรือ 6 ถ้ามีใครได้ไปแล้ว</td><td>ทำได้ครั้งเดียวต่อเกม ได้ Agent เพิ่ม 1 ตัว ใช้ได้ครั้งเดียว และได้โทเคน Swordmaster Bonus</td></tr>
+        <tr><td>Assembly Hall (ห้องประชุม)</td><td>–</td><td>ได้ Intrigue 1 ใบ และ 1 Persuasion ในเทิร์น Reveal ของรอบนี้</td></tr>
+        <tr><td>Gather Support (รวมกำลังหนุน)</td><td>0 หรือ 2 Solari</td><td>ได้ทหาร 2 ตัว ถ้าจ่าย 2: ได้ 1 water ด้วย</td></tr>
+        <tr class="hl"><td colspan="3">ไอคอน City (เมือง วงกลมสีน้ำเงิน)</td></tr>
+        <tr><td>Arrakeen (เมืองหลวง) ⚔</td><td>–</td><td>ได้ทหาร 1 ตัว จั่วการ์ด 1 ใบ</td></tr>
+        <tr><td>Carthag (เมืองใหญ่) ⚔</td><td>–</td><td>ได้ทหาร 1 ตัว Intrigue 1 ใบ</td></tr>
+        <tr><td>Research Station (สถานีวิจัย) ⚔</td><td>2 water</td><td>ได้ทหาร 2 ตัว จั่วการ์ด 2 ใบ</td></tr>
+        <tr><td>Sietch Tabr ⚔</td><td>–</td><td>ต้องมี Influence 2 (ไอคอน Fremen) แล้วเลือกอย่างหนึ่ง:<br>Maker Hooks กับทหาร 1 ตัว และ 1 water<br>หรือ: 1 water และจะเอา Shield Wall ออกก็ได้</td></tr>
+        <tr><td>Spice Refinery (โรงกลั่น) ⚔</td><td>0 หรือ 1 spice</td><td>ได้ 2 Solari ถ้าจ่าย 1 spice: ได้ 4 Solari</td></tr>
+        <tr class="hl"><td colspan="3">ไอคอน Spice Trade (ค้า spice สามเหลี่ยมสีเหลือง)</td></tr>
+        <tr><td>Imperial Basin (แอ่งจักรพรรดิ) ⚔</td><td>–</td><td>1 spice + spice โบนัส</td></tr>
+        <tr><td>Hagga Basin (แอ่ง Hagga) ⚔</td><td>1 water</td><td>spice โบนัส และเลือก: 2 spice หรือหนอนทราย 1 ตัว</td></tr>
+        <tr><td>Deep Desert (ทะเลทรายลึก) ⚔</td><td>3 water</td><td>spice โบนัส และเลือก: 4 spice หรือหนอนทราย 2 ตัว</td></tr>
+        <tr><td>Habbanya Erg (ทุ่งเนินทราย) ⚔</td><td>1 water</td><td>2 spice + spice โบนัส จั่วการ์ด 1 ใบ</td></tr>
+        <tr><td>Accept Contract (รับภารกิจ)</td><td>–</td><td>หยิบ Contract 1 อัน จั่วการ์ด 1 ใบ</td></tr>
+        <tr><td>Shipping (ขนส่ง)</td><td>3 spice</td><td>ต้องมี Influence 2 กับ Spacing Guild<br>ได้ 5 Solari และ +1 กับ Faction ไหนก็ได้</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout callout--flag">
+    <span class="callout__label">ยังไม่ยืนยัน</span>
+    <p>รายการช่องของด้าน 6 คนนี้ เราอ่านจากรูปถ่ายกระดาน ถ้ากระดานของคุณเขียนไม่ตรงกัน ให้ยึดกระดาน</p>
+  </div>
+
+  <h3 id="ref-words">คำศัพท์ในเกม</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>คำ</th><th>ความหมาย</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Activate</strong></td><td>Commander เลือก Ally คนหนึ่งสำหรับเทิร์นนี้ Ally คนนั้นได้ทหาร Influence และดาบ</td></tr>
+        <tr><td><strong>Agent</strong></td><td>คนงานของคุณ เริ่มเกมมี 2 ตัว</td></tr>
+        <tr><td><strong>Alliance</strong></td><td>โทเคนของคนแรกที่ถึง 4 บนแทร็ก มีค่า 1 แต้ม</td></tr>
+        <tr><td><strong>Conflict</strong></td><td>ศึกของรอบนี้ และการ์ดรางวัลของศึกนั้น</td></tr>
+        <tr><td><strong>Contract</strong></td><td>ภารกิจเล็ก ๆ ทำเสร็จแล้วได้รางวัล</td></tr>
+        <tr><td><strong>Control</strong></td><td>ธงของคุณบนที่ที่คุณชนะมา ใครส่ง Agent ไปที่นั่น คุณได้ 1 Solari หรือ 1 spice</td></tr>
+        <tr><td><strong>Deploy</strong></td><td>ส่งทหารหรือหนอนทรายเข้า Conflict</td></tr>
+        <tr><td><strong>Faction</strong></td><td>กลุ่มที่มีแทร็กของตัวเอง เช่น Spacing Guild</td></tr>
+        <tr><td><strong>Garrison</strong></td><td>ค่ายทหารของคุณบนกระดาน ทหารรออยู่ที่นี่</td></tr>
+        <tr><td><strong>Influence</strong></td><td>คุณอยู่สูงแค่ไหนบนแทร็กของ Faction</td></tr>
+        <tr><td><strong>Intrigue card</strong></td><td>การ์ดลับ<br>Plot: เล่นในเทิร์นของคุณ<br>Combat: เล่นตอนตัดสินศึก<br>Endgame: เล่นตอนจบเกม</td></tr>
+        <tr><td><strong>Maker space</strong></td><td>ช่องทะเลทรายที่มี spice โบนัสงอกเพิ่มได้</td></tr>
+        <tr><td><strong>Persuasion</strong></td><td>แต้มไว้ซื้อการ์ดใหม่ ใช้ไม่หมดก็หายไปตอนจบเทิร์น Reveal</td></tr>
+        <tr><td><strong>Recruit</strong></td><td>เกณฑ์ทหาร คือหยิบทหารจาก Supply ของคุณ</td></tr>
+        <tr><td><strong>Retreat</strong></td><td>ถอยทหารจาก Conflict กลับไป Garrison</td></tr>
+        <tr><td><strong>Supply</strong></td><td>ชิ้นส่วนของคุณที่ยังไม่ได้ใช้ วางอยู่ข้างตัว</td></tr>
+        <tr><td><strong>Throne Row</strong></td><td>แถวการ์ดที่ซื้อได้เฉพาะทีม Shaddam</td></tr>
+        <tr><td><strong>Trash</strong></td><td>เอาการ์ดออกจากกองของคุณไปเลยทั้งเกม</td></tr>
+        <tr><td><strong>Unit</strong></td><td>ทหารหรือหนอนทราย</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="ref-end">จบเกม</h3>
+  <ol class="steps">
+    <li><strong>เช็กทุกครั้งที่จบรอบ</strong> มีใครได้ 10 แต้มขึ้นไปไหม? หรือกอง Conflict หมดแล้วหรือยัง?</li>
+    <li><strong>เล่น Intrigue แบบ Endgame</strong></li>
+    <li><strong>รวมแต้ม 3 คน</strong>ของแต่ละทีม ทีมที่รวมได้มากกว่าชนะ</li>
+    <li><strong>เสมอกัน?</strong> นับของรวมทั้งทีม ใครมี spice มากกว่าชนะ ถ้ายังเสมอ ดู Solari แล้ว water แล้วทหารใน Garrison ตามลำดับ</li>
+  </ol>
+
+</section>
+
+<footer class="sitefoot">
+  <p><strong>ตัวช่วยข้างโต๊ะที่ผู้เล่นทำเอง ไม่เป็นทางการ สำหรับ Dune: Imperium – Uprising</strong> (Dire Wolf Digital ผู้ออกแบบ Paul Dennen)</p>
+  <p>ที่มา: คู่มือหลักทางการ กติกาเสริม Six-Player Games (12 ตุลาคม 2023) และ FAQ ทางการ (13 มกราคม 2025) รูปทั้งหมดเราวาดเองแบบง่าย ๆ ถ้าข้อมูลไม่ตรงกัน ให้ยึดคู่มือทางการ <a href="index.html">← เกมทั้งหมด</a></p>
+</footer>
+
+</div>
+</main>
+
+<button class="iconbtn totop" id="toTop" type="button" aria-label="กลับขึ้นบนสุด"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
+<script src="assets/app.js"></script>
+<script src="data/dune-uprising-th.js"></script>
+<script>
+/* Dune: Imperium – Uprising — 6-player team score + combat strength */
+(function () {
+  var TEAMS = [
+    { id: 'M', name: 'ทีม Muad’Dib', cmd: 'Muad’Dib' },
+    { id: 'S', name: 'ทีม Shaddam', cmd: 'Shaddam' }
+  ];
+  var scores = {}, all = [], ready = false;
+  var end = document.getElementById('scoreEnd');
+
+  function row(host, label, opts) {
+    var box = document.createElement('div');
+    box.innerHTML = '<div class="stepper">' +
+      '<button type="button" data-dec aria-label="' + label + ': ลด 1">−</button>' +
+      '<output data-out aria-live="polite"></output>' +
+      '<button type="button" data-inc class="primary" aria-label="' + label + ': เพิ่ม 1">+</button></div>';
+    host.appendChild(box);
+    return TableAids.stepper(box, opts);
+  }
+  function sum(id) { return scores[id].reduce(function (a, b) { return a + b; }, 0); }
+  function draw() {
+    if (!ready) return;
+    var m = sum('M'), s = sum('S');
+    document.getElementById('totalM').textContent = 'แต้มรวมทีม: ' + m;
+    document.getElementById('totalS').textContent = 'แต้มรวมทีม: ' + s;
+    var over = scores.M.concat(scores.S).some(function (n) { return n >= 10; });
+    end.classList.toggle('show', over);
+    end.textContent = !over ? '' : 'มีคนถึง 10 แต้มแล้ว เล่นรอบนี้ให้จบ แล้วเกมจบ ' +
+      (m === s ? 'ตอนนี้สองทีมแต้มเท่ากัน ให้เทียบ spice, Solari, water แล้วทหารใน Garrison ตามลำดับ' : 'ตอนนี้' + (m > s ? TEAMS[0].name : TEAMS[1].name) + ' นำอยู่ ' + Math.abs(m - s) + ' แต้ม');
+  }
+  TEAMS.forEach(function (t) {
+    scores[t.id] = [];
+    var host = document.getElementById('score' + t.id);
+    [[t.cmd, 4], ['Ally ซ้าย', 1], ['Ally ขวา', 1]].forEach(function (p, i) {
+      all.push({ start: p[1], s: row(host, t.name + ', ' + p[0], {
+        min: 0, value: p[1], key: 'dune-score-' + t.id + i,
+        render: function (n) { return n + '<small>' + p[0] + '</small>'; },
+        change: function (n) { scores[t.id][i] = n; draw(); }
+      }) });
+    });
+  });
+  ready = true; draw();
+  document.getElementById('scoreReset').addEventListener('click', function () {
+    all.forEach(function (x) { x.s.set(x.start); });
+    TableAids.toast('เริ่มเกมใหม่: Commander 4, Ally 1');
+  });
+
+  /* combat strength: troop 2, sandworm 3, sword 1, Swordmaster Bonus 2 swords */
+  var v = {}, st = [], ok = false, out = document.getElementById('stOut');
+  function strength() {
+    if (!ok) return;
+    var units = v.troops + v.worms, total = v.troops * 2 + v.worms * 3 + v.swords + v.master * 2;
+    if (!units) { out.innerHTML = 'พลังรบ: 0<br><span class="tool__hint">ต้องมีทหารหรือหนอนทรายใน Conflict อย่างน้อย 1 ตัว</span>'; return; }
+    out.innerHTML = 'พลังรบ: ' + total + '<br><span class="tool__hint">' +
+      'จากทหาร ' + (v.troops * 2) + ', หนอนทราย ' + (v.worms * 3) + ', ดาบ ' + (v.swords + v.master * 2) +
+      (total > 40 ? '<br>เกิน 40 ที่ Combat marker แสดงได้ ให้จำตัวเลขไว้' : total > 20 ? '<br>พลิก Combat marker เป็นด้าน +20 แล้ววางที่ช่อง ' + (total - 20) : '') +
+      (v.worms ? '<br>มีหนอนทราย: รางวัลที่ได้เพิ่มเป็นสองเท่า' : '') + '</span>';
+  }
+  [['troops', 'stTroops', 'ทหาร × 2', 12], ['worms', 'stWorms', 'หนอนทราย × 3', null], ['swords', 'stSwords', 'ดาบ × 1', null], ['master', 'stMaster', 'โทเคนโบนัส × 2', 2]].forEach(function (f) {
+    st.push(row(document.getElementById(f[1]), f[2], {
+      min: 0, max: f[3], key: 'dune-str-' + f[0],
+      render: function (n) { return n + '<small>' + f[2] + '</small>'; },
+      change: function (n) { v[f[0]] = n; strength(); }
+    }));
+  });
+  ok = true; strength();
+  document.getElementById('stReset').addEventListener('click', function () { st.forEach(function (s) { s.set(0); }); });
+})();
+</script>
+</body>
+</html>
