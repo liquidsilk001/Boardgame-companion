@@ -512,7 +512,7 @@ footer.sitefoot p{margin:0 0 8px}
 .gamecard__art{display:block;width:100%;height:auto;aspect-ratio:16/5;object-fit:cover;object-position:50% 30%;transition:transform .5s var(--ease)}
 @media (hover:hover){.gamecard:hover .gamecard__art{transform:scale(1.03)}}
 .gamecard__body{padding:15px 18px 16px;display:flex;flex-direction:column;gap:2px;flex:1 1 auto;background:var(--panel)}
-.gamecard__title{font:800 21px/1.2 var(--font-display);margin:0;letter-spacing:-.015em}
+.gamecard .gamecard__title{font:800 21px/1.2 var(--font-display);margin:0;letter-spacing:-.015em}
 .gamecard__title a{color:inherit;text-decoration:none}
 .gamecard__title a::after{content:"";position:absolute;inset:0;z-index:1}
 .gamecard__tag{color:var(--ink-2);font-size:15px;margin:2px 0 10px}

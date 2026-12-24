@@ -1,11 +1,11 @@
 /* Table Aids — service worker.
    Saves the whole site on first visit so it works with no signal at the table.
    After you change ANY file, bump VERSION so devices pick up the new copy. */
-var VERSION = 'v2-2026-12-21';
+var VERSION = 'v3-2026-12-24';
 var CACHE = 'tableaids-' + VERSION;
 
 var GAMES = ['forest-shuffle', 'world-wonders', 'heat', 'nemesis-lockdown', 'skull',
-  'magical-athlete', 'faraway', 'sub-terra-2', 'long-shot', 'king-of-tokyo', 'agricola', 'unfathomable'];
+  'magical-athlete', 'faraway', 'sub-terra-2', 'long-shot', 'king-of-tokyo', 'agricola'];
 
 var FILES = ['./', 'index.html', 'manifest.webmanifest',
   'assets/app.css', 'assets/app.js', 'assets/icon.svg', 'assets/icon-192.png', 'assets/apple-touch-icon.png']
@@ -14,7 +14,10 @@ var FILES = ['./', 'index.html', 'manifest.webmanifest',
   .concat(GAMES.map(function (g) { return 'assets/art/' + g + '.svg'; }));
 
 self.addEventListener('install', function (e) {
-  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); }));
+  e.waitUntil(caches.open(CACHE).then(function (c) { 
+    // one missing file must not stop the rest being saved
+    return Promise.all(FILES.map(function (f) { return c.add(f).catch(function () {}); }));
+  }).then(function () { return self.skipWaiting(); }));
 });
 
 self.addEventListener('activate', function (e) {

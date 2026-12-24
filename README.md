@@ -22,8 +22,7 @@ Unofficial and player-made throughout. Each game's official rulebook wins any di
   (Heat), an Event Phase caller (Nemesis: Lockdown), a bid-ceiling counter (Skull), a race
   tracker (Magical Athlete), a round counter (Faraway), a keys/artifact tracker (Sub Terra II),
   a finish-line counter (Long Shot), a three-roll counter (King of Tokyo), and an end-game
-  scoring calculator plus harvest tracker (Agricola), and a resource tracker plus skill-check
-  calculator (Unfathomable).
+  scoring calculator plus harvest tracker (Agricola).
 - **Keep screen awake:** the cup icon in the top bar stops the screen sleeping mid-game
   (on browsers that support the Screen Wake Lock API).
 - Dark and light themes; on phones, a bottom tab bar; keyboard shortcut `/` to search.
@@ -43,7 +42,6 @@ Unofficial and player-made throughout. Each game's official rulebook wins any di
 | Long Shot: The Dice Game | Perplext | 1–8 |
 | King of Tokyo: Monster Box | IELLO | 2–6 |
 | Agricola: Special Edition | Lookout Games · Awaken Realms | 1–4 (base) |
-| Unfathomable | Fantasy Flight Games | 3–6 |
 
 ## Files
 
@@ -51,7 +49,7 @@ No build step. Upload the whole folder as-is.
 
 ```
 ├── index.html              landing page
-├── <game>.html             one page per game (12)
+├── <game>.html             one page per game (11)
 ├── data/<game>.js          each game's FAQ
 ├── assets/
 │   ├── app.css             the shared design system (all pages)
@@ -123,8 +121,8 @@ remember their value on the device until reset.
 The pages are based on each game's official English rulebook (and official FAQ where one exists):
 Lookout (Forest Shuffle, Agricola), Arcane Wonders (World Wonders), Days of Wonder (Heat),
 Awaken Realms (Nemesis: Lockdown), Lui-même / Space Cowboys (Skull), CMYK (Magical Athlete),
-Catch Up Games (Faraway), Inside the Box (Sub Terra II + Typhaon Wakes), Perplext (Long Shot),
-IELLO (King of Tokyo Monster Box, Power Up!, Halloween) and Fantasy Flight Games (Unfathomable).
+Catch Up Games (Faraway), Inside the Box (Sub Terra II + Typhaon Wakes), Perplext (Long Shot) and
+IELLO (King of Tokyo Monster Box, Power Up!, Halloween).
 
 **Be aware:** the 2026 rules audit did not check every game against the publisher's own PDF.
 For some games it used third-party transcriptions of the rulebook, or no external source at all.
