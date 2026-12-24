@@ -1,12 +1,12 @@
 /* Table Aids — service worker.
    Saves the whole site on first visit so it works with no signal at the table.
    After you change ANY file, bump VERSION so devices pick up the new copy. */
-var VERSION = 'v4-2026-12-24';
+var VERSION = 'v5-2026-12-25';
 var CACHE = 'tableaids-' + VERSION;
 
 var GAMES = ['forest-shuffle', 'world-wonders', 'heat', 'nemesis-lockdown', 'skull',
-  'magical-athlete', 'faraway', 'sub-terra-2', 'long-shot', 'king-of-tokyo', 'agricola', 'unfathomable', 'dune-uprising'];
-var THAI = ['dune-uprising', 'unfathomable', 'nemesis-lockdown', 'agricola'];   // games with a Thai page
+  'magical-athlete', 'faraway', 'sub-terra-2', 'long-shot', 'king-of-tokyo', 'agricola', 'unfathomable', 'dune-uprising', 'critter-kitchen'];
+var THAI = ['critter-kitchen', 'dune-uprising', 'unfathomable', 'nemesis-lockdown', 'agricola'];   // games with a Thai page
 var STEPS = [1, 2, 3, 4, 5, 6, 7, 8, 9];
 
 var FILES = ['./', 'index.html', 'manifest.webmanifest',
@@ -19,7 +19,9 @@ var FILES = ['./', 'index.html', 'manifest.webmanifest',
   .concat(STEPS.map(function (n) { return 'assets/art/unfathomable-setup-' + n + '.svg'; }))
   .concat(STEPS.map(function (n) { return 'assets/art/dune-uprising-setup-' + n + '.svg'; }))
   .concat(['setup-6p', 'setup-ally', 'setup-commander', 'turn', 'arrows', 'influence'].map(function (n) { return 'assets/art/dune-uprising-' + n + '.svg'; }))
-  .concat(['assets/art/unfathomable-setup-table.svg']);
+  .concat(STEPS.map(function (n) { return 'assets/art/critter-kitchen-setup-' + n + '.svg'; }))
+  .concat(['assets/art/unfathomable-setup-table.svg', 'assets/art/critter-kitchen-setup-table.svg',
+    'assets/art/critter-kitchen-queue.svg', 'assets/art/critter-kitchen-leftovers.svg']);
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { 

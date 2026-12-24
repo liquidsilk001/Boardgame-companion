@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Critter Kitchen — Setup, Teach &amp; FAQ · Table Aids</title>
+<meta name="description" content="Unofficial table aid for Critter Kitchen: picture setup, a step-by-step teach, a searchable rules FAQ, a round helper and star calculators for challenge meals and the critic meal.">
+<meta name="theme-color" content="#0e1215">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Table Aids">
+<link rel="stylesheet" href="assets/app.css">
+<style>:root{--hue:185;--accent-d:#ff9a62;--accent-l:#b3461a}</style>
+<script>try{var t=(localStorage.getItem('tableaids-theme')||'').replace(/"/g,'');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}</script>
+</head>
+<body data-game="critter-kitchen">
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ============ top bar (identical on every game page except the title) ============ -->
+<header class="topbar">
+  <div class="topbar__in">
+    <a class="iconbtn" href="index.html" aria-label="All games"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg><span class="lbl">All games</span></a>
+    <p class="topbar__title">Critter Kitchen</p>
+    <span class="topbar__spacer"></span>
+    <a class="iconbtn" data-lang-link href="critter-kitchen-th.html" lang="th" hreflang="th" aria-label="อ่านภาษาไทย">ไทย</a>
+    <button class="iconbtn" id="wakeBtn" type="button" aria-pressed="false" aria-label="Keep the screen on" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/><path d="M6 2v2M10 2v2M14 2v2"/></svg><span class="lbl">Awake</span></button>
+    <button class="iconbtn" id="themeBtn" type="button" aria-label="Switch theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span class="lbl">Light</span></button>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap" style="padding-bottom:0">
+  <section class="hero">
+    <img class="hero__art" src="assets/art/critter-kitchen.svg" alt="A soup truck on a waterfront at sunset, with a mouse, a lizard and a boar in chef hats running past" width="800" height="300">
+    <div class="hero__body">
+      <p class="eyebrow">Table reference · Unofficial</p>
+      <h1>Critter Kitchen</h1>
+      <p class="lede">You run a restaurant with three animal chefs. Send them out to shop, cook good meals and impress a famous critic.</p>
+      <ul class="meta">
+        <li><b>1–5</b> players</li>
+        <li><b>~60</b> min <span class="muted">(first game ~90)</span></li>
+        <li>Teach <b>~10 min</b></li>
+        <li>Cardboard Alchemy</li>
+        <li>Base game</li>
+      </ul>
+    </div>
+  </section>
+</div>
+
+<!-- ============ tabs (identical on every game page) ============ -->
+<nav class="tabs" aria-label="Sections">
+  <div class="tabs__in">
+    <div class="tabs__track" role="tablist">
+      <button class="tab" role="tab" id="tab-setup" aria-controls="panel-setup" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg><span>Setup</span></button>
+      <button class="tab" role="tab" id="tab-play" aria-controls="panel-play" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span class="tab__long">How to play</span><span class="tab__short">Teach</span></button>
+      <button class="tab" role="tab" id="tab-faq" aria-controls="panel-faq" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M9.2 9.2a3 3 0 0 1 5.6 1.3c0 2-2.8 2.5-2.8 4"/><circle cx="12" cy="17.6" r=".6" fill="currentColor"/></svg><span>FAQ</span></button>
+      <button class="tab" role="tab" id="tab-ref" aria-controls="panel-ref" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><span class="tab__long">Quick ref</span><span class="tab__short">Ref</span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<!-- ================================================================ SETUP -->
+<section class="panel" id="panel-setup" role="tabpanel" aria-labelledby="tab-setup">
+
+  <h2>Setup <span class="h-note">· 10 minutes, follow the pictures</span></h2>
+  <p>The pictures show <strong>3 players</strong>. With 2, 4 or 5 players, only the row of locations changes.</p>
+
+  <h3>The finished table</h3>
+  <p>Your table should look like this when you are done.</p>
+  <figure class="bigpic">
+    <a href="assets/art/critter-kitchen-setup-table.svg"><img src="assets/art/critter-kitchen-setup-table.svg" width="800" height="724" alt="The whole table from above: a row of cards, the Waterfront Board, a row of six locations, the supply, and three player areas. The numbers match the list below."></a>
+    <figcaption>Tap the picture to zoom in. Our own drawing, not the real art.</figcaption>
+  </figure>
+  <p><a class="btn" href="https://cardboardalchemy.com/downloads/CritterKitchen_Rulebook.pdf#page=4" target="_blank" rel="noopener">See the real photos: official rulebook, pages 4–5 (PDF)</a></p>
+  <div class="grid2">
+    <ol>
+      <li>Waterfront Board</li>
+      <li>Round track: Round Tracker, Hold Token, Allspice Token</li>
+      <li>6 Challenge Cards, face down</li>
+      <li>1 Critic Card, face up</li>
+      <li>3 Rumor Cards, face down</li>
+      <li>Priority track with the Chef Hats</li>
+      <li>Locations, in a row</li>
+      <li>Bisque (the good soup)</li>
+      <li>Zous-chef deck, on the Chef Academy</li>
+    </ol>
+    <ol start="10">
+      <li>Zous-chef Tokens</li>
+      <li>Star Tokens</li>
+      <li>Token Bag</li>
+      <li>Your Kitchen Board with 3 chefs</li>
+      <li>Your shield. Hide your food behind it</li>
+      <li>Critic Plate</li>
+      <li>3 Challenge Plates</li>
+      <li>Your Location Cards</li>
+      <li>1 soup, hidden behind the shield</li>
+    </ol>
+  </div>
+
+  <h3>Step by step</h3>
+  <p>Bright = place it now. Grey = already there.</p>
+  <ol class="picsteps">
+    <li><img src="assets/art/critter-kitchen-setup-1.svg" width="560" height="172" loading="lazy" alt="The round track. The Round Tracker is on 1, the Hold Token on 3 and the Allspice Token on 7."><div><strong>Board and round track.</strong><ul><li>Round Tracker (shopping cart) on <strong>1</strong>.</li><li>Hold Token (fork and knife) on <strong>3</strong>.</li><li>One circular Allspice Token on <strong>7</strong>. The other stays in the box.</li></ul></div></li>
+    <li><img src="assets/art/critter-kitchen-setup-2.svg" width="560" height="186" loading="lazy" alt="Three groups of cards above the board: six challenges face down, one critic face up, three rumors face down."><div><strong>Cards along the top.</strong><ul><li>Shuffle each deck on its own.</li><li>Left to right: <strong>6 challenges</strong> face down, <strong>1 critic</strong> face up, <strong>3 rumors</strong> face down.</li><li>Put the rest in the box. Do not look at them.</li></ul></div></li>
+    <li><img src="assets/art/critter-kitchen-setup-3.svg" width="560" height="184" loading="lazy" alt="Six location boards in a row under the main board, with the Soup Truck on the left and the Chef Academy on the right."><div><strong>The row of locations.</strong><ul><li>Soup Truck on the <strong>left</strong>.</li><li>Then the shops with numbers <strong>1 up to your player count</strong>, in order. Flip them face up.</li><li>Then the Midnight Merchant and the Chef Academy.</li></ul></div></li>
+    <li><img src="assets/art/critter-kitchen-setup-4.svg" width="560" height="158" loading="lazy" alt="Soup on the Soup Truck, bisque next to it, a deck on the Chef Academy, stars and zous-chef tokens below the row."><div><strong>Supplies.</strong><ul><li>Pile the <strong>soup</strong> on the Soup Truck. Put the <strong>bisque</strong> next to it.</li><li>Shuffle the Zous-chef Cards. Put them face down on the Chef Academy.</li><li>Put the Zous-chef Tokens and stars nearby.</li></ul></div></li>
+    <li><img src="assets/art/critter-kitchen-setup-5.svg" width="560" height="260" loading="lazy" alt="Ingredients, spices and rumor tokens all go into one bag."><div><strong>Fill the bag.</strong><ul><li>Put in every long token: <strong>ingredients, spices and rumors</strong>.</li><li>Shake it well.</li><li>Soup, bisque and stars do <strong>not</strong> go in.</li></ul></div></li>
+    <li><img src="assets/art/critter-kitchen-setup-6.svg" width="560" height="537" loading="lazy" alt="One player area: a kitchen board with mouse, lizard and boar, a shield with one soup behind it, a long critic plate and three round plates."><div><strong>Each player's things.</strong><ul><li>Pick a colour. Take the Kitchen Board, shield, Chef Hat and 3 chefs.</li><li>The <strong>score side</strong> of the Kitchen Board goes face down.</li><li>Take 1 Critic Plate and 3 Challenge Plates.</li><li>Hide <strong>1 soup</strong> behind your shield.</li></ul></div></li>
+    <li><img src="assets/art/critter-kitchen-setup-7.svg" width="560" height="270" loading="lazy" alt="Six location cards are kept. Air Docks, Lantern Lane and Break Time cards are crossed out."><div><strong>Location Cards.</strong><ul><li>Take the 9 cards in your colour.</li><li>Keep only the cards for locations on the table.</li><li>Put the others back in the box. <strong>Break Time</strong> always goes back.</li></ul></div></li>
+    <li><img src="assets/art/critter-kitchen-setup-8.svg" width="560" height="231" loading="lazy" alt="Three chef hats on an arrow. The hat closest to the arrow tip is marked."><div><strong>Chef Hats.</strong><ul><li>Mix the hats. Line them up at random on the arrow.</li><li>The hat closest to the <strong>arrow tip</strong> is first. It wins ties.</li></ul></div></li>
+    <li><img src="assets/art/critter-kitchen-setup-9.svg" width="560" height="298" loading="lazy" alt="The first challenge is face up, one bisque is on the truck, the shops have tokens and a zous-chef is at the academy."><div><strong>Start round 1.</strong><ul><li>Flip the <strong>first challenge</strong>.</li><li>Put 1 bisque on the Soup Truck.</li><li>Fill every shop space from the bag. <strong>Not</strong> the Midnight Merchant.</li><li>Flip the top Zous-chef Card. Put its token on the Chef Academy.</li></ul></div></li>
+  </ol>
+
+  <div class="callout">
+    <span class="callout__label">First game</span>
+    <p>The rulebook suggests <strong>The Mouse</strong> as the critic. Also take out the advanced rumors before you shuffle. They show a waiter with an <strong>orange cloth</strong>.</p>
+  </div>
+
+  <h3>Which locations? <span class="h-note">· left to right</span></h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Players</th><th>First</th><th>Numbered shops</th><th>Last two</th></tr></thead>
+      <tbody>
+        <tr><td><b>2</b> <span class="muted">(and solo)</span></td><td>Soup Truck</td><td>Garden Top Shop, Desert Vendor</td><td>Midnight Merchant, Chef Academy, <strong>on the "2" side</strong></td></tr>
+        <tr><td><b>3</b></td><td>Soup Truck</td><td>+ Water Market</td><td>Midnight Merchant, Chef Academy</td></tr>
+        <tr><td><b>4</b></td><td>Soup Truck</td><td>+ Air Docks</td><td>Midnight Merchant, Chef Academy</td></tr>
+        <tr><td><b>5</b></td><td>Soup Truck</td><td>+ Lantern Lane</td><td>Midnight Merchant, Chef Academy</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="muted">The number is on the back of each shop. "+" means: add this shop to the ones above.</p>
+
+  <h3>Faster setup <span class="h-note">· three jobs at the same time</span></h3>
+  <div class="lanes">
+    <div class="lane">
+      <div class="lane__head"><span class="lane__n">Lane 1</span><span class="lane__title">Board and cards</span></div>
+      <ul><li>Waterfront Board and the 3 track tokens.</li><li>Challenges, critic and rumors.</li><li>Mix the Chef Hats.</li></ul>
+    </div>
+    <div class="lane">
+      <div class="lane__head"><span class="lane__n">Lane 2</span><span class="lane__title">Locations and bag</span></div>
+      <ul><li>Lay out the row of locations.</li><li>Fill and shake the bag.</li><li>Soup, bisque, stars and zous-chefs.</li></ul>
+    </div>
+    <div class="lane">
+      <div class="lane__head"><span class="lane__n">Lane 3</span><span class="lane__title">Player kits</span></div>
+      <ul><li>Give each player one colour.</li><li>Take out the Location Cards you do not need.</li><li>Plates and 1 soup each.</li></ul>
+    </div>
+  </div>
+
+  <h3>Final check</h3>
+  <ul class="checklist" data-checklist="ck-final">
+    <li><button type="button"><span class="box">✓</span><span class="txt"><strong>Hold Token</strong> on round 3, <strong>Allspice</strong> on round 7.</span></button></li>
+    <li><button type="button"><span class="box">✓</span><span class="txt"><strong>Location Cards</strong> match the row on the table.</span></button></li>
+    <li><button type="button"><span class="box">✓</span><span class="txt"><strong>1 soup</strong> behind every shield.</span></button></li>
+    <li><button type="button"><span class="box">✓</span><span class="txt"><strong>Maître d' Card</strong> goes to one player. They run the start of every round.</span></button></li>
+    <li><button type="button"><span class="box">✓</span><span class="txt"><strong>Optional:</strong> deal 2 Restaurateur Cards each. Keep 1 face up. It gives you a special power. Skip this in a first game.</span></button></li>
+  </ul>
+
+</section>
+
+<!-- ================================================================ TEACH -->
+<section class="panel" id="panel-play" role="tabpanel" aria-labelledby="tab-play" hidden>
+
+  <h2>How to play</h2>
+  <p class="teachmeta"><span>⏱ About 10 minutes before round 1</span><span>✋ Point at the board while you read</span></p>
+
+  <ul class="overview" aria-label="The game in 60 seconds">
+    <li><span class="overview__k">Goal</span>Get the <strong>most stars</strong>. You earn stars by serving good meals.</li>
+    <li><span class="overview__k">A round</span>Secretly send 3 chefs to 3 places. Then <strong>small chefs pick first</strong>, big chefs carry more.</li>
+    <li><span class="overview__k">Game ends</span>After <strong>round 7</strong>, when everyone serves a 7-course meal to the critic.</li>
+  </ul>
+
+  <p>Lines in speech bubbles are for reading aloud. Italic lines are notes for the teacher.</p>
+
+  <div class="callout">
+    <span class="callout__label">Part 1 · Before round 1</span>
+    <p>Teach these eight things. Then start playing.</p>
+  </div>
+
+  <h3 class="beat"><span class="beat__n">1</span>The story <span class="h-note">20 sec</span></h3>
+  <p class="say">"We each own a restaurant. A famous food critic is coming. For seven rounds we send our chefs out to buy food. The best meals get stars. The most stars wins."</p>
+  <h3 class="beat"><span class="beat__n">2</span>Three days, seven rounds</h3>
+  <p class="say">"Day one is rounds one to three. Then we cook challenge meals. Day two is rounds four to six, and we cook challenge meals again. Day three is just round seven. Then we cook for the critic, and the game ends."</p>
+  <p class="why">Point at the round track while you say this.</p>
+  <h3 class="beat"><span class="beat__n">3</span>Send your chefs</h3>
+  <p class="say">"Put one Location Card face down for each chef: mouse, lizard and boar. You have only one card for each place, so your chefs go to three different places. When everyone is ready, we all flip the cards and move our chefs."</p>
+  <h3 class="beat"><span class="beat__n">4</span>Small chefs pick first</h3>
+  <p class="say">"We visit the places from left to right. The mouse picks first, but takes only one item. The lizard is second and takes two. The boar is last and takes three. So the mouse is fast, and the boar is strong but slow."</p>
+  <figure class="bigpic"><img src="assets/art/critter-kitchen-queue.svg" width="560" height="266" alt="One shop with four items. The mouse takes item 1. Two lizards take items 2, 3 and 4 in turns. The boar finds nothing and gets a soup."><figcaption>The mouse takes 1. Two lizards are tied, so they take turns: 2, 3, 4. Nothing is left for the boar, so it gets 1 soup.</figcaption></figure>
+  <h3 class="beat"><span class="beat__n">5</span>Ties</h3>
+  <p class="say">"If two of the same animal are in one place, look at the hats. The hat closest to the arrow tip goes first. Then those chefs take turns, one item each time."</p>
+  <p class="say">"If you win a tie and take the very first item in that place, your hat goes to the back."</p>
+  <p class="why">Only the <strong>first item of the location</strong> matters. If a mouse already took something, tied lizards do not move their hats.</p>
+  <h3 class="beat"><span class="beat__n">6</span>What you can take</h3>
+  <ul>
+    <li><strong>Ingredient:</strong> 7 kinds, value 2 to 7. High is good.</li>
+    <li><strong>Spice:</strong> doubles <strong>one</strong> ingredient of the same kind. <strong>Allspice</strong> works on any kind.</li>
+    <li><strong>Soup:</strong> value 1. <strong>Bisque</strong> is soup with value 3. Only for challenge meals.</li>
+    <li><strong>Rumor:</strong> look at one secret card. It shows an extra way to score with the critic.</li>
+  </ul>
+  <p class="say">"Hide your food behind your shield. If a chef comes home with nothing, you get one soup."</p>
+  <h3 class="beat"><span class="beat__n">7</span>Challenge meals</h3>
+  <p class="say">"Each round we flip one challenge card. It shows the ingredients you need. After round three and after round six, you can cook each of the three newest challenges once."</p>
+  <p class="say">"Add up the values. Six gives one star. Twelve gives two stars. Twenty-one gives four stars. If you miss an ingredient, use a soup. But you need at least one real ingredient."</p>
+  <h3 class="beat"><span class="beat__n">8</span>The critic</h3>
+  <p class="say">"At the end we each serve seven courses: one of every ingredient, with a spice on it if you have one. No soup. So save your best food for the end."</p>
+  <p class="why">That is enough. Read the Critic Card aloud, then start round 1.</p>
+
+  <div class="callout" style="margin-top:28px">
+    <span class="callout__label">Part 2 · When it happens</span>
+    <p>Explain each of these the first time it comes up.</p>
+  </div>
+
+  <h3 class="beat"><span class="beat__n">9</span>The first Soup Truck visit <span class="h-note">round 1</span></h3>
+  <p class="say">"Soup never runs out here. A boar can always take three soups. There is also one bisque, and any food left over from the last round."</p>
+  <h3 class="beat"><span class="beat__n">10</span>The Midnight Merchant <span class="h-note">round 1</span></h3>
+  <p class="say">"Nobody knew what was for sale here. Now we fill it from the bag. Then we pick as normal."</p>
+  <p class="why">Fill it even if no chef is there. The leftovers move on to the Chef Academy.</p>
+  <h3 class="beat"><span class="beat__n">11</span>Leftovers <span class="h-note">after each location</span></h3>
+  <p class="say">"Leftover ingredients and spices go to the Chef Academy. Leftover rumors leave the game. What is still left at the Academy goes to the Soup Truck for the next round."</p>
+  <figure class="bigpic"><img src="assets/art/critter-kitchen-leftovers.svg" width="560" height="176" alt="Leftovers from the shops and the Soup Truck go to the Chef Academy. Leftovers from the Academy go to the Soup Truck."><figcaption>Shops and Soup Truck → Chef Academy → Soup Truck for the next round.</figcaption></figure>
+  <h3 class="beat"><span class="beat__n">12</span>The zous-chef <span class="h-note">Chef Academy</span></h3>
+  <p class="say">"This is an extra chef for the next round only. It counts as one item. If you take it, you play a fourth Location Card next round. Then it goes home."</p>
+  <p class="why">Read its special ability aloud. The card says when it works: at the start of the location, before your first pick, or after your last pick.</p>
+  <h3 class="beat"><span class="beat__n">13</span>Someone takes a rumor</h3>
+  <p class="say">"Look at that Rumor Card now, in secret. Put the token on your Kitchen Board. You can look at the card again at any time. You cannot take the same rumor twice."</p>
+  <p class="why">At the end <strong>everyone</strong> scores all three rumors, even the ones they never saw.</p>
+  <h3 class="beat"><span class="beat__n">14</span>End of round 3 and round 6</h3>
+  <p class="say">"Time to cook. Fill up to three plates behind your shield. Then we all show them and take our stars."</p>
+  <p class="say">"Now check your fridge. After round three you keep five items. After round six you keep ten. Count ingredients and spices only. Soup is free."</p>
+  <p class="why">Used food goes back in the bag. Used soup goes back to the supply. After round 3, put the Hold Token on round 6.</p>
+  <h3 class="beat"><span class="beat__n">15</span>Round 7</h3>
+  <p class="say">"This is the last round. There is no new challenge and no zous-chef. The Chef Academy has an Allspice Token instead. After this round we cook for the critic."</p>
+  <h3 class="beat"><span class="beat__n">16</span>The critic meal</h3>
+  <p class="say">"Put one ingredient on each of the seven spaces. Add one matching spice if you want. When everyone is ready, we show our plates."</p>
+  <p class="why">Then use the seven scoring steps and the calculator in Quick ref.</p>
+
+  <div class="grid2" style="margin-top:28px">
+    <div class="card">
+      <h3>First-game tips</h3>
+      <ul>
+        <li><strong>Send the boar to the Soup Truck</strong> when the shops look busy. It never comes home empty.</li>
+        <li><strong>Use the mouse for the one thing you really want.</strong></li>
+        <li><strong>Save one good ingredient of each kind</strong> for the critic.</li>
+        <li><strong>Get one rumor early.</strong> Then you know what to save.</li>
+        <li><strong>Losing your place on the hat track is not bad</strong> if you got a 7.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Don't teach yet</h3>
+      <ul class="pills">
+        <li>Restaurateurs</li>
+        <li>Each zous-chef ability</li>
+        <li>Wild rumors</li>
+        <li>Fanatic rumors</li>
+        <li>The final score track</li>
+        <li>Solo mode</li>
+      </ul>
+      <p class="why" style="margin-bottom:0">These are easy to explain when the card is on the table.</p>
+    </div>
+  </div>
+
+</section>
+
+<!-- ================================================================ FAQ -->
+<section class="panel" id="panel-faq" role="tabpanel" aria-labelledby="tab-faq" hidden>
+  <h2>FAQ</h2>
+  <p>Short answers to common questions. Type one or two words to search.</p>
+  <div class="faqbar">
+    <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span class="sr-only">Search the FAQ</span><input id="faqSearch" type="search" placeholder="e.g. soup, tie, rumor, fridge…" autocomplete="off" enterkeyhint="search"></label>
+    <div class="faqmeta">
+      <span class="faqcount" id="faqCount"></span>
+      <span class="faqmeta__btns"><button class="chip" id="expandAll" type="button">Expand all</button><button class="chip" id="collapseAll" type="button">Collapse all</button></span>
+    </div>
+    <div class="chips" id="faqChips"></div>
+  </div>
+  <div id="faqResults"></div>
+  <div class="empty" id="faqEmpty">Nothing matches. Try one word, or tap <strong>All</strong> above.</div>
+</section>
+
+<!-- ================================================================ QUICK REF -->
+<section class="panel" id="panel-ref" role="tabpanel" aria-labelledby="tab-ref" hidden>
+
+  <h2>Quick ref</h2>
+  <nav class="chips jump" aria-label="Jump to"><a class="chip" href="#ref-round">Round helper</a><a class="chip" href="#ref-meal">Challenge stars</a><a class="chip" href="#ref-critic">Final score</a><a class="chip" href="#ref-steps">Round</a><a class="chip" href="#ref-pick">Picking</a><a class="chip" href="#ref-places">Locations</a><a class="chip" href="#ref-cook">Challenge meals</a><a class="chip" href="#ref-final">Critic scoring</a><a class="chip" href="#ref-solo">Solo</a><a class="chip" href="#ref-words">Words</a></nav>
+
+  <div class="tool" id="ckRound">
+    <h3 id="ref-round">Round helper</h3>
+    <p class="tool__hint" style="margin-top:0">Shows what is special in each round. 2 players: also put 2 items from the bag on the Chef Academy every round.</p>
+    <div class="stepper">
+      <button type="button" data-dec aria-label="Previous round">−</button>
+      <output data-out aria-live="polite"></output>
+      <button type="button" data-inc class="primary" aria-label="Next round">+</button>
+    </div>
+    <div class="ticker__step">
+      <p class="ticker__n" id="ckDay"></p>
+      <p class="ticker__t">At the start</p>
+      <p class="ticker__d" id="ckStart"></p>
+      <p class="ticker__t" style="margin-top:14px">At the end</p>
+      <p class="ticker__d" id="ckEnd"></p>
+    </div>
+    <div class="btn-row"><button class="btn btn--ghost" type="button" data-reset>New game</button></div>
+  </div>
+
+  <div class="tool" id="ckMeal">
+    <h3 id="ref-meal">Challenge meal stars</h3>
+    <p class="tool__hint" style="margin-top:0">Tap each thing on the plate. For a spiced ingredient, tap <strong>Spice ×2</strong> first.</p>
+    <div class="btn-row"><button class="btn" type="button" id="ckSpice" aria-pressed="false">Spice ×2</button></div>
+    <div class="btn-row" style="gap:5px" aria-label="Add an ingredient"><button class="btn" type="button" data-add="2">2</button><button class="btn" type="button" data-add="3">3</button><button class="btn" type="button" data-add="4">4</button><button class="btn" type="button" data-add="5">5</button><button class="btn" type="button" data-add="6">6</button><button class="btn" type="button" data-add="7">7</button></div>
+    <div class="btn-row"><button class="btn" type="button" data-soup="1">Soup +1</button><button class="btn" type="button" data-soup="3">Bisque +3</button></div>
+    <div class="calc__out" id="ckMealOut" aria-live="polite"></div>
+    <div class="btn-row"><button class="btn btn--ghost" type="button" id="ckUndo">Undo</button><button class="btn btn--ghost" type="button" id="ckMealReset">Next meal</button></div>
+  </div>
+
+  <div class="tool" id="ckCritic">
+    <h3 id="ref-critic">Critic meal: final score</h3>
+    <p class="tool__hint" style="margin-top:0">Type the value of each course. Tap <strong>Spice</strong> if it has one. Tap <strong>Fanatic</strong> if a Fanatic rumor doubles that course. If the critic changes a value, type the changed number.</p>
+    <div class="calc__out" id="ckCriticOut" aria-live="polite"></div>
+    <div class="grid2" id="ckRows"></div>
+    <div class="btn-row"><button class="btn btn--ghost" type="button" id="ckCriticReset">Next player</button></div>
+  </div>
+
+  <h3 id="ref-steps">One round</h3>
+  <ol class="steps">
+    <li><strong>Start.</strong> New challenge, bisque, fill the shops, new zous-chef. In that order.</li>
+    <li><strong>Plan.</strong> One Location Card face down for each chef. All different places.</li>
+    <li><strong>Run.</strong> Everyone flips. Move your chefs.</li>
+    <li><strong>Shop.</strong> One location at a time, left to right.</li>
+    <li><strong>End.</strong> Cards back to your hand. Used zous-chefs leave. Cook after rounds 3, 6 and 7.</li>
+  </ol>
+
+  <h3 id="ref-pick">Picking</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Chef</th><th>Order</th><th>Takes</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Mouse</strong></td><td>1st</td><td>1 item</td></tr>
+        <tr><td><strong>Lizard</strong></td><td>2nd</td><td>2 items</td></tr>
+        <tr><td><strong>Boar</strong></td><td>3rd</td><td>3 items</td></tr>
+        <tr><td><strong>Zous-chef</strong></td><td>See its card</td><td>1, 2 or 3 items</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="grid2" style="margin-top:14px">
+    <div class="card">
+      <h3>Tied chefs</h3>
+      <ul>
+        <li>The hat closest to the arrow tip picks first.</li>
+        <li>Take turns, 1 item each time.</li>
+        <li>Did a tied chef take the <strong>first item of this location</strong>? That one hat goes to the back.</li>
+        <li>In all other cases, no hat moves.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Consolation soup</h3>
+      <ul>
+        <li>A chef comes home with <strong>nothing</strong>: take 1 soup.</li>
+        <li>You can also choose this. On your first pick, take nothing and go home.</li>
+        <li>Always 1 soup, even for a boar.</li>
+        <li>Took 1 item already? No soup.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 id="ref-places">Locations</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Place</th><th>What is special</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Soup Truck</strong></td><td>Soup never runs out. 1 bisque each round. Leftovers from the last Chef Academy.</td></tr>
+        <tr><td><strong>Numbered shops</strong></td><td>Filled at the start of the round. You can see everything.</td></tr>
+        <tr><td><strong>Midnight Merchant</strong></td><td>Filled from the bag only when you get there.</td></tr>
+        <tr><td><strong>Chef Academy</strong></td><td>A zous-chef and all the leftovers of this round. Round 7: an Allspice Token. 2 players: also 2 items from the bag.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="muted">After each location: leftover ingredients and spices go to the Chef Academy. Leftover rumors leave the game. After the Chef Academy: leftovers go to the Soup Truck.</p>
+
+  <h3 id="ref-cook">Challenge meals <span class="h-note">· after rounds 3 and 6</span></h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Quality</th><th>Stars</th></tr></thead>
+      <tbody>
+        <tr><td>0–5</td><td>You cannot serve it</td></tr>
+        <tr><td><strong>6–11</strong></td><td>1 star</td></tr>
+        <tr><td><strong>12–20</strong></td><td>2 stars</td></tr>
+        <tr><td><strong>21 or more</strong></td><td>4 stars</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ul>
+    <li>Use at least 1 of <strong>every</strong> ingredient on the card. You can add more of the same kinds.</li>
+    <li>1 soup can replace 1 missing ingredient. You still need at least <strong>1 real</strong> ingredient.</li>
+    <li>Extra soup adds +1 each. Bisque adds +3.</li>
+    <li>1 spice doubles 1 ingredient. Never 2 spices on 1 ingredient.</li>
+    <li>You can serve each of the 3 open challenges once. Other players can serve them too.</li>
+    <li><strong>Fridge:</strong> then keep up to 5 items (day 1) or 10 items (day 2). Soup and rumors do not count.</li>
+  </ul>
+
+  <h3 id="ref-final">Critic scoring <span class="h-note">· after round 7</span></h3>
+  <ol class="steps">
+    <li><strong>Prepare.</strong> 1 ingredient for each course, and up to 1 spice on it. No soup. Show the plates together.</li>
+    <li><strong>Most soup.</strong> Highest total value of soup and bisque: 1 star.</li>
+    <li><strong>All 7 courses.</strong> No empty course: 1 star.</li>
+    <li><strong>Best of each course.</strong> Highest quality in that course: 1 star. Do all 7 courses.</li>
+    <li><strong>Rumors.</strong> Flip all 3. Everyone scores them. Fanatic rumors wait until step 7.</li>
+    <li><strong>Bonus.</strong> Stars on your Restaurateur Card, and any other card with the bonus symbol.</li>
+    <li><strong>Final score.</strong> Add up your 7 courses. Every row of 7 spaces is 1 star. Use the calculator above.</li>
+  </ol>
+  <div class="callout callout--warn">
+    <span class="callout__label">Ties are friendly</span>
+    <p>In every scoring step, all tied players get the <strong>full</strong> stars. If the game itself is tied, the player further along the score track wins. Still tied? The hat closer to the arrow tip wins.</p>
+  </div>
+
+  <h3>Rules people forget</h3>
+  <ul>
+    <li><strong>The critic can break the rules above.</strong> Read the Critic Card again before you cook.</li>
+    <li><strong>A zous-chef works next round only.</strong> You cannot save it.</li>
+    <li><strong>Everyone knows the same rumor?</strong> Turn that card face up. If its token comes out of the bag later, remove it and draw again.</li>
+    <li><strong>Your stars are public.</strong> Your food and soup are secret.</li>
+  </ul>
+
+  <h3 id="ref-solo">Solo <span class="h-note">· you against McDogald's</span></h3>
+  <p>Set up like a 2-player game. You do not need your shield or Location Cards. McDogald's has its own board and card decks, and starts with the stars shown on the Critic's Choice Card. Get more stars than McDogald's to win. Its turns have many small steps, so follow the rulebook.</p>
+  <p><a class="btn" href="https://cardboardalchemy.com/downloads/CritterKitchen_Rulebook.pdf#page=19" target="_blank" rel="noopener">Solo rules: official rulebook, pages 19–22 (PDF)</a></p>
+
+  <h3 id="ref-words">Words</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Word</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Value</strong></td><td>The number on one token.</td></tr>
+        <tr><td><strong>Quality</strong></td><td>All values in a meal or course added together, after spice.</td></tr>
+        <tr><td><strong>Item</strong></td><td>Anything a chef can take: ingredient, spice, soup, bisque, rumor or zous-chef.</td></tr>
+        <tr><td><strong>Queue</strong></td><td>The three boxes at the top of a location. Chefs wait there: 1, 2 or 3 items.</td></tr>
+        <tr><td><strong>Priority track</strong></td><td>The arrow with the Chef Hats. It breaks ties.</td></tr>
+        <tr><td><strong>Hold Token</strong></td><td>Covers one ingredient on the last challenge of the day.</td></tr>
+        <tr><td><strong>Maître d'</strong></td><td>The player who runs the start of every round.</td></tr>
+        <tr><td><strong>Fanatic rumor</strong></td><td>Red top. Doubles one course in the final score.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</section>
+
+<footer class="sitefoot">
+  <p><strong>Unofficial, player-made table aid for Critter Kitchen</strong> (Cardboard Alchemy). Game design by Alex Cutler and Peter C. Hayward. Art of the real game by Sandara Tang.</p>
+  <p>Source: the official English rulebook from Cardboard Alchemy (© 2024). Base game only, without the <em>À La Cart</em> expansion.</p>
+  <p>The official rulebook wins any disagreement. <a href="index.html">← All games</a></p>
+</footer>
+
+</div>
+</main>
+
+<button class="iconbtn totop" id="toTop" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
+<script src="assets/app.js"></script>
+<script src="data/critter-kitchen.js"></script>
+<script>
+/* Critter Kitchen: round helper, challenge stars, final critic score */
+(function () {
+  var L = {
+   "food": [
+    "Bread",
+    "Carrot",
+    "Cheese",
+    "Fish",
+    "Meat",
+    "Mushroom",
+    "Wine"
+   ],
+   "round": "Round",
+   "day": "Day",
+   "spice": "Spice",
+   "fan": "Fanatic",
+   "norm": "Flip a new challenge. Add a bisque if its space is empty. Fill the shops from the bag. Show a new zous-chef.",
+   "hold": " Put the <strong>Hold Token</strong> on the new challenge. It covers the ingredient on the right, so you do not need that one.",
+   "last": "<strong>No</strong> new challenge and <strong>no</strong> zous-chef. Put the circular Allspice Token on the Chef Academy. Add a bisque if its space is empty. Fill the shops from the bag.",
+   "endn": "Take your Location Cards back. Used zous-chefs leave the game. Move the Round Tracker.",
+   "end3": "<strong>Cook challenge meals</strong> (up to 3). Then keep up to <strong>5</strong> ingredients and spices. Put the Hold Token on round 6.",
+   "end6": "<strong>Cook challenge meals</strong> (up to 3). Then keep up to <strong>10</strong> ingredients and spices.",
+   "end7": "<strong>Cook the critic meal.</strong> Then score. The game is over.",
+   "empty": "Quality 0<small>Tap what is on the plate.</small>",
+   "qual": "Quality",
+   "stars1": "1 star",
+   "stars": "{n} stars",
+   "low": "Too low. You need 6 to serve it.",
+   "more": "{n} more for {s}.",
+   "top": "This is the maximum.",
+   "onlysoup": "A meal cannot be all soup. Add 1 needed ingredient.",
+   "total": "Total",
+   "csmall": "Space {t} on the score track.",
+   "lap": "You passed 70, so this includes 10 stars.",
+   "all7": "All 7 courses served: take 1 more star in step 3.",
+   "cempty": "Total 0<small>Type your courses below.</small>",
+   "toast": "New game: round 1"
+  };
+  function $(id) { return document.getElementById(id); }
+
+  /* round helper */
+  TableAids.stepper('ckRound', {
+    min: 1, max: 7, value: 1, key: 'ck-round',
+    render: function (n) { return n + '<small>' + L.round + ' ' + n + ' / 7</small>'; },
+    change: function (n) {
+      $('ckDay').textContent = L.day + ' ' + Math.ceil(n / 3);
+      $('ckStart').innerHTML = n === 7 ? L.last : L.norm + (n === 3 || n === 6 ? L.hold : '');
+      $('ckEnd').innerHTML = n === 7 ? L.end7 : n === 3 ? L.end3 : n === 6 ? L.end6 : L.endn;
+    }
+  });
+
+  /* challenge meal: list of { t: text, v: value, s: is soup } */
+  var plate = [], spice = false, STEPS = [[21, 4], [12, 2], [6, 1]];
+  function starText(n) { return n === 1 ? L.stars1 : L.stars.replace('{n}', n); }
+  function setSpice(on) { spice = on; $('ckSpice').classList.toggle('primary', on); $('ckSpice').setAttribute('aria-pressed', on); }
+  function meal() {
+    var out = $('ckMealOut'), q = plate.reduce(function (a, p) { return a + p.v; }, 0);
+    $('ckUndo').disabled = !plate.length;
+    out.className = 'calc__out';
+    if (!plate.length) { out.innerHTML = L.empty; return; }
+    var sum = plate.map(function (p) { return p.t; }).join(' + ') + ' = ' + q;
+    if (plate.every(function (p) { return p.s; })) { out.classList.add('bad'); out.innerHTML = L.qual + ' ' + q + '<small>' + L.onlysoup + '</small>'; return; }
+    var got = 0, next = null;
+    STEPS.forEach(function (s) { if (q >= s[0]) { if (!got) got = s[1]; } else next = s; });
+    if (!got) out.classList.add('bad');
+    out.innerHTML = L.qual + ' ' + q + (got ? ' · ' + '★'.repeat(got) + ' ' + starText(got) : '') +
+      '<small>' + sum + '<br>' + (got ? '' : L.low + ' ') + (next ? L.more.replace('{n}', next[0] - q).replace('{s}', starText(next[1])) : L.top) + '</small>';
+  }
+  document.querySelectorAll('#ckMeal [data-add]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var v = +b.getAttribute('data-add');
+      plate.push(spice ? { t: '(' + v + '×2)', v: v * 2 } : { t: String(v), v: v });
+      setSpice(false); meal();
+    });
+  });
+  document.querySelectorAll('#ckMeal [data-soup]').forEach(function (b) {
+    b.addEventListener('click', function () { var v = +b.getAttribute('data-soup'); plate.push({ t: String(v), v: v, s: true }); setSpice(false); meal(); });
+  });
+  $('ckSpice').addEventListener('click', function () { setSpice(!spice); });
+  $('ckUndo').addEventListener('click', function () { plate.pop(); meal(); });
+  $('ckMealReset').addEventListener('click', function () { plate = []; setSpice(false); meal(); });
+  meal();
+
+  /* critic meal: 7 courses, spice x2, Fanatic rumor x2. Every 7 spaces is 1 star, 70 = 10 stars, then start again. */
+  var KEY = 'ck-critic', rows = TableAids.store.get(KEY, null) || L.food.map(function () { return { v: 0, s: 0, f: 0 }; });
+  function toggle(b, on) { b.classList.toggle('primary', !!on); b.setAttribute('aria-pressed', !!on); }
+  function score() {
+    var out = $('ckCriticOut'), t = rows.reduce(function (a, r) { return a + r.v * (r.s ? 2 : 1) * (r.f ? 2 : 1); }, 0);
+    TableAids.store.set(KEY, rows);
+    if (!t) { out.innerHTML = L.cempty; return; }
+    out.innerHTML = L.total + ' ' + t + ' · ★ ' + starText(Math.ceil(t / 7)) + '<small>' +
+      L.csmall.replace('{t}', (t - 1) % 70 + 1) + (t > 70 ? ' ' + L.lap : '') +
+      (rows.every(function (r) { return r.v > 0; }) ? '<br>' + L.all7 : '') + '</small>';
+  }
+  var ui = L.food.map(function (name, i) {
+    var el = document.createElement('div');
+    el.className = 'calc__row'; el.style.alignItems = 'flex-end';
+    el.innerHTML = '<div class="calc__field" style="flex:1 1 84px"><label for="ckC' + i + '">' + name + '</label><input id="ckC' + i + '" type="number" inputmode="numeric" min="0" max="99" placeholder="0"></div>' +
+      '<button class="btn" type="button" data-s aria-label="' + name + ': ' + L.spice + '">' + L.spice + '</button><button class="btn" type="button" data-f aria-label="' + name + ': ' + L.fan + '">' + L.fan + '</button>';
+    $('ckRows').appendChild(el);
+    var inp = el.querySelector('input'), bs = el.querySelector('[data-s]'), bf = el.querySelector('[data-f]');
+    function show() { inp.value = rows[i].v || ''; toggle(bs, rows[i].s); toggle(bf, rows[i].f); }
+    inp.addEventListener('input', function () { var v = parseInt(inp.value, 10); rows[i].v = v > 0 ? Math.min(v, 99) : 0; score(); });
+    bs.addEventListener('click', function () { rows[i].s = rows[i].s ? 0 : 1; toggle(bs, rows[i].s); score(); });
+    bf.addEventListener('click', function () { rows[i].f = rows[i].f ? 0 : 1; toggle(bf, rows[i].f); score(); });
+    show(); return show;
+  });
+  score();
+  $('ckCriticReset').addEventListener('click', function () { rows = L.food.map(function () { return { v: 0, s: 0, f: 0 }; }); ui.forEach(function (f) { f(); }); score(); });
+})();
+</script>
+</body>
+</html>

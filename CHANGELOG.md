@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-25 — Critter Kitchen
+
+Source checked: the official English rulebook PDF from Cardboard Alchemy (24 pages, © 2024). Base game only.
+
+**New page, in English and Thai**
+- A numbered picture of the finished 3-player table, 9 step-by-step pictures, and two small pictures for picking order and leftovers. All are original drawings.
+- Quick ref has a round helper, a challenge meal star calculator and a final score calculator. The FAQ has 41 entries.
+
+**Please verify**
+- The Mouse critic's exact card text was too small to read in the rulebook, so the page sends you to the card.
+- Playing time (about 60 minutes, about 90 for a first game) comes from shops and a review, not the rulebook.
+- Solo mode is only summarised. The page links to pages 19–22 of the rulebook.
+
 ## 2026-12 — Modernised site and rules audit
 
 ### Site

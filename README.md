@@ -23,9 +23,10 @@ Unofficial and player-made throughout. Each game's official rulebook wins any di
   tracker (Magical Athlete), a round counter (Faraway), a keys/artifact tracker (Sub Terra II),
   a finish-line counter (Long Shot), a three-roll counter (King of Tokyo), an end-game
   scoring calculator plus harvest tracker (Agricola), a resource tracker and skill-check
-  calculator (Unfathomable), and a team score tracker and strength calculator (Dune: Imperium – Uprising).
-- **Setup pictures:** Unfathomable and Dune show the finished table and every setup step as drawings.
-- **Thai:** Dune, Unfathomable, Nemesis: Lockdown and Agricola have a Thai version (`<game>-th.html`).
+  calculator (Unfathomable), a team score tracker and strength calculator (Dune: Imperium – Uprising), and a round helper with star
+  calculators (Critter Kitchen).
+- **Setup pictures:** Unfathomable, Dune and Critter Kitchen show the finished table and every setup step as drawings.
+- **Thai:** Critter Kitchen, Dune, Unfathomable, Nemesis: Lockdown and Agricola have a Thai version (`<game>-th.html`).
 - **Keep screen awake:** the cup icon in the top bar stops the screen sleeping mid-game
   (on browsers that support the Screen Wake Lock API).
 - Dark and light themes; on phones, a bottom tab bar; keyboard shortcut `/` to search.
@@ -47,6 +48,7 @@ Unofficial and player-made throughout. Each game's official rulebook wins any di
 | Agricola: Special Edition | Lookout Games · Awaken Realms | 1–4 (base) |
 | Unfathomable | Fantasy Flight Games | 3–6 |
 | Dune: Imperium – Uprising | Dire Wolf | 1–4 or 6 |
+| Critter Kitchen | Cardboard Alchemy | 1–5 |
 
 ## Files
 
@@ -54,7 +56,7 @@ No build step. Upload the whole folder as-is.
 
 ```
 ├── index.html              landing page
-├── <game>.html             one page per game (13)
+├── <game>.html             one page per game (14)
 ├── data/<game>.js          each game's FAQ
 ├── assets/
 │   ├── app.css             the shared design system (all pages)
@@ -127,8 +129,8 @@ The pages are based on each game's official English rulebook (and official FAQ w
 Lookout (Forest Shuffle, Agricola), Arcane Wonders (World Wonders), Days of Wonder (Heat),
 Awaken Realms (Nemesis: Lockdown), Lui-même / Space Cowboys (Skull), CMYK (Magical Athlete),
 Catch Up Games (Faraway), Inside the Box (Sub Terra II + Typhaon Wakes), Perplext (Long Shot),
-IELLO (King of Tokyo Monster Box, Power Up!, Halloween), Fantasy Flight Games (Unfathomable) and
-Dire Wolf (Dune: Imperium – Uprising).
+IELLO (King of Tokyo Monster Box, Power Up!, Halloween), Fantasy Flight Games (Unfathomable),
+Dire Wolf (Dune: Imperium – Uprising) and Cardboard Alchemy (Critter Kitchen).
 
 **Be aware:** the 2026 rules audit did not check every game against the publisher's own PDF.
 For some games it used third-party transcriptions of the rulebook, or no external source at all.

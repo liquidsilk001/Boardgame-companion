@@ -387,7 +387,7 @@ tr.hl td{background:var(--accent-soft);font-weight:700}
 .calc__out{margin-top:16px;padding:14px 16px;border-radius:var(--radius-sm);background:var(--panel-2);border:1px solid var(--line);font-size:17px;font-weight:700}
 .calc__out.hot{border-color:var(--warn);color:var(--warn)}
 .calc__out.bad{border-color:var(--danger);color:var(--danger)}
-.calc small{display:block;font-weight:400;font-size:14px;color:var(--ink-2);margin-top:6px}
+.calc small,.calc__out small{display:block;font-weight:400;font-size:14px;color:var(--ink-2);margin-top:6px}
 
 /* step-through caller (Nemesis event phase) */
 .ticker__step{margin-top:14px;padding:16px 18px;border-radius:var(--radius-sm);background:var(--panel-2);border:1px solid var(--accent);min-height:132px}
